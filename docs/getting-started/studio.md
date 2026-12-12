@@ -525,8 +525,17 @@ found by what your words mean, rather than by its name, says so when you point a
 stays on your computer.
 
 A track's menu and a section's menu (right-click either in the arrangement) start with what they act on and group
-their items under small headers: a track's under Hear, Sound, Write (Recording, for a take) and Sections, a
+their items under small headers: a track's under Hear, Sound, Write (Recording, for a take), Credits and Sections, a
 section's under Hear and Arrange, with the item that removes it in red at the end.
+
+**Credits...**, in the menu of a track that plays recorded sounds, says where they come from, each with its licence
+(CC BY asks a song that plays a recording to credit it; CC0 asks nothing): for a recording from a free library (a
+sample, a loop, a take cut from one), its title linked to its page on the library, who made it, its licence linked to
+its terms, the library, the year it was recorded when the library says, and **its file** as the library serves it,
+linked (on Freesound, a preview; the original is on its page); for an instrument of a sample pack, the pack and its
+credit.
+**Copy the credits** copies the lines a song's `credits.txt` has for them. A track of ludwie's own synth credits
+nothing, and has no Credits in its menu. An assistant reads the same in each track's `credits` ([MCP](../guide/mcp.md)).
 
 ## Keys
 

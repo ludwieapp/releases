@@ -240,6 +240,10 @@ others playing what they played (a section added plays none of the takes until o
 A recording from a free library goes in the same way: `search_recordings` lists what the libraries offer (CC0,
 public domain or CC BY) as `library:<id>`, which `add_take`, `sample_song`, `sample_pieces`, `analyze` and `remake` take as the
 `path`; ludwie downloads it and the song credits it. Let the person hear it on its page before using it.
+`get_song` gives each track's `credits`, where its recorded sounds come from: for a recording, its title, creator,
+licence and its terms, the library, its page and the `file` the library serves (on Freesound, a preview); for an
+instrument, its sample pack. Asked where a
+sound comes from, answer from them, with the links.
 
 A whole song or a long recording goes in the same way; `trim_take` then keeps part of it (`track`, `start` and `end`
 in seconds into its recording), so that it starts later in itself or stops sooner, and undo brings it back whole.

@@ -87,10 +87,11 @@ which you wait for). A part nothing is found for goes without, and with no searc
 for samples in its genre.
 
 What a song samples is listed under it while it is on air, under **Samples in this song**: each recording's title,
-linked to its page in the library, who made it, its licence, linked to the licence's terms, and what the song plays of
-it (a break, a phrase, a texture, a vocal or a bass). The button beside each plays the original recording, and stops it
-when pressed again. While an original plays, the station plays quieter under it, and comes back up when the original
-ends or is stopped; the next song on air stops it too.
+linked to its page in the library, who made it, its licence, linked to the licence's terms, its **file** as the library
+serves it (on Freesound, a preview; the original is on its page), and what the song plays of it (a break, a phrase, a
+texture, a vocal or a bass). Point at a row for its whole credit, as the song's credits give it. The button beside each
+plays the original recording, and stops it when pressed again. While an original plays, the station plays quieter under
+it, and comes back up when the original ends or is stopped; the next song on air stops it too.
 
 ## In the app
 
