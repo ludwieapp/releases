@@ -113,13 +113,15 @@ results become the next baseline.
   with 15 real songs or more in the half: the kernel audio distance to the genre's real songs (KAD, what a change to
   the generator is made to lower), how typical its songs are and how often each is heard as its own genre (guards), and
   how much they differ from one another (shown). Tune on one half (`--half tune`, seeds 1 to 20) and confirm on the
-  other (`--half confirm`, seeds 101 to 120). A change to one genre or a few is judged on its songs: `run --songs
-  FILE` writes a line for each, and `kad REAL BEFORE AFTER` tests the genres' KAD on two runs' lines, made with the
-  same seeds, by the paired bootstrap over the seeds; `bench compare` on the same lines keeps how typical each song is
-  and whether it is heard as its genre as guards. `embed DIR --shards 0..4,15..19,35 --top-up 40` hears MTG-Jamendo's
-  songs instead, by their tags (2,590 songs in 23 genres): `baselines/genres-*.jsonl` were measured on them, and they
-  measure no change while Jamendo's terms forbid mining its songs for a commercial purpose without its permission. The
-  real songs' embeddings are not kept here: the songs' licences are the artists' own.
+  other (`--half confirm`, seeds 101 to 120). A change to one genre or a few is judged on its songs: `run --songs FILE`
+  writes a line for each, with the tempo, swing, key and chord length it was made with (and with `--beats` what the
+  analysis hears of its tempo, key, swing, chords and drums, as of a real song), and `kad REAL BEFORE AFTER` tests the
+  genres' KAD on two runs' lines, made with the same seeds, by the paired bootstrap over the seeds; `bench compare` on
+  the same lines keeps how typical each song is and whether it is heard as its genre as guards. `embed DIR --shards
+  0..4,15..19,35 --top-up 40` hears MTG-Jamendo's songs instead, by their tags (2,590 songs in 23 genres):
+  `baselines/genres-*.jsonl` were measured on them, and they measure no change while Jamendo's terms forbid mining its
+  songs for a commercial purpose without its permission. The real songs' embeddings are not kept here: the songs'
+  licences are the artists' own.
 - **The stems**: `cargo run --release -p earshot --example eval_stems -- prepare SOURCES.tsv DIR` mixes each sung
   excerpt of VocalSet (CC BY 4.0, twenty singers) over an instrumental clip of the Free Music Archive, at a level drawn
   from -5 to +1 dB against it, so that the voice and the band in each mix are known; `run DIR wiener:1 OUT tune` takes
