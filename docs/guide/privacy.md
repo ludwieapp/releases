@@ -23,7 +23,7 @@ ludwie you connected the studio to), and the demo's runs in your browser, on the
 
 ## The website
 
-[ludwie.com](https://ludwie.com) (claudius.devlato.com, its old address, sends you there) counts visits with
+[ludwie.com](https://ludwie.com) counts visits with
 Cloudflare Web Analytics: a script from Cloudflare (static.cloudflareinsights.com) reports the page, where the visit
 came from and how fast the page loaded, without cookies and without anything that identifies you or follows you to
 other sites. Otherwise it makes no requests to anyone else from your browser: no fonts or other scripts from other

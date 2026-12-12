@@ -101,20 +101,25 @@ results become the next baseline.
   flawed ones. The total of a song as it is is shown, not judged: a critic rating every song 100 would raise it. Each shard of the dataset is a random one percent of it: choose settings on shards 0 and 1, and report
   the result on shard 2 (`--shards 2..2`), which the tuning never saw. It holds no chart hits: what it says of the
   songs people hear most is still to be measured.
-- **The generator against real music**: `cargo run --release -p ludwie --example eval_genres -- embed DIR --shards
-  0..4,15..19,35 --top-up 40` hears the songs of MTG-Jamendo that stand for ludwie's genres (by their tags), CLAP's
-  embedding of each: those of eleven shards, and from the other shards, in the order of their track ids' SHA-256, as
-  many as bring each genre to 40 in each half, each fetched from its shard by byte ranges. `run REAL` then composes
-  ludwie's songs of each genre and hears them the same way, writing a line for `bench compare` for each genre: the
-  kernel audio distance to the genre's real songs (KAD, what a change to the generator is made to lower), how typical
-  its songs are and how often each is heard as its own genre (guards), and how much they differ from one another
-  (shown). Tune on the even shards (`--half tune`, seeds 1 to 20) and confirm on the odd ones (`--half confirm`, seeds
-  101 to 120). A change to one genre or a few is judged on its songs: `run --songs FILE` writes a line for each, and
-  `kad REAL BEFORE AFTER` tests the genres' KAD on two runs' lines, made with the same seeds, by the paired bootstrap
-  over the seeds; `bench compare` on the same lines keeps how typical each song is and whether it is heard as its genre
-  as guards. The 2,590 real songs measure 23 genres, 15 songs or more in each half; amapiano, phonk and synthwave have
-  no honest tag, and hardstyle and reggaeton too few songs. The real songs' embeddings are not kept here: the songs'
-  licences are the artists' own.
+- **The generator against real music**: `cargo run --release -p ludwie --example eval_genres -- list LIST DIR
+  --drop` hears real songs whose licences let ludwie measure itself against them: songs of the Free Music Archive
+  (from EPFL's archive of it) and of the Internet Archive's netlabels, under Creative Commons licences without the
+  NonCommercial condition or in the public domain. Each line of LIST names a song, the genre of ludwie's it stands for
+  and its half; the halves are split by creator, so that no creator is in both. Each song is fetched by itself,
+  written as an MP3 at 96 kbps as ludwie's songs are, heard (CLAP's embedding of it), and deleted. With `--beats
+  FILE`, how much its beat changes from bar to bar goes into FILE too, beside what the same analysis hears of its
+  tempo, key, swing, chords and drums: what a genre's real songs share, and how much they vary. `run REAL` then
+  composes ludwie's songs of each genre and hears them the same way, writing a line for `bench compare` for each genre
+  with 15 real songs or more in the half: the kernel audio distance to the genre's real songs (KAD, what a change to
+  the generator is made to lower), how typical its songs are and how often each is heard as its own genre (guards), and
+  how much they differ from one another (shown). Tune on one half (`--half tune`, seeds 1 to 20) and confirm on the
+  other (`--half confirm`, seeds 101 to 120). A change to one genre or a few is judged on its songs: `run --songs
+  FILE` writes a line for each, and `kad REAL BEFORE AFTER` tests the genres' KAD on two runs' lines, made with the
+  same seeds, by the paired bootstrap over the seeds; `bench compare` on the same lines keeps how typical each song is
+  and whether it is heard as its genre as guards. `embed DIR --shards 0..4,15..19,35 --top-up 40` hears MTG-Jamendo's
+  songs instead, by their tags (2,590 songs in 23 genres): `baselines/genres-*.jsonl` were measured on them, and they
+  measure no change while Jamendo's terms forbid mining its songs for a commercial purpose without its permission. The
+  real songs' embeddings are not kept here: the songs' licences are the artists' own.
 - **The stems**: `cargo run --release -p earshot --example eval_stems -- prepare SOURCES.tsv DIR` mixes each sung
   excerpt of VocalSet (CC BY 4.0, twenty singers) over an instrumental clip of the Free Music Archive, at a level drawn
   from -5 to +1 dB against it, so that the voice and the band in each mix are known; `run DIR wiener:1 OUT tune` takes
