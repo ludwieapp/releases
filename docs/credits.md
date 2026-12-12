@@ -81,6 +81,9 @@ keeps that recording's credit with what plays it ([credits](guide/online-samples
 Karoryfer Samples' Emilyguitar (CC0), an electric guitar that D. Smolken recorded direct, is the guitar for the guitar
 amp and cabinet (`emilyguitar:di_guitar`).
 
+MckAudio's [MckSamplePacks](https://github.com/MckAudio/MckSamplePacks) (CC0), one-shots recorded from a Roland TR-8, give
+the web studio its 909 (`tr8-909`): the TR-909 pack's licence forbids passing its samples on.
+
 The guitar cabinet's responses (`fx::Cab`, `crates/ludwie/data/cabs/`) were measured from
 [EG-IPT](https://zenodo.org/records/15205644), the Electric Guitar Instrument Playing Techniques dataset (CC BY 4.0),
 which recorded a guitar's direct signal and the mics on its amplifier's 4x12 cabinet at the same moments.

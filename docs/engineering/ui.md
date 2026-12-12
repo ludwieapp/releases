@@ -566,10 +566,10 @@ A browser has no folder to install packs in, so the demo plays web editions of t
 `/studio/packs/` (`cargo xtask site --sounds`, `ludwie-packs web`, `crates/ludwie-packs/src/web.rs`): the
 Salamander piano, a Wurlitzer and a CP-80, the upright piano, the organ, the strings, brass, flute, harp, mallets, sax
 and hand percussion of VSCO 2 and VCSL, the guitars and basses, the choir, the acoustic kit, the TR-808 and TR-707,
-uzu's kit and FreePats' synthesizer percussion, 99 instruments in 25 MB, from packs the site may pass on (CC0, public
-domain, CC BY; their credits in `/studio/packs/CREDITS.txt`). A song asks for a Rhodes most of all, and jRhodes'
+uzu's kit, the TR-8's 909 and FreePats' synthesizer percussion, 110 instruments in about 26 MB, from packs the site may pass on (CC0,
+public domain, CC BY; their credits in `/studio/packs/CREDITS.txt`). A song asks for a Rhodes most of all, and jRhodes'
 samples may not be passed on for others to use, so the Wurlitzer answers for it; the TR-909's licence forbids passing
-its samples on too, so the demo synthesizes the 909, as it does any kit it lacks. Of each instrument an edition keeps what a browser can fetch and hold
+its samples on too, so the TR-8's 909 (MckSamplePacks, CC0) answers for it, its pack's aliases naming `tr909`. Of each instrument an edition keeps what a browser can fetch and hold
 for a song: one velocity layer (two of a keyboard and of a drum), the first round robin, a root every three semitones
 with its keys reaching halfway to the next, and four to six seconds of each note (two of a drum hit; a note that loops
 keeps its loop), as Ogg Vorbis. Its index is a pack's like any other.
@@ -584,7 +584,7 @@ a few instruments fetches 1 to 4 MB. A page served without them (`cargo xtask si
 
 Beside them the site serves the fuller editions of the same packs from `/studio/packs-more/` (`WEB_MORE` in
 `xtask/src/site.rs`): every instrument of VSCO 2, VCSL, FreePats, the E-Pianos and the acoustic kit, the Splendid
-grand and the light piano, 163 instruments in all against the 99 the demo starts with, and the electric guitar, the
+grand and the light piano, 163 instruments in all against the 110 the demo starts with, and the electric guitar, the
 two basses and the voice again. With them come the rest of the app's default packs that the site may pass on, which
 the demo does not start with: Sonic Pi's samples, body percussion, the steel pan, the solo cello, the erhu, the
 glitch kits and the sound effects, 59 instruments more (438 files, 12 MB). These editions keep up to three takes of each hit (`--takes 3`: round robins, else the takes a pack

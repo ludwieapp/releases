@@ -53,6 +53,7 @@ Three more packs install only when you name them:
 | `splendid` | Steinway grand released into the public domain by AKAI, 4 layers (77 MB) | public domain |
 | `piano-lite` | Strudel's default piano: Salamander, one layer, MP3 (10 MB) | CC BY 3.0 |
 | `emilyguitar` | an electric guitar recorded direct (`di_guitar`), clean, for the `amp` and `cab` effects to play, 4 layers (49 MB) | CC0 |
+| `tr8-909` | the 909 of a Roland TR-8, recorded by MckAudio: kicks, snares, toms, hats, cymbals, clap and rim (9 MB). Where `tr909` is not installed, as in the web studio, it plays the kit songs ask for as `tr909` | CC0 |
 
 Three are **opt-in**: their licences are unclear or carry conditions, and they install only with `--accept-licence`.
 
@@ -159,6 +160,7 @@ answer to the pack's name and its aliases:
 | `tr909` | `909`, `rolandtr909`, `tr-909` | Roland TR-909 |
 | `tr808` | `808`, `rolandtr808`, `tr-808` | Roland TR-808 |
 | `tr707` | `707`, `rolandtr707`, `tr-707` | Roland TR-707 |
+| `tr8-909` | `tr909`, where that pack is not installed | the 909 of a Roland TR-8 |
 | `muldjord` | `acoustic`, `acoustic_kit`, `rock_kit` | MuldjordKit |
 | `uzu` | `uzu-drumkit` | uzu drum kit |
 | `synthdrums` | `synth_drums`, `synth_percussion` | FreePats synthesizer percussion |
@@ -174,6 +176,8 @@ or `.n("0 1 2")`. The drum machines have many:
 - `tr909`: variation 0 of every drum plays its 11 accent levels as velocity layers; the others are the knob sweeps
   (125 for `bd` and `sd`, 121 for the toms, the decay of the hats, the tuning of the cymbals);
 - `tr707`: one recording per sound;
+- `tr8-909`: six kicks and five snares (the last three and two with more attack), and two or three of each other
+  sound (normal, short, long);
 - `sonicpi`: each group's sounds, in the order of their names, which they also answer to: `vinyl:3` is
   `vinyl_scratch`, `bd:6` is `bd_haus`.
 
