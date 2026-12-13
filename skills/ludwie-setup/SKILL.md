@@ -15,8 +15,8 @@ description: >-
 
 | system | command |
 |---|---|
-| macOS (Apple silicon, Intel), Linux (x86_64, ARM64, glibc 2.38+) | `curl -fsSL https://github.com/devlato/ludwie/releases/latest/download/install.sh \| sh` |
-| Windows (preview) | `irm https://github.com/devlato/ludwie/releases/latest/download/install.ps1 \| iex` in PowerShell |
+| macOS (Apple silicon, Intel), Linux (x86_64, ARM64, glibc 2.38+) | `curl -fsSL https://github.com/ludwieapp/releases/releases/latest/download/install.sh \| sh` |
+| Windows (preview) | `irm https://github.com/ludwieapp/releases/releases/latest/download/install.ps1 \| iex` in PowerShell |
 | from source, with a Rust toolchain | `cargo install --locked --path crates/ludwie-cli` and `--path crates/ludwie-packs` in a clone |
 
 `ludwie update` installs the latest release the way ludwie was installed (the studio offers it too). The
@@ -55,7 +55,7 @@ same in the studio: **?** in the bottom right corner, then **Connect an assistan
 | anything else | `ludwie connect print` | prints the configuration | `ludwie skills --out DIR` writes them |
 
 Two installs bring ludwie in without its command line. Claude Code's plugin has the MCP server and the skills:
-`claude plugin marketplace add devlato/claudius`, then `claude plugin install ludwie@ludwie`; it starts the
+`claude plugin marketplace add ludwieapp/releases`, then `claude plugin install ludwie@ludwie`; it starts the
 `ludwie` on `PATH`, or the path set as its **ludwie program** (`/plugin configure ludwie@ludwie`). On a Mac,
 Claude Desktop's extension is the release's `ludwie-<version>.mcpb`: opening it installs it, and it starts
 `/Applications/ludwie.app/Contents/MacOS/ludwie` unless its setting names another path. It has no skills, and

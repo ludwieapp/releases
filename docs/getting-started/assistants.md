@@ -20,17 +20,17 @@ run instead.
 Claude Code installs ludwie's MCP server and its [skills](#skills) in one go, as a plugin from this repository:
 
 ```sh
-claude plugin marketplace add devlato/claudius
+claude plugin marketplace add ludwieapp/releases
 claude plugin install ludwie@ludwie
 ```
 
-In a session, `/plugin marketplace add devlato/claudius` and then `/plugin install ludwie@ludwie` do the same.
+In a session, `/plugin marketplace add ludwieapp/releases` and then `/plugin install ludwie@ludwie` do the same.
 The plugin starts the `ludwie` on your `PATH`. For the Mac app dragged from its disk image, set its **ludwie
 program** to `/Applications/ludwie.app/Contents/MacOS/ludwie` (`/plugin configure ludwie@ludwie`). Claude
 Code offers the plugin's new version after each release.
 
 On a Mac, Claude Desktop installs ludwie as an extension: download `ludwie-<version>.mcpb` from the
-[latest release](https://github.com/devlato/ludwie/releases/latest), open it, and click **Install**. It starts the
+[latest release](https://github.com/ludwieapp/releases/releases/latest), open it, and click **Install**. It starts the
 ludwie app, so install the app first; its **ludwie program** setting says where the app is, Applications unless
 you change it. An extension carries no skills: upload the zips that **Connect an assistant** in the studio writes
 (or `ludwie skills --out <folder>`) in Claude's settings, under Capabilities.

@@ -45,7 +45,7 @@ ludwie connect claude-code          # runs: claude mcp add --scope user ludwie -
 ludwie connect claude-code --http   # runs: claude mcp add --scope user --transport http ludwie http://127.0.0.1:7878/mcp
 ```
 
-The plugin brings the skills along: `claude plugin marketplace add devlato/claudius`, then
+The plugin brings the skills along: `claude plugin marketplace add ludwieapp/releases`, then
 `claude plugin install ludwie@ludwie`. When the `claude` command is not on your `PATH`, `connect` prints the
 command for you to run where it is. Claude Code's own command does the same, with the `ludwie` on your `PATH`:
 `claude mcp add --scope user ludwie -- ludwie mcp`. Without `--scope user`, Claude Code adds it to the folder you
