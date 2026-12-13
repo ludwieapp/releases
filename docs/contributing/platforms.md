@@ -91,6 +91,13 @@ What the app is built from: `Cargo.toml`, `Cargo.lock` and `build.rs` in any fol
 `.github/actions/`. A change to `ci.yml` alone, which holds the Linux jobs, builds nothing on macOS and Windows, and
 nor does a change in `infra/`, whose projects each have a workspace and a lockfile of their own.
 
+The macOS and Windows jobs keep what they compile in two caches. GitHub's cache holds a whole `target/` folder. Only
+main's runs save it, and the merge queue and the pull requests only read it. The shared build cache on S3
+(`.github/actions/sccache`) holds each compiled crate on its own, and the merge queue writes it as well as main. So
+after a change to the dependencies, the merge queue compiles the crates once. Main's run of the same commit and the
+queue's next runs download them. Only main and the merge queue may sign in to it. So the code of a pull request that
+has not passed review never reaches it. A job that cannot reach it compiles as before.
+
 ## What this leaves out
 
 - Libraries' own code for each system (winit, cpal, rfd, dirs): ludwie trusts what they offer to work the same on
