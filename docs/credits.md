@@ -129,9 +129,9 @@ uses it.
   recording by.
 - Wilkins, Seetharaman, Wahl & Pardo (2018), "VocalSet: A Singing Voice Dataset", ISMIR 2018:
   [doi:10.5281/zenodo.1442513](https://doi.org/10.5281/zenodo.1442513), CC BY 4.0. Its singers' sung excerpts, over
-  instrumentals of the Free Music Archive (Defferrard, Benzi, Vandergheynst & Bresson (2017), "FMA: A Dataset for Music
-  Analysis", ISMIR 2017: [arXiv:1612.01840](https://arxiv.org/abs/1612.01840)), measure how cleanly the stems take a
-  voice apart ([Benchmarks](contributing/benchmarks.md)).
+  instrumentals of the Free Music Archive under CC0, CC BY or CC BY-SA (Defferrard, Benzi, Vandergheynst & Bresson
+  (2017), "FMA: A Dataset for Music Analysis", ISMIR 2017: [arXiv:1612.01840](https://arxiv.org/abs/1612.01840)),
+  measure how cleanly the stems take a voice apart ([Benchmarks](contributing/benchmarks.md)).
 - Gillick, Roberts, Engel, Eck & Bamman (2019), "Learning to Groove with Inverse Sequence Transformations", ICML 2019:
   [arXiv:1905.06118](https://arxiv.org/abs/1905.06118), and its Groove MIDI Dataset
   ([CC BY 4.0](https://magenta.tensorflow.org/datasets/groove), Google LLC); Callender, Hawthorne & Engel (2020),
