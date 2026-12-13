@@ -60,7 +60,7 @@ ludwie connect cursor --http        # "ludwie": { "url": "http://127.0.0.1:7878/
 
 Both edit `mcpServers` in `~/.cursor/mcp.json` and keep a `.bak` copy. A project's `.cursor/mcp.json` takes the same
 entry. Cursor's install link adds it as well, after asking:
-[Add ludwie to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=ludwie&config=eyJjb21tYW5kIjoiY2xhdWRpdXMiLCJhcmdzIjpbIm1jcCJdfQ==)
+[Add ludwie to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=ludwie&config=eyJjb21tYW5kIjoibHVkd2llIiwiYXJncyI6WyJtY3AiXX0=)
 starts the `ludwie` on your `PATH`; `ludwie connect print` prints a link with its full path.
 
 ### Codex

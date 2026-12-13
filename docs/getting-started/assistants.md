@@ -71,7 +71,7 @@ claude mcp add --scope user ludwie -- ludwie mcp    # Claude Code, in every proj
 codex mcp add ludwie -- ludwie mcp                  # Codex
 ```
 
-Cursor adds it from a link: [Add ludwie to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=ludwie&config=eyJjb21tYW5kIjoiY2xhdWRpdXMiLCJhcmdzIjpbIm1jcCJdfQ==)
+Cursor adds it from a link: [Add ludwie to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=ludwie&config=eyJjb21tYW5kIjoibHVkd2llIiwiYXJncyI6WyJtY3AiXX0=)
 opens Cursor, which asks before it adds the server. Or put it in `~/.cursor/mcp.json` yourself:
 
 ```json
