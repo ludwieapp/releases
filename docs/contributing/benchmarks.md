@@ -119,11 +119,11 @@ results become the next baseline.
   genres' KAD on two runs' lines, made with the same seeds, by the paired bootstrap over the seeds; `bench compare` on
   the same lines keeps how typical each song is and whether it is heard as its genre as guards.
   `baselines/genres-lawful-*.jsonl` are the baseline a change to the generator is compared with: such a list's 2,945
-  songs that opened (of 2,951), 20 genres with 15 real songs or more in the tuning half and 27 in the other. `embed DIR
-  --shards 0..4,15..19,35 --top-up 40` hears MTG-Jamendo's songs instead, by their tags (2,590 songs in 23 genres):
-  `baselines/genres-tune.jsonl` and `genres-confirm.jsonl` were measured on them, and they measure no change while
-  Jamendo's terms forbid mining its songs for a commercial purpose without its permission. The real songs' embeddings
-  are not kept here: the songs' licences are the artists' own.
+  songs that opened (of 2,951), 20 genres with 15 real songs or more in the tuning half and 27 in the other. `embed
+  DIR --shards 0..4,15..19,35 --top-up 40` hears MTG-Jamendo's songs instead, by their tags (2,590 songs in 23
+  genres). They measure no change, and no baseline of them is kept, while Jamendo's terms forbid mining its songs for
+  a commercial purpose without its permission. The real songs' embeddings are not kept here: the songs' licences are
+  the artists' own.
 - **The stems**: `cargo run --release -p earshot --example eval_stems -- prepare SOURCES.tsv DIR` mixes each sung
   excerpt of VocalSet (CC BY 4.0, twenty singers) over an instrumental clip of the Free Music Archive under CC0, CC BY
   or CC BY-SA (licences that allow commercial use), at a level drawn from -5 to +1 dB against it, so that the voice
