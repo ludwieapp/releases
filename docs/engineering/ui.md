@@ -610,7 +610,7 @@ LUDWIE_UI_PLAN='wait:4;shot:/tmp/a.png;tab:mixer;play;wait:2;shot:/tmp/b.png;exi
 
 The steps: `wait:<s>`, `tab:<name>`, `section:<i>`, `play`, `pause`, `seek:<s>`, `newsong`, `close`,
 `tour[:<step>]`, `assistants` (the Connect an assistant dialog), `publish` (the Publish dialog), `radio` (the Infinite
-Radio window), `cmd:<command JSON>`,
+Radio window), `visualizer[:full]` (the Visualizer window, or the visualizer over the whole screen), `cmd:<command JSON>`,
 `size:<w>,<h>`, `look:<dark|light|system>` (the look, as the Look menu chooses it), `theme:<name>` (a theme added,
 worn), `script:<code>`
 (into the editor, `\n` for a newline and `%3B` for `;`), `run`, `reference`, `audiopath:<file>`, `shot:<file.png>`

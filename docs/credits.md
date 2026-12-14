@@ -32,6 +32,7 @@ needs it, and none of them writes music: they listen, tag and read
 | `ludwie` (`dsp::stretch`) | [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch) 1.3.1 and the STFT of its linear library, by Geraint Luff / Signalsmith Audio: the time-stretch and pitch-shift every recording plays through, in the app and the browser | MIT |
 | `whistle` | Cactus's JAX reference for Whistle ([cactus-compute/cactus](https://github.com/cactus-compute/cactus) at `bafcf73`: `whistle.py`, `architecture.py`, `export.py`, `quantize.py`) and the engine's behaviour Cactus documents | Apache-2.0 |
 | `earshot`'s stems | [norbert](https://github.com/sigsep/norbert)'s `wiener` and its expectation-maximization, the multichannel Wiener filter Spleeter's MWF option runs | MIT |
+| `crates/lactea` | [Lactea](https://github.com/M0Rf30/lactea) 0.2.2 by Gianluca Boiano, the MilkDrop 2 engine on wgpu that the visualizer draws with, vendored without the parts it derived from projectM's code, which is under the LGPL-2.1 (`crates/lactea/NOTICE` lists what ludwie removed and changed). It ports MilkDrop 2.25c by Nullsoft (BSD-3-Clause), BeatDrop's shader inputs and FFT (BSD-3-Clause) and ns-eel2's preprocessor and grammar by Cockos and Nullsoft (a zlib-style licence), and follows projectm-eval's expressions and projectM's copy of hlslparser (MIT); ludwie's NOTICE carries their licences in full | MIT OR Apache-2.0 |
 
 ludwie's patterns follow [TidalCycles](https://tidalcycles.org)' and [Strudel](https://strudel.cc)'s mini-notation
 and spread Euclidean rhythms with Bjorklund's algorithm as they run it ([design 0004](design/0004-script-language.md)):
@@ -87,6 +88,25 @@ the web studio its 909 (`tr8-909`): the TR-909 pack's licence forbids passing it
 The guitar cabinet's responses (`fx::Cab`, `crates/ludwie/data/cabs/`) were measured from
 [EG-IPT](https://zenodo.org/records/15205644), the Electric Guitar Instrument Playing Techniques dataset (CC BY 4.0),
 which recorded a guitar's direct signal and the mics on its amplifier's 4x12 cabinet at the same moments.
+
+## The visualizer's presets
+
+The visualizer shows ludwie's own presets and presets that others made and licensed openly. The controls show each
+preset's maker beside its name, and its full credit when the pointer rests on it: its collection, its copyright notice
+and its licence. The presets are as their makers wrote them at the commits below, and each collection's folder in
+`crates/ludwie-viz/presets` keeps its licence file. ludwie's NOTICE, which comes with ludwie and which the site serves
+at https://ludwie.com/NOTICE.txt, carries their copyright notices and licences in full.
+
+| Presets | By | Copyright | Licence |
+|---|---|---|---|
+| [CaYaDev MilkDrop Presets](https://github.com/CaYatur/SoundVisualizer/tree/829c88b1e8e740c82bd0391ee74e750d85adcb39/presets) (57, at `829c88b`) | CaYaDev | © 2026 CaYaDev | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [tidewarp's presets](https://github.com/LargeModGames/tidewarp/tree/61b05bd6d6baf760312f5572b8101447e3868fc1/crates/tidewarp/presets) (6, at `61b05bd`) | tidewarp | none: dedicated to the public domain | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [ProjectM Mac's Studio presets](https://github.com/seitzbg/projectm-macos/tree/c51339ce108117bd13d81b4a671bd3e1efb5fd7f/Resources/Presets) (9, at `c51339c`) | ProjectM Mac contributors | © 2026 ProjectM Mac contributors | MIT |
+| [M0Rf30's presets](https://github.com/M0Rf30/projectm-presets/tree/ec5b03901e5715e2ddb30b7d1b0c3b7bf1a9b845) (5, at `ec5b039`) | Gianluca Boiano (M0Rf30) | © 2026 Gianluca Boiano (M0Rf30) | MIT |
+| [milkdrop-macos's presets](https://github.com/elucid/milkdrop-macos/tree/76128bafca1f565d62b24991f6c3c57955131a73/resources/presets) (2, at `76128baf`) | elucid | © 2026 elucid | MIT |
+
+The classic presets of MilkDrop's own packs carry no licence, so ludwie ships none of them
+([design record 0030](design/0030-the-visualizer.md)).
 
 ## Research
 

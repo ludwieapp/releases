@@ -74,6 +74,21 @@ the list before tuning in starts the engine, which says what it plays.
   which the studio fetches and cuts again before it writes the song. There every part of it can be changed, sampled,
   exported or carried on in ludwie.
 
+## The visualizer
+
+**Visualizer**, beside Skip, shows pictures that move with the music in the player: MilkDrop 2 presets, ludwie's
+own and others' openly licensed ones, as the [studio's visualizer](studio.md) has them. A new picture blends in every
+30 seconds, unless you press **Keep**; the arrows beside the picture's name (or the left and right arrow keys) step
+through them, and the name of a picture someone else made says who made it, with its full credit (its collection,
+copyright and licence) when the pointer rests on it. **Full screen** fills the screen with the pictures. The controls show while the pointer moves, with the station's
+play and skip, and go when it stops; Esc brings the page back.
+
+The pictures move with the station's sound before the volume, so they move when the station is muted too. No picture
+flashes more than three times a second, in brightness or in deep red, over more than a small part of your view, as WCAG
+2.3.1 asks. The visualizer draws with WebGPU, which recent Chrome, Edge
+and Safari have, and Firefox on Windows and on Macs with Apple silicon; another browser says so in the picture's place.
+Its code loads the first time you turn it on.
+
 ## Samples
 
 The station samples as each genre does, but not every song: about two songs in three of a genre built on samples (trip
@@ -115,4 +130,5 @@ The page is `site/radio/index.html` and `site/assets/radio.js`; it drives the en
 into the next (`?soon` starts the first song 20 seconds before it gives way), that a station kept to two genres plays
 only them, hands its song over as an MP3, links it to the studio and skips to the next, and that a trip hop song finds
 its recordings through the search (a stand-in answers it), lists them on air with their credits and links, plays an
-original from its row and hands them to the studio.
+original from its row and hands them to the studio. The same file checks that the visualizer's worker loads only when
+the visualizer is turned on, under the page's policy, and that it draws or says why it cannot.

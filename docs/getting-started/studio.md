@@ -269,6 +269,21 @@ The phone button after it opens **Play from a phone**: a QR code for a phone on 
 keys and a turntable with the song's sounds there, and sends the takes played on them into the song
 ([Playing from a phone](../guide/phone.md)).
 
+The button after Infinite Radio's (**V**) opens the **Visualizer**: pictures that move with the song as it plays, in the
+way of Winamp's MilkDrop. Each picture feeds into the next through zooms, turns and warps, and the bass, the middle and
+the treble drive them. It shows in a window of its own, which you can make as large as you like. **Full screen** shows
+it over the whole screen: the controls show while the pointer moves, and **Esc** brings the studio back. The arrows
+under the picture, or the arrow keys over the whole screen, go to the next picture or the one before. A new one blends
+in every 30 seconds unless you click **Keep**. The pictures are MilkDrop 2 presets: 19 of ludwie's own, and 79 that others
+made and licensed openly, each with its maker beside its name and its full credit (its collection, copyright and
+licence) when the pointer rests on it ([credits](../credits.md#the-visualizers-presets)). The
+app draws them on the computer's graphics card. No picture flashes more than three times a second, in brightness or in
+deep red, over more than a small part of your view (a quarter of its central 10 degrees, as the Web Content
+Accessibility Guidelines measure it), whatever the song: where one would, it eases instead, for people whom flashing
+light can harm. The web demo draws them too, with WebGPU in a worker of its own, whose code loads the first time the
+visualizer opens: recent Chrome, Edge and Safari have WebGPU, and Firefox on Windows and on Macs with Apple silicon; in
+another browser the window says so.
+
 - **Setting it up.** Choose the input and its channel, the section the take starts with, a bar or two of count-in, and
   what it is (a vocal, a guitar playing chords ...). A MIDI keyboard's take is a part of the sound you choose, and a
   MIDI drum pad's, chosen as **drums**, plays the song's drum lanes
@@ -557,6 +572,7 @@ shortcuts**), and every action is in the command palette, with its key. Cmd is C
 | T | add a track |
 | Shift+R | Infinite Radio |
 | P | play from a phone |
+| V | the visualizer |
 | C | the chat with an assistant |
 | Shift+N | open an example song |
 | Shift+Space | stop |
