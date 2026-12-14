@@ -171,3 +171,8 @@ Good first changes, roughly from least to most code:
 
 Before anything larger, open an issue and describe what you want to change; the design records in
 [Design decisions](../design/index.md) explain the choices you might want to revisit, and why they were made.
+
+A structural change starts from a design record before any code, and then lands phase by phase. Examples are how a song
+or its audio is kept, and how the engine renders. The record is where its measurements, its options and its phases are
+agreed. Each pull request after it is then small and tested, and every song made before it still opens. `AGENTS.md`
+lists what a record holds.
