@@ -190,18 +190,20 @@ uses it.
 - Tjandra et al. (2025), [arXiv:2502.05139](https://arxiv.org/abs/2502.05139). Audiobox Aesthetics, above.
 - Bogdanov, Won, Tovstogan, Porter & Serra (2019), "The MTG-Jamendo dataset for automatic music tagging", Machine
   Learning for Music Discovery Workshop, ICML 2019: [hdl:10230/42015](http://hdl.handle.net/10230/42015). Its songs,
-  released on Jamendo under Creative Commons licences, measure how the critic judges real music, as it is and with a
-  flaw put into it, and how ludwie hears their beats and bars ([Benchmarks](contributing/benchmarks.md)).
+  released on Jamendo under Creative Commons licences, measure how ludwie hears their beats and bars
+  ([Benchmarks](contributing/benchmarks.md)).
 - Ramires, Font, Bogdanov et al. (2020), "The Freesound Loop Dataset and annotation tool", ISMIR 2020:
   [doi:10.5281/zenodo.3967852](https://doi.org/10.5281/zenodo.3967852). Its loops, under the licences their makers chose,
   with the tempos people annotated, measure how ludwie hears a loop's tempo and where its bars fall.
 - Defferrard, Benzi, Vandergheynst & Bresson (2017), "FMA: A Dataset for Music Analysis", ISMIR 2017:
   [arXiv:1612.01840](https://arxiv.org/abs/1612.01840). Its songs under licences that allow commercial use, with the
   tempo the Echo Nest heard in each (from its metadata), measure how ludwie hears a song's tempo with its drums apart,
-  and how near ludwie's songs of a genre come to real ones ([Benchmarks](contributing/benchmarks.md)).
+  how near ludwie's songs of a genre come to real ones, and how the critic judges real music, as it is and with a flaw
+  put into it ([Benchmarks](contributing/benchmarks.md)).
 - The Internet Archive's [netlabels](https://archive.org/details/netlabels) collection: releases of independent labels
   under Creative Commons licences. Those without the NonCommercial condition, or in the public domain, measure how near
-  ludwie's songs of a genre come to real ones ([Benchmarks](contributing/benchmarks.md)).
+  ludwie's songs of a genre come to real ones, and how the critic judges real music, as it is and with a flaw put into
+  it ([Benchmarks](contributing/benchmarks.md)).
 - McFee et al. (2015), "librosa: Audio and Music Signal Analysis in Python", SciPy 2015:
   [doi:10.25080/Majora-7b98e3ed-003](https://doi.org/10.25080/Majora-7b98e3ed-003). Its beat tracker hears the songs of
   MTG-Jamendo apart from ludwie, as the reference the beat benchmark measures ludwie's bars against.

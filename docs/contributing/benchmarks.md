@@ -93,20 +93,24 @@ results become the next baseline.
   `LUDWIE_ROUNDS=DIR cargo test -p ludwie-intent --features rounds --test rounds -- --nocapture`. The open rounds
   print what they miss; the sealed ones only their scores. The tuning commands that write lessons stop without the
   folder, so that no lesson is a request a round measures.
-- **The critic on real songs**: `cargo run --release -p ludwie --example eval_critic -- DIR` judges songs from
-  MTG-Jamendo (independent artists' releases under Creative Commons licences, in every genre) as they are, and with
-  each of seven flaws a listener hears put into them (clipped, muddy, thin, noisy, gaps, a copy a semitone up, a copy
-  falling out of time), and writes a line for `bench compare` for each. What a change to the critic is made to
-  improve is how often a song is judged above its flawed copy; it must not judge more real songs bad, nor praise more
-  flawed ones. The total of a song as it is is shown, not judged: a critic rating every song 100 would raise it. Each shard of the dataset is a random one percent of it: choose settings on shards 0 and 1, and report
-  the result on shard 2 (`--shards 2..2`), which the tuning never saw. It holds no chart hits: what it says of the
-  songs people hear most is still to be measured.
+- **The critic on real songs**: `cargo run --release -p ludwie --example eval_critic -- LIST DIR --half tune` judges the
+  songs of a list's tuning half: the list `eval_genres list` reads, of songs whose licences let ludwie measure itself
+  against them (the Free Music Archive's and the Internet Archive netlabels', every creator's songs in one half), each
+  fetched into DIR the first time and kept there, as it came in `DIR/originals` and as an MP3 copy. It judges each song
+  whole, as the studio judges a song: as it is, and with each of seven flaws a listener hears put into it (clipped,
+  muddy, thin, noisy, gaps, a copy a semitone up, a copy falling out of time), and writes a line for `bench compare` for
+  each, sliced by the flaw, the family of the song's genre and where the song comes from. What a change to the critic is
+  made to improve is how often a song is judged above its flawed copy; it must not judge more real songs bad, nor praise
+  more flawed ones. The total of a song as it is is shown, not judged: a critic rating every song 100 would raise it.
+  Choose settings on the tuning half, and report the result on the other (`--half confirm`), which the tuning never saw.
+  The list holds no chart hits: what the critic says of the songs people hear most is still to be measured.
 - **The generator against real music**: `cargo run --release -p ludwie --example eval_genres -- list LIST DIR
   --drop` hears real songs whose licences let ludwie measure itself against them: songs of the Free Music Archive
   (from EPFL's archive of it) and of the Internet Archive's netlabels, under Creative Commons licences without the
   NonCommercial condition or in the public domain. Each line of LIST names a song, the genre of ludwie's it stands for
   and its half; the halves are split by creator, so that no creator is in both. Each song is fetched by itself,
-  written as an MP3 at 96 kbps as ludwie's songs are, heard (CLAP's embedding of it), and deleted. With `--beats
+  written as an MP3 at 96 kbps as ludwie's songs are, and heard (CLAP's embedding of it); `--drop` deletes the MP3, and
+  the song as it was fetched stays in `DIR/originals`. With `--beats
   FILE`, how much its beat changes from bar to bar goes into FILE too, beside what the same analysis hears of its
   tempo, key, swing, chords and drums: what a genre's real songs share, and how much they vary. `run REAL` then
   composes ludwie's songs of each genre and hears them the same way, writing a line for `bench compare` for each genre
