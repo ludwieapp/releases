@@ -53,7 +53,7 @@ you untick them, ludwie's version, your system (macOS, Linux, Windows or a brows
 and an email address, only if you give one for an answer. Nothing else goes: not your song, its files, your name or
 anything that tells you apart.
 
-It goes to `https://claudius-feedback.devlato.workers.dev/v1/feedback`, a Cloudflare Worker whose source is `feedback/`
+It goes to `https://feedback.ludwie.com/v1/feedback`, a Cloudflare Worker whose source is `feedback/`
 in this repository. It checks the message and keeps those fields and the day it came, in a Cloudflare D1 database; it
 keeps no IP address. Cloudflare's rate limiting sees each address to let five messages a minute through at most, and
 keeps none of them. If the Worker fails, it writes what went wrong (the error and the path it was asked for) to
@@ -104,7 +104,7 @@ without a network notices nothing.
 
 ## Where they go
 
-To `https://claudius-telemetry.devlato.workers.dev/v1/event`, a Cloudflare Worker whose source is `telemetry/` in this
+To `https://telemetry.ludwie.com/v1/event`, a Cloudflare Worker whose source is `telemetry/` in this
 repository. It refuses anything that is not an event of the shape above, and writes its fields to Workers Analytics
 Engine, which keeps them for three months. It writes no IP address and nothing else from the request. If it fails, it
 writes what went wrong (the error and the path it was asked for) to Cloudflare's log for seven days, and nothing from
@@ -133,7 +133,7 @@ Deleting the file is the same as never having answered.
 - `scripts/telemetry-report.sh [days]` sums the events of the last 30 days (or `days`) by event, command, version and
   system. It needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, a token that can read Account Analytics.
 - `node feedback/test.mjs` checks that the feedback Worker keeps what ludwie sends and refuses everything else. Once,
-  `npx wrangler d1 create claudius-feedback` (its id into `feedback/wrangler.toml`) and
-  `npx wrangler d1 execute claudius-feedback --remote --file schema.sql`; then `npx wrangler deploy` in `feedback/`
-  publishes it. `npx wrangler d1 execute claudius-feedback --remote --command "select * from feedback order by id desc
+  `npx wrangler d1 create ludwie-feedback` (its id into `feedback/wrangler.toml`) and
+  `npx wrangler d1 execute ludwie-feedback --remote --file schema.sql`; then `npx wrangler deploy` in `feedback/`
+  publishes it. `npx wrangler d1 execute ludwie-feedback --remote --command "select * from feedback order by id desc
   limit 20"` reads the latest.
