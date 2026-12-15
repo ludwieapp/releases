@@ -17,7 +17,9 @@ evidence of three kinds, plus a fourth when earshot's models are loaded:
 
 Each component scores 0 to 1. The total is the weighted mean of the components present, times 100, so a verdict
 without ears is out of the same 100. Then the total is cut, by stock music (below), by `time`, a recording out of the
-song's time leaving it as little as 35 % of itself, and by noise, music buried in it leaving it as little as 25 %. [0006 A critic with ears](../design/0006-critic.md) records why the critic is
+song's time leaving it as little as 35 % of itself, and by noise, music buried in it leaving it as little as 25 %. Last,
+enjoyment and production quality that Audiobox Aesthetics rates under the floors of their scales take up to 1.3
+points more off it ([the ears](#the-ears), below). [0006 A critic with ears](../design/0006-critic.md) records why the critic is
 built this way.
 
 ## The verdict
@@ -347,6 +349,22 @@ instruments usually lift it` (target `production`). All four readings are among 
 `aes_pc`, `aes_pq`). Of 24 of ludwie's 32-bar previews in 12 genres, the model rated the enjoyment 5.3 to 7.4 and the
 production 6.5 to 8.3, drum and bass the lowest on both and afrobeats, house and trance the highest; GarageBand's
 produced beats rate 6.7 to 7.1 and 8.0 to 8.25.
+
+The score stops at 0, but a recording rated under the floors is still told from one rated further under them. Each
+reading x on its scale (CE − 5.07 over 7.5 − 5.07, PQ − 6.58 over 8.3 − 6.58) that falls under 0 costs
+`d (1 − e^(x/d))`, with d = 0.1: nothing at the floor, as much as the reading falls just under it, and never more than
+d. The mean of the two costs (the enjoyment's alone where the production quality does not count) comes off the total
+after its cuts, weighed as the aesthetics are:
+
+```text
+total = total after its cuts − 100 × 0.15 / (sum of the weights present) × mean cost      (never under 0)
+```
+
+That is 1.3 points at most. Real songs rate under these floors often (on the tuning half of the critic's benchmark,
+39 % of the songs on enjoyment and 29 % on production quality), and without the cost the copy of such a song with
+noise added, detuned or dragging scores the same as the song here. Taken after the cuts, the cost is the same for a recording that another
+fault already cut. The production score's lead keeps its floor: for a muddy, dragging or detuned copy it reads higher
+than the song's.
 
 **References.** With `--refs` and at least two reference tracks, the song's typicality among them (the mean cosine to
 its five nearest references, as a `z` against the references' own spread) scores `clamp((z + 3) / 4)`, and an issue

@@ -17,7 +17,9 @@ command line it is `verdict.json` in the song's folder, and `ludwie judge song.w
 
 Without the listening models (`--no-ears`, Intel Macs, the web demo) the total is out of the first three. A recording
 out of the song's time cuts it ([below](#a-recording-out-of-time-timetrack)), and so does music buried in noise, with
-the models or without them ([`noisy`](#what-the-models-hear-genre-production)).
+the models or without them ([`noisy`](#what-the-models-hear-genre-production)). With the models, enjoyment and
+production quality rated under the floors of the aesthetics' scales take up to 1.3 points more off the total, more the
+further under.
 
 ## Every issue, and a change that answers it
 
