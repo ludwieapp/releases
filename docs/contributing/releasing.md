@@ -1,9 +1,9 @@
 # Releasing
 
 A release is made by merging a pull request. Nobody bumps a version or pushes a tag by hand: one workflow opens the
-release PR, and merging it builds the archives, publishes the GitHub release, updates Homebrew and deploys the
-website. A person can do all of it in the GitHub web interface, and an agent with `gh` (see
-[Working with AI agents](agents.md)).
+release PR, and merging it builds the archives, publishes the GitHub release, copies it to the public repository
+people download from, updates Homebrew and deploys the website. A person can do all of it in the GitHub web
+interface, and an agent with `gh` (see [Working with AI agents](agents.md)).
 
 ## Versions
 
@@ -152,6 +152,9 @@ them again. Releasing by hand, below, works the same with or without them.
    `main` and the hotfix branches may use. When `RELEASE_REVIEWERS` was given to `scripts/github-setup.sh`, the run
    waits at *publish* until one of them approves it (*Review deployments* on the run's page).
 
+   When the run ends, GitHub starts `public-copy.yml`, which copies the release to the public repositories: this
+   repository is private, so people download ludwie, and installs look for their updates, there.
+
 5. **Check it.** [Verifying a release](#verifying-a-release) below.
 
 To see what `release prepare` would do without opening a PR, run it locally and look at the diff, then throw it
@@ -258,6 +261,7 @@ wherever the site is served.
 | `RELEASE_TOKEN` (optional) | `release-pr` | `release-pr.yml` | the workflow opens the release PR with its own token, which it may do only where workflows may open pull requests, and the check of its title waits for approval |
 | `MACOS_CERTIFICATE`, `MACOS_CERTIFICATE_PASSWORD` | `release` | `release.yml` | the Mac app is signed ad hoc, and macOS asks before opening it |
 | `MACOS_NOTARY_KEY`, `MACOS_NOTARY_KEY_ID`, `MACOS_NOTARY_ISSUER` | `release` | `release.yml` | the Mac app is signed but not notarized, so macOS still asks |
+| `PUBLIC_COPY_APP_KEY`, and the variable `PUBLIC_COPY_APP_CLIENT_ID` | `release` | `public-copy.yml` | no release and no docs reach the public repositories, so nobody can download the release |
 
 Each secret lives in an environment, not in the repository, so it reaches only the job that needs it, and only when
 that job runs on `main` (or, for `release`, a hotfix branch): a workflow pushed to some other branch cannot read it.
@@ -287,6 +291,19 @@ from Keychain Access as a `.p12` file with a password: `MACOS_CERTIFICATE` is th
 of the `.p8` file it downloads, `MACOS_NOTARY_KEY_ID` its key ID, and `MACOS_NOTARY_ISSUER` the issuer ID above the
 list. With all five, the *macOS app* job signs the app and its disk image with the hardened runtime, has Apple
 notarize both, and staples the tickets to them, so the app opens without a warning.
+
+**Public copies.** `public-copy.yml` copies each release to the public repositories once a run of `release.yml` ends,
+and the public docs (`docs/src`, never another folder of `docs/`), the skills and the Claude plugin marketplace
+whenever `main` changes them (`scripts/ci/public-copy.sh` names the repositories). It writes with tokens of a GitHub
+App, which may write only to the contents of the repositories it is installed on. In the organisation's settings,
+*Developer settings*, *GitHub Apps*, *New GitHub App*: no webhook, the one permission *Contents: Read and write*, and
+installable on any account, since the public repositories may belong to another account. Install it on each account
+that holds a public repository, with only that repository chosen. A token reaches the repositories of one account, so
+the workflow takes one token for each account. `PUBLIC_COPY_APP_CLIENT_ID` is its client ID
+(`gh variable set PUBLIC_COPY_APP_CLIENT_ID --repo ludwieapp/ludwie`), and `PUBLIC_COPY_APP_KEY` a private key made
+on its page. An app's key does not expire. The copy jobs run on GitHub's machines, which start clean each time, never
+on ludwie's own runners, which run every pull request's code. They run in the environment `release`, so with
+`RELEASE_REVIEWERS` each copy waits for the same approval as *publish*.
 
 **Homebrew.** Create the repository `devlato/homebrew-tap` (a README is enough). Then a fine-grained personal
 access token (GitHub, *Settings*, *Developer settings*, *Fine-grained tokens*) for that repository only, with
@@ -342,6 +359,9 @@ next release.
 **The Homebrew or site job failed.** The release itself is out. Rerun the failed jobs:
 `gh run rerun <run id> --failed`.
 
+**The public copy failed.** The release is out in this repository, but not where people download it. Start the copy
+again with `gh workflow run public-copy.yml`: it copies whatever the public repositories lack.
+
 ## Rolling back
 
 A published release stays published: people have downloaded it, and the formula points at it. Do not delete it or
@@ -352,9 +372,10 @@ gh release edit v0.5.0 --prerelease     # the install scripts stop picking it
 gh release edit v0.4.3 --latest         # releases/latest points at the previous one again
 ```
 
-then revert the formula commit in `devlato/homebrew-tap`, and roll the site back in the Cloudflare dashboard
-(*Workers & Pages*, the project, *Deployments*, *Rollback* on the deployment before). The fix itself goes out as the
-next patch release.
+then the same with `--repo` in each public repository (`scripts/ci/public-copy.sh` names them), where installs
+look for their updates. Revert the formula commit in `devlato/homebrew-tap`, and roll the site back in the
+Cloudflare dashboard (*Workers & Pages*, the project, *Deployments*, *Rollback* on the deployment before). The fix
+itself goes out as the next patch release.
 
 ## Hotfix releases
 
