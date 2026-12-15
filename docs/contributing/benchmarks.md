@@ -138,7 +138,10 @@ results become the next baseline.
   voice with its effects, so a gain here says the separation took a voice apart better, not yet by how much in a pop
   song.
 - **The analysis of sections and of where a cut falls**: the examples `eval_structure` (JamendoLyrics and SALAMI) and
-  `eval_cuts` (JamendoLyrics), which print their measures.
+  `eval_cuts` (JamendoLyrics), which print their measures. They measure no change: Jamendo's terms forbid mining its
+  songs for a commercial purpose without its permission, and the recordings SALAMI annotates state no licence that
+  allows one. A change to the sections, or to where a cut falls in a sung line, waits for a set of songs whose
+  licences allow it.
 - **How much a beat changes, whatever kit plays it**: `cargo run --release -p ludwie --example eval_beat_change --
   items gmd info.csv DIR gmd.jsonl` takes the beats in 4/4 of the Groove MIDI Dataset's test split (drummers' own
   performances, CC BY 4.0), and `items egmd` the Expanded Groove MIDI Dataset's recordings of them, each on 43 kits.

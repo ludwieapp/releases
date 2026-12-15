@@ -141,7 +141,8 @@ uses it.
   [doi:10.1109/TSA.2005.863204](https://doi.org/10.1109/TSA.2005.863204). A chorus is what comes back.
 - Smith, Burgoyne, Fujinaga, De Roure & Downie (2011), "Design and creation of a large-scale database of structural
   annotations", ISMIR 2011, and its annotations, SALAMI ([CC0](https://github.com/DDMAL/salami-data-public)), which
-  measure where the analysis hears sections start and what they are.
+  measured where the analysis hears sections start and what they are. No change is measured on them now: the recordings
+  they annotate state no licence that allows a commercial use.
 
 - Nugraha, Liutkus & Vincent (2016), "Multichannel audio source separation with deep neural networks", *IEEE/ACM
   Transactions on Audio, Speech, and Language Processing* 24(9):
@@ -174,8 +175,9 @@ uses it.
   pieces, and of a flip, drawn among the good ones.
 - Stoller, Durand & Ewert (2019), "End-to-end lyrics alignment for polyphonic music using an audio-to-character
   recognition model", ICASSP 2019: [arXiv:1902.06797](https://arxiv.org/abs/1902.06797). JamendoLyrics, the songs whose
-  every word is timed, which measure how often a cut falls inside one, and, by their stanzas, where sung sections start
-  and which come back.
+  every word is timed, which measured how often a cut falls inside one, and, by their stanzas, where sung sections start
+  and which come back. No change is measured on them now, while Jamendo's terms forbid mining its songs for a
+  commercial purpose without its permission.
 
 ### Rhythm and feel
 
@@ -210,7 +212,8 @@ uses it.
 - Tjandra et al. (2025), [arXiv:2502.05139](https://arxiv.org/abs/2502.05139). Audiobox Aesthetics, above.
 - Bogdanov, Won, Tovstogan, Porter & Serra (2019), "The MTG-Jamendo dataset for automatic music tagging", Machine
   Learning for Music Discovery Workshop, ICML 2019: [hdl:10230/42015](http://hdl.handle.net/10230/42015). Its songs,
-  released on Jamendo under Creative Commons licences, measure how ludwie hears their beats and bars
+  released on Jamendo under Creative Commons licences, measured how ludwie hears their beats and bars. No change is
+  measured on them now, while Jamendo's terms forbid mining its songs for a commercial purpose without its permission
   ([Benchmarks](contributing/benchmarks.md)).
 - Ramires, Font, Bogdanov et al. (2020), "The Freesound Loop Dataset and annotation tool", ISMIR 2020:
   [doi:10.5281/zenodo.3967852](https://doi.org/10.5281/zenodo.3967852). Its loops, under the licences their makers chose,
@@ -225,7 +228,7 @@ uses it.
   ludwie's songs of a genre come to real ones, and how the critic judges real music, as it is and with a flaw put into
   it ([Benchmarks](contributing/benchmarks.md)).
 - McFee et al. (2015), "librosa: Audio and Music Signal Analysis in Python", SciPy 2015:
-  [doi:10.25080/Majora-7b98e3ed-003](https://doi.org/10.25080/Majora-7b98e3ed-003). Its beat tracker hears the songs of
-  MTG-Jamendo apart from ludwie, as the reference the beat benchmark measures ludwie's bars against.
+  [doi:10.25080/Majora-7b98e3ed-003](https://doi.org/10.25080/Majora-7b98e3ed-003). Its beat tracker heard the songs of
+  MTG-Jamendo apart from ludwie, as the reference the beat benchmark measured ludwie's bars against.
 
 The [critic's page](engineering/critic.md) says what each of them does in it.
