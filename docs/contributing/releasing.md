@@ -210,12 +210,12 @@ and models; ffmpeg is optional.
 gh release view v0.5.0
 gh release download v0.5.0 --pattern 'ludwie-0.5.0-aarch64-apple-darwin.tar.gz' --pattern SHA256SUMS
 shasum -a 256 --check --ignore-missing SHA256SUMS
-gh attestation verify ludwie-0.5.0-aarch64-apple-darwin.tar.gz --repo devlato/claudius \
-  --signer-workflow devlato/claudius/.github/workflows/release.yml --source-ref refs/heads/main
+gh attestation verify ludwie-0.5.0-aarch64-apple-darwin.tar.gz --repo ludwieapp/ludwie \
+  --signer-workflow ludwieapp/ludwie/.github/workflows/release.yml --source-ref refs/heads/main
 ```
 
 The checksum says the file is the one that was uploaded. The attestation says more: that the archive was built by
-`release.yml` in `devlato/claudius`, from a specific commit on `main`, on GitHub's runners. `gh attestation verify`
+`release.yml` in `ludwieapp/ludwie`, from a specific commit on `main`, on GitHub's runners. `gh attestation verify`
 checks its Sigstore signature and prints the workflow and the commit. Without `--signer-workflow` and
 `--source-ref` it would accept a build by any workflow on any branch of the repository. A hotfix release is built
 from its branch, `--source-ref refs/heads/hotfix/v0.5.1`; the release notes give the command with the right one.

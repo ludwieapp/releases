@@ -31,9 +31,6 @@ ludwie examples blue_hour_static > blue_hour_static.rhai
 ludwie script blue_hour_static.rhai --out ~/Music/ludwie
 ```
 
-The scripts are in the repository too, under
-[`crates/ludwie-api/songs`](https://github.com/devlato/claudius/tree/main/crates/ludwie-api/songs).
-
 ## The songs
 
 | decade | song | style | heard on | listen for |

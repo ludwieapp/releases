@@ -402,6 +402,6 @@ folder holds. Sample packs and models are elsewhere and are not affected.
 
 ## Something else
 
-Run the command again with `LUDWIE_DEBUG=1` for render timings, and report it at
-[github.com/devlato/claudius/issues](https://github.com/devlato/claudius/issues) with the command, its output and
-`ludwie doctor`. Security problems go to the private channel in [SECURITY.md](https://github.com/devlato/claudius/blob/main/SECURITY.md).
+Run the command again with `LUDWIE_DEBUG=1` for render timings, and write to
+[support@ludwie.com](mailto:support@ludwie.com) with the command, its output and `ludwie doctor`. Security problems
+go to [security@ludwie.com](mailto:security@ludwie.com).

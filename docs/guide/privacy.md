@@ -57,8 +57,8 @@ It goes to `https://feedback.ludwie.com/v1/feedback`, a Cloudflare Worker whose 
 in this repository. It checks the message and keeps those fields and the day it came, in a Cloudflare D1 database; it
 keeps no IP address. Cloudflare's rate limiting sees each address to let five messages a minute through at most, and
 keeps none of them. If the Worker fails, it writes what went wrong (the error and the path it was asked for) to
-Cloudflare's log, which keeps it for seven days; the log has no message, no request and no address. Only the people who make ludwie read what is kept. To have a message deleted, send a private report on GitHub, as
-the [security policy](https://github.com/devlato/claudius/blob/main/SECURITY.md) describes, saying what it said.
+Cloudflare's log, which keeps it for seven days; the log has no message, no request and no address. Only the people who make ludwie read what is kept. To have a message deleted, write to
+[privacy@ludwie.com](mailto:privacy@ludwie.com), saying what it said.
 
 ## Usage statistics
 

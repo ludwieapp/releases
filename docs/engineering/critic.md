@@ -261,8 +261,8 @@ and 11 with them, where it scored 96 and 37.
 ## The ears
 
 The ears are [earshot](https://github.com/Leonxlnx/earshot), ported to Rust in `crates/earshot` with CLAP and the
-AudioSet tagger running as ONNX models; [its README](https://github.com/devlato/claudius/blob/main/crates/earshot/README.md)
-documents the port and its parity with the Python original. `ears::Ears` wraps it for ludwie.
+AudioSet tagger running as ONNX models; its README there documents the port and its parity with the Python
+original. `ears::Ears` wraps it for ludwie.
 
 **One embedding.** The master is downmixed to mono the way the models were calibrated (ffmpeg's −3 dB per channel)
 and embedded once with CLAP: a song up to 10 s long is one window; a longer one gets 10 s windows every 5 s, the last

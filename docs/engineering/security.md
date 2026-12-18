@@ -1,9 +1,9 @@
 # Security model
 
-ludwie runs on your computer, opens audio files, runs scripts written by people and assistants, downloads models
-and samples, and answers HTTP. [SECURITY.md](https://github.com/devlato/claudius/blob/main/SECURITY.md) is the summary
-and says how to report a vulnerability. This page is the full model: who ludwie trusts, what it defends against,
-how, and where the defences end.
+The ludwie app opens audio files, runs scripts written by people and assistants, downloads models and samples, and
+answers HTTP. To report a vulnerability, write to [security@ludwie.com](mailto:security@ludwie.com), and do not
+report it in public. This page is the full model: who ludwie trusts, what it defends against, how, and where the
+defences end.
 
 ## What is worth protecting
 
@@ -244,8 +244,8 @@ decoder above. The packs on an unclear licence are opt-in and refuse to install 
 - Release archives are built by the release workflow from `main` after a reviewed release pull request, with a
   `SHA256SUMS` file and a build provenance attestation. The install scripts come with each release and are in its
   sums, and they check the archive they download against them. `gh attestation verify <archive> --repo
-  devlato/claudius --signer-workflow devlato/claudius/.github/workflows/release.yml --source-ref refs/heads/main`
-  checks where an archive was built. [0009 Releases through pull requests](../design/0009-releases.md) explains the
+  ludwieapp/ludwie --signer-workflow ludwieapp/ludwie/.github/workflows/release.yml --source-ref refs/heads/main`
+  checks where an archive was built, for people with read access to `ludwieapp/ludwie`. [0009 Releases through pull requests](../design/0009-releases.md) explains the
   process.
 - The release workflow runs only on `main` (and on the hotfix branches, which only admins can push), and on a push
   only for the merge of a release PR. None of its jobs restores a cache: a cache is written by whatever ran in an

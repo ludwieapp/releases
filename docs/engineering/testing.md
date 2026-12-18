@@ -169,7 +169,7 @@ calibrated z-scores, AudioSet probabilities, realness, measurements, beat grids 
 ignored by default because they need the models; inputs that are Apple Loops are skipped where they are not
 installed. Stem separation (`separate.rs`) runs its front end and back end without the nets: nets that keep the
 bins of a band each (vocals under 1 kHz, bass under 200 Hz, drums above 4 kHz) must give stems that add up to the
-recording within −50 dB, each holding its band, with each channel its own. [earshot's README](https://github.com/devlato/claudius/blob/main/crates/earshot/README.md#parity-with-the-python-earshot)
+recording within −50 dB, each holding its band, with each channel its own. earshot's README (`crates/earshot`)
 lists every tolerance.
 
 ## Fuzzing

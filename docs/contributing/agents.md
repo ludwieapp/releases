@@ -37,8 +37,8 @@ starts at the highest effort, at the cost of more tokens.
 ## Design skills
 
 Work on the studio's look goes through design skills, which Claude Code finds in `.claude/skills/` and which any
-other agent can read as plain Markdown. [Their README](https://github.com/devlato/claudius/tree/main/.claude/skills)
-says where each comes from, under which licence, and how to update it.
+other agent can read as plain Markdown. Their README, `.claude/skills/README.md`, says where each comes from, under
+which licence, and how to update it.
 
 - `ui-design` is ludwie's own and comes first: how to see each screen with a scripted run (`shot:`, with `size:`
   and `look:`, [Scripted runs](../engineering/ui.md#scripted-runs)), which skill does what, and how advice written for

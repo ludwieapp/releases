@@ -228,7 +228,7 @@ Details that matter when you read an assistant's transcript:
   **Notes** tab does), `set_mix` (including `solo`), `set_fx`, `open_text`, `add_hits` (drums played on pads, folded
   into the lanes they strike), `add_scratch` (a scratch on a bar or a few of one of the song's tracks, or of the whole
   mix, kept as a take), and `cancel_take_request` and `cancel_pitch_check` for a request no longer wanted. The
-  [songs skill's tools](https://github.com/devlato/claudius/blob/main/skills/ludwie-songs/references/tools.md#everything-the-studio-does)
+  [songs skill's tools](https://github.com/ludwieapp/releases/blob/main/skills/ludwie-songs/references/tools.md#everything-the-studio-does)
   pair each control with its tool and command.
 - A raw command is checked against its schema before it goes, because a field written wrong would otherwise be
   dropped and the command sent without it:

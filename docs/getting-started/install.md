@@ -129,23 +129,6 @@ ludwie 0.1.0 (macos aarch64)
 Everything ludwie needs is here.
 ```
 
-## From source
-
-You need Rust (the version in `rust-toolchain.toml`; [rustup](https://rustup.rs) picks it up) and, for the web
-studio, [trunk](https://trunkrs.dev).
-
-```sh
-git clone https://github.com/devlato/claudius
-cd ludwie
-cargo install --locked --path crates/ludwie-cli
-cargo install --locked --path crates/ludwie-packs
-cargo xtask web          # builds the web studio into crates/ludwie-ui/dist
-ludwie setup
-```
-
-A `ludwie` built from a checkout finds the web studio in that checkout. The [development
-setup](../contributing/setup.md) covers everything else.
-
 ## Uninstall
 
 The Mac app: drag ludwie from Applications to the Bin, and delete the links in `~/.local/bin`
