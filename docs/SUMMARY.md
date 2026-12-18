@@ -129,6 +129,7 @@
 - [0028 The smart flip](design/0028-smart-flip.md)
 - [0030 The visualizer](design/0030-the-visualizer.md)
 - [0031 What earlier versions made keeps working](design/0031-ludwie.md)
+- [0032 Stems as FLAC](design/0032-stems-as-flac.md)
 
 # Contributing
 

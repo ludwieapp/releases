@@ -39,6 +39,7 @@ earth is it done this way?", and the answer is a trade-off rather than a mistake
 | [0028 The smart flip](0028-smart-flip.md) | proposed: a remake that reads the recording's form first, keeps the sections that stand for the song, flips the rest, adds the genre's own sections where the form leaves room, and cuts only where the voice rests |
 | [0030 The visualizer](0030-the-visualizer.md) | accepted: MilkDrop 2 presets on Lactea's engine, vendored without the parts it derives from projectM's LGPL code; drawn into a texture the studio shows; presets of ludwie's own |
 | [0031 What earlier versions made keeps working](0031-ludwie.md) | accepted: one rule names everything in the repository ludwie; what earlier versions made keeps working where it is (folders, variables, project files, the command, assistants), and installed apps update to ludwie by files published under both names |
+| [0032 Stems as FLAC](0032-stems-as-flac.md) | accepted: a song folder's stems are 24-bit FLAC files, a twentieth of the size of the float WAVs they replace; one gain for all of them when one would pass full scale, said in a README; WAV on request, for studios that do not open FLAC |
 
 ## The format
 
