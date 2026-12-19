@@ -489,9 +489,11 @@ given against a list of folders:
 
 The checks:
 
-- **Reading.** A file named in `.s()`, opened with `load` / `open`, or given to `analyze`, `remake`, `add_take` or `sample_song` must exist and,
-  after links and `..` are resolved, lie inside one of the folders. Opening a `blueprint.json` also checks every
-  audio file the song plays.
+- **Reading.** A file named in `.s()`, opened with `load` / `open`, or given to `analyze`, `remake`, `add_take`,
+  `sample_song` or any other tool that reads a recording must exist and, after links and `..` are resolved, lie
+  inside one of the folders. Opening a `blueprint.json` also checks every audio file the song plays, and undo and
+  redo go back only as far as the earlier versions of the song pass the same check: a song's history is text that
+  whoever sent it wrote. A copy of a song recovered after ludwie stopped is checked the same way.
 - **Writing.** `save` may create a folder when its nearest existing parent lies inside one of the folders and the
   rest of the path is plain names, so `<allowed>/../escape` is refused.
 
