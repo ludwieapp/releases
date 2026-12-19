@@ -24,7 +24,8 @@ this API, so anything it does you can do with `curl`. The types are plain serde 
 | `GET /api/search?among=genres&q=WORDS` | what a search field's words find among the genres (`among=genres`) or the sounds (`among=sounds`), best first (optional `limit`, 40 by default and 400 at most): `{"query", "among", "names", "by_meaning"}`, where `names` holds those the words find, as the studio's own search finds them, then those near what the words mean, and `by_meaning` says whether the embedding model is there yet (the first search downloads it); 400 for anything else to search among |
 | `GET /api/audio/{version}.wav` | the master of that render, 48 kHz 24-bit |
 | `GET /api/audio/{version}.mp3` | the same as MP3, encoded on the first request |
-| `GET /api/stems/{version}/{track}.wav` | one track of a render made with stems |
+| `GET /api/stems/{version}/{track}.flac` | one track of a render made with stems, 24-bit FLAC, turned down by the render's `stems_cut_db` |
+| `GET /api/stems/{version}/{track}.wav` | the same track as a 32-bit float WAV, at its level in the mix, made on the first request |
 | `GET /api/window?from=S&secs=N` | the live mix: `N` seconds (1 by default, 10 at most) of the song as it is now from `S` seconds, mixed from the tracks the last render made ([below](#the-live-mix)) |
 | `GET /api/export/{version}/{name}.{ext}?format=SPEC` | that render in another [format](export.md#formats), as a download named `{name}.{ext}` |
 | `POST /api/release/artwork` | the release's [artwork](publish.md), as the file itself with `Content-Type: image/jpeg`, `image/png` or `application/octet-stream` (40 MB at most); answers with a [reply](#replies-and-errors) |
@@ -199,7 +200,8 @@ with `mix("fx", ...)`.
 | `seconds`, `lufs`, `true_peak_db`, `bpm` | the master's length and loudness |
 | `sections` | `[name, start seconds, end seconds]`, for drawing the arrangement |
 | `waveform` | about 1000 peak values from 0 to 1 |
-| `stems` | track names with a stem at `/api/stems/<version>/<name>.wav` (empty unless rendered with stems) |
+| `stems` | track names with a stem at `/api/stems/<version>/<name>.flac` and `.wav` (empty unless rendered with stems) |
+| `stems_cut_db` | the whole dB the FLAC stems are all turned down by, so that none of them goes past full scale; 0 when none would. The WAVs are not turned down |
 
 ### `VerdictView`
 
@@ -389,8 +391,9 @@ content-length: 100
 The MP3 is encoded on the first request (a second or two for a song) and kept. A session keeps its last ten renders
 on disk, so older versions
 return 404. Stems exist only for a render made with `{"cmd": "render", "stems": true}`, and only the latest render's
-stems are served and kept, as 24-bit WAV; the copies a `save` with stems writes into the song folder are 24-bit FLAC
-(or 32-bit float WAV).
+stems are served and kept: as 24-bit FLAC, the files a `save` with stems writes into the song folder, all turned down
+by `stems_cut_db` when a track would go past full scale; and as 32-bit float WAV at each track's level in the mix, for a
+studio that does not open FLAC, made from the FLAC on the first request for it and kept with it.
 
 ### The live mix
 

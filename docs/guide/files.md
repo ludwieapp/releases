@@ -75,7 +75,7 @@ Everything in the cache folder can be deleted while ludwie is not running; it is
 | `samples/` | drum one-shots cut from Apple Loops | a few hundred KB each |
 | `user/library.json` | the user library: chops and found sounds from `ludwie chop` | |
 | `models/` | the command palette's models: `potion-base-8M.clde`, which finds what your words mean, `needle3.cact`, which reads requests the palette cannot make out otherwise, and `whistle.cact`, which hears what you say to it | 8 MB, 35 MB and 17 MB, once each |
-| `renders/<process id>-<session>/` | a running session's renders: `<version>.wav`, `.mp3`, and `<version>/` with stems | about 70 MB per four-minute render, and a WAV per track more for the latest render with stems (Export, Each track on its own) |
+| `renders/<process id>-<session>/` | a running session's renders: `<version>.wav`, `.mp3`, and `<version>/` with stems | about 70 MB per four-minute render, and a FLAC per track more for the latest render with stems (Export, Each track on its own), with a 32-bit float WAV beside each track saved as WAV |
 
 A session keeps its last ten renders and deletes older ones as it goes. It holds a lock on `.in-use` in its folder
 while it runs, which the system lets go of when the process ends, however it ends. When a session starts, it deletes

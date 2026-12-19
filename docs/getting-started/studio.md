@@ -249,8 +249,10 @@ with its changes not saved; **Throw it away** lets it go. In the app, closing th
 changes not saved asks first: **Save** saves them in the song's folder and then closes, **Don't save** closes and lets
 them go (its copy goes too, so the next start offers nothing), and **Cancel** keeps the window open.
 The **Export** menu downloads the song as WAV, AIFF, FLAC, Apple Lossless, MP3, AAC, Opus or Ogg Vorbis
-([Exporting](../guide/export.md)), and renders each track on its own as a WAV (stems): the app asks where to save the
-file, and a browser downloads it. In the demo it offers WAV,
+([Exporting](../guide/export.md)), and renders each track on its own (stems), as a 24-bit FLAC file or, for Pro Tools,
+which does not open FLAC, a 32-bit float WAV: the app asks where to save the file, and a browser downloads it. When a
+track would go past full scale, the FLACs are all turned down by the same whole dB, and the menu says by how much.
+In the demo it offers WAV,
 AIFF, FLAC, MP3 and Opus, which the demo's engine writes in the page; AAC and Apple Lossless need the system's
 encoder, and Ogg Vorbis a library the demo leaves out. **Project file (.ludwie)** is the song itself, one file to
 carry on with in ludwie anywhere or to send to someone ([Carrying on in ludwie](#carrying-on-in-ludwie)): the

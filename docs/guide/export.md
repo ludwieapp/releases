@@ -61,6 +61,25 @@ A format is written `format[:quality][@rate]`:
 To 44.1 kHz the master is resampled with a filter flat to 20 kHz that keeps what cannot exist at the lower rate
 95 dB down, and 16-bit files are dithered, so quiet endings fade instead of breaking up.
 
+## Each track on its own
+
+Stems, one file a track, are for mixing the song in another studio. In the studio, **Export**, then **Render the
+tracks** under **Each track on its own**, renders them, and the menu then saves one track at a time, as a file named
+after the song and the track. **FLAC** gives 24-bit FLAC files, about a twentieth of the size of WAV, which Ableton
+Live, Logic Pro, Cubase, FL Studio, Bitwig Studio, Studio One and REAPER open. **WAV** gives 32-bit float WAV files,
+for Pro Tools, which does not open FLAC. The [demo](https://ludwie.com/studio/?mock) in a browser does not render the
+tracks on their own.
+
+Each file is a track at its level and pan in the mix, without the buses, the reverb and delay returns and the master.
+A track can go past full scale there, before the master brings the song back under it, and a 24-bit file cannot hold
+what goes past. So when a track does, all the FLAC files are turned down by the same whole number of dB, and the menu
+says by how much: raise them all by as much to hear each track at its level in the mix. The WAV files are not turned
+down: a float file holds a peak past full scale.
+
+A song folder keeps its stems in the same way, in `stems/` ([Song folders](files.md#song-folders)). Over the
+[HTTP API](http-api.md), the tracks of the latest render with stems are at `GET /api/stems/{version}/{track}.flac`
+and `.wav`.
+
 ## For the web
 
 Every current browser plays MP3, AAC, Opus, Ogg Vorbis, FLAC and WAV; Safari plays Ogg Opus and Ogg Vorbis from 18.4

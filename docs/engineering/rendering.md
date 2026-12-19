@@ -265,8 +265,10 @@ the stems add up to the mix before the buses, never to the finished song. `song:
 float WAVs instead, for a studio that opens no FLAC. The FLACs are encoded in memory before anything is written, so
 that `write_folder` asks the disk for the room they take with the rest of the folder's audio, with 256 MB to spare
 (`config::room_for`); float WAVs are written as they go, and counted by their size. A render the studio asks stems of
-writes 24-bit copies to the server's render cache, which serves them at `/api/stems/{version}/{track}.wav` and keeps
-the latest render's only.
+writes the same FLACs, with the same cut, to the server's render cache (`song::write_stems`), which serves them at
+`/api/stems/{version}/{track}.flac` and keeps the latest render's only. At `.wav` it serves a track as a 32-bit float
+WAV, for a studio that opens no FLAC: made from the FLAC on the first request, raised by the cut again
+(`song::stem_as_wav`), and kept beside it.
 
 ## Speed
 
