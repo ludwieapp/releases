@@ -26,7 +26,7 @@ render of a three-minute song takes 10 to 40 seconds.
 | automation | section flags: a lowpass opening in an intro, a highpass sweep in a build, a lowpass closing the outro |
 | markers | section names |
 | groove templates | [`swing()`](../../language/song-functions.md#swing) (sixteenth swing) and [`humanize()`](../../language/song-functions.md#humanize) |
-| export | `song.wav` (24-bit, 48 kHz), `song.mp3`, and stems with `--stems` |
+| export | `song.wav` (24-bit, 48 kHz), `song.mp3`, and stems with `--stems` (24-bit FLAC, or 32-bit float WAV with `--stems=wav`) |
 | undo history | undo and redo in the studio; every song also records its lineage of edits |
 
 There is one tempo, one key and one time signature (4/4) per song. There is no MIDI input, MIDI export or live

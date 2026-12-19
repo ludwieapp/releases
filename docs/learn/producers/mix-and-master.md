@@ -114,6 +114,15 @@ distortion or a buzzy synth lead pull it towards the flaws.
 
 ## Stems
 
-`ludwie make --stems` and `ludwie render blueprint.json --stems` write every track as its own WAV into
-`stems/`, after its level, sidechain and pan and before the buses, so the stems sum to the mix without the bus
-chains, the returns and the master.
+`ludwie make --stems` and `ludwie render blueprint.json --stems` write every track as its own file into
+`stems/`, after its level, sidechain and pan and before the buses. A stem has no bus chain, no reverb or delay from
+the returns and no master, so the stems played together sound drier and less finished than `song.wav`: they add up to
+the mix before the buses, not to the finished song.
+
+The stems are 24-bit FLAC files at 48 kHz, which Ableton Live, Logic Pro, Cubase, FL Studio, Bitwig Studio, Studio One
+and REAPER open. A track can go past full scale before the master's limiter, and a 24-bit file cannot hold that, so
+when one would, all the stems of the song are turned down by the same whole dB: each keeps its level against the
+others, only quieter. `stems/README.txt` says by how much, and raising all of them by that much brings each track back
+to its level in the mix. Pro Tools does not open FLAC files: for it, `--stems=wav` writes 32-bit float WAV files,
+each at its level in the mix, and much bigger (a song of 29 tracks took 4.4 GB as WAV and 0.22 GB as FLAC). Design
+[0032](../../design/0032-stems-as-flac.md) says why.

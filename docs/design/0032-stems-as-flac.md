@@ -31,9 +31,9 @@ which keeps float samples exactly, opens only in REAPER and FL Studio.
 - **A song folder's stems are 24-bit FLAC files**, `stems/<track>.flac`, from a save with stems, `ludwie make --stems`
   and `ludwie render --stems`.
 - **One gain for all of them when one would pass full scale.** The loudest peak of the song's stems, rounded up to a
-  whole dB, is taken off every stem alike (a peak of +6.8 dB takes 7 dB off each), so that no sample clips and the
-  stems still add up to the mix. `stems/README.txt` says the gain, and that raising every stem by it brings back the
-  level each track has in the mix. With no stem above full scale there is no gain.
+  whole dB, is taken off every stem alike (a peak of +6.8 dB takes 7 dB off each), so that no sample clips and each
+  stem keeps its level against the others. `stems/README.txt` says the gain, and that raising every stem by it brings
+  back the level each track has in the mix. With no stem above full scale there is no gain.
 - **WAV on request**, for Pro Tools and anything else that does not open FLAC: `stems_format: "wav"` on a save,
   `--stems=wav` on the command line, as 32-bit float WAV as before.
 - The stems are encoded before anything is written, so the check for room on the disk counts them at their real size.

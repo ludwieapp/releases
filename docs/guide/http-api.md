@@ -227,7 +227,7 @@ fields marked optional may be left out.
 | `open_text` | `name`, `text` | opens a song from a file's text, as the studio sends a file chosen on its computer: a `blueprint.json`'s when `name` ends in `.json`, otherwise a script's; saving makes a song folder of its own |
 | `drop_copy` | | the copy of the song kept against a crash taken away, as the studio sends when the person closes without saving ([design 0026](../design/0026-projects.md)) |
 | `recover` | `keep` | the copy of a song that a session left without saving it (a crash), offered in the state's `recovery`: with `keep`, the open song again, in the project it belonged to and with its changes not saved; else thrown away ([design 0026](../design/0026-projects.md)) |
-| `save` | optional `path`, optional `stems` (`true`: each track on its own in `stems/`) | writes `blueprint.json` and `song.rhai` now, then the whole folder from a render (see [Jobs](#jobs)); default folder: the one the song lives in under `~/Music/ludwie` (opened from or saved to), else `~/Music/ludwie/<genre>-<title>-<seed>` |
+| `save` | optional `path`, optional `stems` (`true`: each track on its own in `stems/`), optional `stems_format` (`"flac"`, the default: 24-bit FLAC; `"wav"`: 32-bit float WAV, for a studio that does not open FLAC) | writes `blueprint.json` and `song.rhai` now, then the whole folder from a render (see [Jobs](#jobs)); default folder: the one the song lives in under `~/Music/ludwie` (opened from or saved to), else `~/Music/ludwie/<genre>-<title>-<seed>` |
 | `rename_song` | `title` | gives the song another title, an edit undo takes back; a song saved in a folder ludwie named moves to the one its new title names, with its history, and is saved there |
 | `export` | `formats` (such as `["mp3", "flac:16"]`), optional `path` | writes the latest render in those [formats](export.md#formats), when it is of the song as it is now (otherwise: `the song has changed since its last render: render it, then export`); default folder as for `save` |
 | `set_release` | `details` (every field of `ReleaseDetails`: `artist`, `title`, `writers`, `made` ...), optional `artwork` (a JPEG or PNG file) | replaces what stores are told about the [release](publish.md), and checks it again |
@@ -333,7 +333,8 @@ to it when that job ends, so the session never looks idle in between and `settle
 Either way the save renders the song as it is when its turn comes and rewrites the whole folder from that render, so
 the score in it is always the song its audio plays: `song.wav`, `song.mp3`, `blueprint.json`, `song.rhai`,
 `project.json`, `report.json`, `verdict.json`, `credits.txt` when sample packs play, and with `"stems": true` each
-track's stem in `stems/` as 32-bit float, about 120 MB a track for a five-minute song. Each file appears only once it
+track's stem in `stems/` as 24-bit FLAC, with `stems/README.txt` (or as 32-bit float WAV with `"stems_format": "wav"`;
+[Stems](../learn/producers/mix-and-master.md#stems) says how they are kept). Each file appears only once it
 is whole, and a write that fails leaves the file as it was. The log then says `saved <folder>`, or
 `could not save <folder>: <reason>`, as when the disk has no room for the folder's audio and 256 MB to spare:
 
@@ -388,7 +389,8 @@ content-length: 100
 The MP3 is encoded on the first request (a second or two for a song) and kept. A session keeps its last ten renders
 on disk, so older versions
 return 404. Stems exist only for a render made with `{"cmd": "render", "stems": true}`, and only the latest render's
-stems are served and kept, as 24-bit WAV; the copies a `save` with stems writes into the song folder are 32-bit float.
+stems are served and kept, as 24-bit WAV; the copies a `save` with stems writes into the song folder are 24-bit FLAC
+(or 32-bit float WAV).
 
 ### The live mix
 

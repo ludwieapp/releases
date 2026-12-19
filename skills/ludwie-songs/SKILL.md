@@ -235,7 +235,11 @@ pairs each control with its tool), so whatever they did in the studio you can do
 `save` (or `ludwie script ... --out DIR`) writes `song.wav`, `song.mp3`, `song.rhai`,
 `blueprint.json`, `verdict.json`, and `credits.txt` when the song uses sample packs that ask for credit. `save` with
 `stems: true` also writes `stems/`, one file per track, as does `ludwie render --stems`: ask for them only when
-someone wants to mix the song elsewhere, since a song's stems take a gigabyte or more. A save the disk has no room for
+someone wants to mix the song elsewhere. They are 24-bit FLAC files, which Ableton Live, Logic Pro, Cubase, FL Studio,
+Bitwig Studio, Studio One and REAPER open; Pro Tools does not, and `stems_format: "wav"` writes 32-bit float WAV files
+for it, a gigabyte or more for a song. When a track would go
+past full scale, all the FLAC stems are turned down by the same whole dB, and `stems/README.txt` says by how much: tell
+the person, so that they raise all of them by that much. A save the disk has no room for
 is refused before it writes the audio, saying what it takes and what is free. `export` (or `ludwie export SONG -f ...`)
 writes the song in other formats, named after it: `wav:16` for a CD or a distributor, `flac` to archive, `mp3` to share,
 `aac` for Apple Music, `opus` for the web.

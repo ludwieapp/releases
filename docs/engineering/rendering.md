@@ -255,12 +255,18 @@ exactly on the downbeat, and noise sweeps up or down.
 ## Stems
 
 With stems on, each track's buffer is kept after its gain, sidechain and pan, before the buses and returns: dry
-stems, as a DAW bounces tracks without their sends. A song folder gets them as 32-bit float WAVs
-(`song::write_folder`, from `make --stems`, `render --stems` and a `save` with stems), since a track can peak above
-full scale before the master's limiter. Each is as big as the song's WAV and a third again, so they come only when
-asked for, and `write_folder` first asks the disk for room for the folder's audio, with 256 MB to spare
-(`config::room_for`). A render the studio asks stems of writes 24-bit copies to the server's render cache, which serves
-them at `/api/stems/{version}/{track}.wav` and keeps the latest render's only.
+stems, as a DAW bounces tracks without their sends. A song folder gets them as 24-bit FLAC files
+(`song::write_folder`, from `make --stems`, `render --stems` and a `save` with stems), about a twentieth of the size of
+the 32-bit float WAVs they were until design [0032](../design/0032-stems-as-flac.md). A track can peak above full scale
+before the master's limiter, which 24-bit samples cannot hold, so `song::cut_db` finds the fewest whole dB that bring
+the loudest stem to full scale, and every stem of the song is turned down by them before it is encoded: each keeps its
+level against the others, quieter by the cut, which `stems/README.txt` and each file's comment say. Played together,
+the stems add up to the mix before the buses, never to the finished song. `song::StemsFormat::Wav` writes 32-bit
+float WAVs instead, for a studio that opens no FLAC. The FLACs are encoded in memory before anything is written, so
+that `write_folder` asks the disk for the room they take with the rest of the folder's audio, with 256 MB to spare
+(`config::room_for`); float WAVs are written as they go, and counted by their size. A render the studio asks stems of
+writes 24-bit copies to the server's render cache, which serves them at `/api/stems/{version}/{track}.wav` and keeps
+the latest render's only.
 
 ## Speed
 

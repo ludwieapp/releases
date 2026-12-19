@@ -41,7 +41,7 @@ them.
 | `--bpm` | from the genre's range | tempo |
 | `--key` | from the genre | `"Am"`, `"F# minor"`, `"Eb"`, `"D dorian"` |
 | `--short` | off | halves every section (at least 4 bars), for a quick sketch |
-| `--stems` | off | also writes every track to `stems/<track>.wav` (32-bit float) |
+| `--stems` | off | also writes every track to `stems/<track>.flac` (24-bit FLAC; see [Stems](../learn/producers/mix-and-master.md#stems)); `--stems=wav` writes `stems/<track>.wav` (32-bit float) instead, for a studio that does not open FLAC |
 | `--samples` | `0.75` | the chance that a drum lane uses a one-shot cut from Apple Loops or your library instead of a synthesized voice |
 | `--synth-only` | off | synthesizes every sound: no sample packs, Apple Loops or user library |
 | `--no-library` | off | leaves out Apple Loops and your user library; the sample packs, and the samples a [song built on samples](online-samples.md#songs-built-on-samples) gathered, still play |
@@ -114,7 +114,7 @@ Renders a `blueprint.json` again, for example after you edited it by hand.
 | flag | default | what it does |
 |---|---|---|
 | `<blueprint>` | | the blueprint file |
-| `--stems` | off | stems too |
+| `--stems` | off | stems too, as for `make` (`--stems=wav` for WAV) |
 | `--no-ears`, `--refs`, `--tags` | | as for `make` |
 | `-o`, `--out` | the blueprint's folder | where to write; without it the song files next to the blueprint are replaced |
 
