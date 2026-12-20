@@ -76,8 +76,10 @@ Windows reads it, the other systems ignore it, and it needs no condition.
 
 ## What CI runs where
 
-The job `what macos and windows check` decides what runs on GitHub's macOS and Windows machines, and says what it
-decided in the run's notices.
+The job `what macos and windows check` decides what runs on macOS and Windows, and says what it decided in the run's
+notices. Windows runs on GitHub's machines. macOS runs on ludwie's own Mac when the repository variable `MAC_RUNNER`
+holds its label, `ludwie-mac`, and on GitHub's macOS machines when the variable is empty. The packages
+(`packages.yml`) and the releases are always built on GitHub's machines.
 
 | run | Linux (ludwie's own runner) | macOS and Windows |
 |---|---|---|
@@ -97,6 +99,10 @@ main's runs save it, and the merge queue and the pull requests only read it. The
 after a change to the dependencies, the merge queue compiles the crates once. Main's run of the same commit and the
 queue's next runs download them. Only main and the merge queue may sign in to it. So the code of a pull request that
 has not passed review never reaches it. A job that cannot reach it compiles as before.
+
+ludwie's own Mac uses neither cache. It keeps its `target/` folder between jobs, as the Linux runner does. Before each
+job, a hook on the runner removes everything else that an earlier job left in the folder. It also removes `target/` when
+the disk has less than 30 GB free.
 
 ## What this leaves out
 
