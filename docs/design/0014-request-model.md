@@ -41,8 +41,9 @@ ludwie teaches Needle 3 to read its requests, and asks it only about what the re
   revision, checked by its size and SHA-256), reads the tools, then reads the latest request the palette asks about.
   ludwie runs the model a token at a time itself, needle-core's kernels with the adapters added, and decodes
   greedily, the call held to the tools' grammar. It refuses a call that does not fit its tool (words where a number
-  goes), one whose reasoning quotes no words the request says, or words it does not, and a reasoning that runs past 48
-  tokens, as a model's does that cannot tell what is asked. A call it keeps is said again in the words the readings
+  goes), one whose reasoning quotes no words the request says, or words it does not (a word the request says with an
+  ending more or less still counts: 'name' for "named"), and a reasoning that runs past 48 tokens, as a model's does
+  that cannot tell what is asked. A call it keeps is said again in the words the readings
   read ("set the guitar's drive to 95%", `teach::said`), and the readings ground it in the song as they ground a
   request: its tracks, its values from what the song has now, its change in the history. The proposals say they are
   the model's (`by_model`), and nothing changes until one is picked.
@@ -126,3 +127,8 @@ What it says:
   more. Its lessons are templates written beside the examples, and people's requests stray further from them;
   lessons made from requests as people wrote them, each argument's words found in the request for the line of
   reasoning, are the next thing to try, measured on a round of requests written after them.
+- Two fixes to ludwie's check of the model's calls came from what the open rounds missed (19 December 2026). A
+  question about what plays that names tracks now keeps them. "Is the bass in the chorus" asks about the bass, not
+  about all of the chorus. And a quoted word with an ending more or less counts as said ('name' for "named"). With
+  the shipped adapters, the model and the fixes read 891 of the 1,029 requests of a sealed round right, against 886
+  before. That is five more and none fewer (McNemar's exact test, p = 0.031), with no more wrong changes.
