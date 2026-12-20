@@ -103,10 +103,13 @@ first. To set it right for good:
 2. Remove the older copy if this one is all you use (`rm ~/.local/bin/ludwie`), or install it again the way you did
    to update it.
 3. Quit and reopen the assistant, then the studio.
-- **The ludwie runs with a token** (`ludwie serve --token`, or `--public`). `ludwie mcp` then stops instead of
-  starting a session of its own, and the client shows a server that failed to start:
-  `the ludwie at http://127.0.0.1:7878 asks for a token: pass --token or set LUDWIE_TOKEN (a wrong one is refused
-  too)`. Give it the token: `LUDWIE_TOKEN` in the client's environment, or `ludwie mcp --token <token>`.
+- **The ludwie runs with a token** (`ludwie serve --token`, or `--public`), **or asks for a key other than
+  yours.** `ludwie mcp` then stops instead of starting a session of its own, and the client shows a server that
+  failed to start: `the ludwie at http://127.0.0.1:7878 asks for a token, or for a key other than yours: pass
+  --token or set LUDWIE_TOKEN (a wrong one is refused too)`. Give it the token: `LUDWIE_TOKEN` in the client's
+  environment, or `ludwie mcp --token <token>`. A ludwie of yours that was running when `ludwie key --new` made a
+  new key asks for the key it started with: quit it (or the studio) and start it again. One another account on
+  this computer started asks for that account's key, which yours cannot read: start yours on another port.
 
 ## An MCP client shows no ludwie tools
 
@@ -122,6 +125,12 @@ first. To set it right for good:
   `<file> is not valid JSON; fix it or move it aside, then run this again`.
 - **An HTTP entry with nothing listening.** `--http` entries (`"url": "http://127.0.0.1:7878/mcp"`) need
   `ludwie studio` or `ludwie serve` running.
+- **An HTTP entry that sends no key.** A ludwie on this computer answers only programs that send [your
+  key](cli.md#ludwie-key), and refuses the rest with `this ludwie needs its token`. Claude Code's `--http` entry
+  asks `ludwie key --header` for it at each connection; one written by an earlier version sends none: run
+  `ludwie connect claude-code --http` again. Cursor's configuration has no way to ask for the key, so `ludwie
+  connect cursor` writes the entry that starts `ludwie mcp`, which sends it: run it again in place of an HTTP
+  entry.
 
 To see what the client sees, run the server by hand and give it an `initialize` request:
 
@@ -297,13 +306,43 @@ interface keeps the timing tightest.
 
 ```text
 $ ludwie studio --port 7922
-Error: the ludwie on port 7922 asks for a token, which the studio window cannot send: open http://127.0.0.1:7922/?token=<token> in a browser, or start another studio with --port
+Error: the ludwie on port 7922 asks for a token, or for a key other than yours, which the studio window cannot send: open http://127.0.0.1:7922/?token=<token> in a browser, or start another studio with --port. A ludwie of yours started before `ludwie key --new` asks for the key it started with: quit it and open the studio again
 ```
 
 `ludwie studio` opens on a ludwie it finds on the port, and starts its own session when there is none. The native
-window cannot send a token, so a ludwie started with `--token` or `--public` is for the browser: open the address
-in the message with your token in place of `<token>`. `ludwie studio --port 7900` starts a separate session instead,
-with a song of its own.
+window sends [your key](cli.md#ludwie-key) but no token, so a ludwie started with `--token` or `--public` is for
+the browser: open the address in the message with your token in place of `<token>`. A ludwie that another account
+on this computer started asks for that account's key. `ludwie studio --port 7900` starts a separate session
+instead, with a song of its own.
+
+## A page or a program gets `this ludwie needs its token`
+
+A ludwie on this computer answers only programs that send [your key](cli.md#ludwie-key), so that a web page, or a
+program of another account on the same computer, cannot drive it. The studio, `ludwie mcp` and the assistants set
+up with `ludwie connect` send it by themselves. What gets the message instead:
+
+- **A browser tab opened on the bare address**, such as `http://127.0.0.1:7878/`, or left open while ludwie
+  started again. Open the address `ludwie serve` prints (`open http://127.0.0.1:7878/?token=... in a browser on this
+  computer`): the browser keeps a cookie for that run of ludwie until it is closed, never the key itself. After
+  ludwie starts again, or after `ludwie key --new`, open the address again.
+- **A program of your own**, such as a script that calls the [HTTP API](http-api.md). Send the key as
+  `Authorization: Bearer <key>`; `ludwie key --header` prints it as that header.
+- **An assistant connected over HTTP** by an earlier version: see [An MCP client shows no ludwie
+  tools](#an-mcp-client-shows-no-ludwie-tools).
+
+## A program on the port does not show your key
+
+```text
+$ ludwie studio --port 7922
+Error: the program at port 7922 answers as ludwie 0.21.0 but does not show that it holds your key, as every ludwie of yours on this computer does, so it is sent nothing: stop that program, or start ludwie on another port with --port
+```
+
+Before the studio, `ludwie mcp` or an assistant over HTTP sends [your key](cli.md#ludwie-key), the ludwie on the
+port shows that it holds the key, as every ludwie of yours on this computer does
+([how](../engineering/security.md#your-key)). A program that answers as ludwie without doing so is not one of yours:
+it may be another account's program, there to learn the key. Nothing is sent to it. Find the program on the port
+(`lsof -i :7922` on macOS and Linux, `netstat -ano | findstr :7922` on Windows), stop it if it is yours, or start
+ludwie on another port with `--port`. An assistant over HTTP gets no key there and says the server refused it.
 
 ## A song opens but does not render
 

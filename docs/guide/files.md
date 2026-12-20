@@ -17,6 +17,7 @@ on its own. The paths below are for macOS and Linux; where an environment variab
 | your genres | `~/Library/Application Support/ludwie/genres` | `~/.config/ludwie/genres` | |
 | the [themes](themes.md) you added, a file each | `~/Library/Application Support/ludwie/themes` | `~/.config/ludwie/themes` | `LUDWIE_HOME` |
 | your voice, as a [pitch check](voice.md#checking-your-pitch) heard it | `~/Library/Application Support/ludwie/voice.json` | `~/.config/ludwie/voice.json` | `LUDWIE_HOME` |
+| [your key](cli.md#ludwie-key), which a ludwie on this computer asks your programs for, readable by your account alone | `~/Library/Application Support/ludwie/local-key` | `~/.config/ludwie/local-key` | `LUDWIE_HOME` |
 | the answer about [usage statistics](privacy.md) | `~/Library/Application Support/ludwie/telemetry.json` | `~/.config/ludwie/telemetry.json` | |
 | whether to [update](updates.md) automatically, and the day it last looked | `~/Library/Application Support/ludwie/updates.json` | `~/.config/ludwie/updates.json` | |
 | studio window preferences, under `settings` | `~/Library/Application Support/ludwie-studio/app.ron` | `~/.local/share/ludwie-studio/app.ron` | |
@@ -127,13 +128,13 @@ Without one, `/` shows a page that says how to build it, and the API and MCP wor
 |---|---|
 | Claude Desktop | `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS), `%APPDATA%\Claude\claude_desktop_config.json` (Windows), `~/.config/Claude/claude_desktop_config.json` (Linux) |
 | Cursor | `~/.cursor/mcp.json` |
-| Claude Code | its own configuration, through `claude mcp add --scope user` |
+| Claude Code | its own configuration, through `claude mcp add --scope user` (`claude mcp add-json --scope user` with `--http`) |
 
 ## Environment variables
 
 | variable | default | what it changes |
 |---|---|---|
-| `LUDWIE_HOME` | the cache folder above | where caches and session renders go |
+| `LUDWIE_HOME` | the cache folder above | where caches and session renders go, and where your voice, your themes and your key are kept |
 | `LUDWIE_PACKS` | the packs folder above | where packs are installed and read |
 | `LUDWIE_SAMPLES` | the samples folder above | where samples from online libraries are downloaded and read |
 | `LUDWIE_PACKS_CACHE_MB` | `3072` | memory for decoded sample-pack audio |

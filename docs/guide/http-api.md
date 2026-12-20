@@ -5,6 +5,13 @@
 this API, so anything it does you can do with `curl`. The types are plain serde structs in the `ludwie-api` crate
 (`crates/ludwie-api/src/lib.rs`), which also compiles to WebAssembly for the web studio.
 
+A ludwie that only this computer reaches asks each request for your key ([below](#who-may-call-it)). The examples here
+send it as `$AUTH`, set once (with `jq`):
+
+```sh
+AUTH=$(ludwie key --header | jq -r '"Authorization: " + .Authorization')
+```
+
 ## Routes
 
 | route | answer |
@@ -72,8 +79,8 @@ Two numbers tell a client what changed:
 A client keeps itself up to date with one request in flight:
 
 ```sh
-curl -s http://127.0.0.1:7878/api/state                 # version 7
-curl -s 'http://127.0.0.1:7878/api/state?since=7'       # returns when the version passes 7, or after 20 s
+curl -s -H "$AUTH" http://127.0.0.1:7878/api/state             # version 7
+curl -s -H "$AUTH" 'http://127.0.0.1:7878/api/state?since=7'   # returns when the version passes 7, or after 20 s
 ```
 
 `since=N` answers as soon as the version is greater than `N`, and after `timeout` seconds otherwise, with whatever
@@ -85,9 +92,9 @@ the moment the verdict describes the song as it is now. When the session renders
 (`--no-auto-render`) and no render was asked for, it is settled at once. `settled` takes precedence over `since`.
 
 ```sh
-curl -s -X POST http://127.0.0.1:7878/api/command -H 'Content-Type: application/json' \
+curl -s -H "$AUTH" -X POST http://127.0.0.1:7878/api/command -H 'Content-Type: application/json' \
   -d '{"cmd":"new_song","genre":"house","seed":9,"bpm":126}'
-curl -s 'http://127.0.0.1:7878/api/state?settled=1&timeout=120'    # returned after 6.5 s, with the render and verdict
+curl -s -H "$AUTH" 'http://127.0.0.1:7878/api/state?settled=1&timeout=120'   # after 6.5 s, with the render and verdict
 ```
 
 The MCP tools wait the same way after every edit.
@@ -383,7 +390,7 @@ A command ludwie understood but refused (a bad edit, a script error, a busy sess
 can seek:
 
 ```text
-$ curl -sI -H 'Range: bytes=0-99' http://127.0.0.1:7878/api/audio/13.wav
+$ curl -sI -H "$AUTH" -H 'Range: bytes=0-99' http://127.0.0.1:7878/api/audio/13.wav
 HTTP/1.1 206 Partial Content
 content-type: audio/wav
 accept-ranges: bytes
@@ -408,7 +415,7 @@ moves. The body is the song's version, the window's first sample and its sample 
 then the samples, left and right in turn, as 32-bit floats:
 
 ```text
-$ curl -s 'http://127.0.0.1:7878/api/window?from=2&secs=0.5' | head -c 24 | od -A d -t u8
+$ curl -s -H "$AUTH" 'http://127.0.0.1:7878/api/window?from=2&secs=0.5' | head -c 24 | od -A d -t u8
 0000000                   14               96000
 0000016                48000
 ```
@@ -425,6 +432,17 @@ The server is written for one person on one computer, and opens up only when ask
 **Host names.** Without `--public`, every request must name a loopback host in its `Host` header: `localhost`,
 `127.0.0.1` or `[::1]`, with any port. Anything else gets 403, which stops a web page from reaching ludwie through
 DNS rebinding. It is not access control: any program on the machine can send `Host: localhost`.
+
+**Your key.** A ludwie that only this computer reaches (`studio`, `mcp`, and `serve` on loopback without `--public`
+or `--token`) asks every request for your key, kept in a file that [`ludwie key`](cli.md#ludwie-key) names, as
+`Authorization: Bearer <key>` or as `?token=<key>` in the URL. `?token=` also answers with
+`Set-Cookie: ludwie_key_<port>=<value>; Path=/; HttpOnly; SameSite=Strict`, where the value is a random one of that
+run of ludwie and never the key, so a browser opened at `/?token=<key>` keeps working until that ludwie stops.
+Without the key the answer is 401. A program can ask the ludwie to show that it holds the key before it sends the
+key: a request with `X-Ludwie-Challenge: <16 to 128 hexadecimal digits>` and no key gets the 401 with
+`X-Ludwie-Proof`, the HMAC-SHA256, in hexadecimal, under the key, of `ludwie key proof`, the port the ludwie listens
+on and the question, joined by line feeds. A program that only answers on the port cannot make it. ludwie's own
+programs ask with 32 digits and send the key only after the right answer.
 
 **Tokens.** With `--token <secret>` (or `LUDWIE_TOKEN`), and always with `--public`, which makes a token when it is
 given none, every request must carry the token, in one of three ways:

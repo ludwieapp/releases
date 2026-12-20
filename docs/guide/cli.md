@@ -573,17 +573,20 @@ Opens the studio window. It first asks `http://127.0.0.1:<port>` what answers th
   this one (an assistant set up before this version may have started it): the studio runs beside it`, opens on a
   ludwie as new as itself on one of the twenty ports after it if there is one, or else starts a session on the
   first free one of them, and shows a banner that says how to connect the assistant again;
-- a ludwie that asks for a token: it stops, since the window cannot send one, and says to open
-  `http://127.0.0.1:<port>/?token=<token>` in a browser or to start another studio with `--port`;
+- a ludwie that asks for a token, or for a key other than [yours](#ludwie-key) (one that another account on this
+  computer started, or one of yours started before `ludwie key --new`): it stops, since the window cannot send it,
+  and says to open `http://127.0.0.1:<port>/?token=<token>` in a browser, to start another studio with `--port`, or
+  to quit that ludwie and open the studio again;
 - nothing: it starts a session and an HTTP server on 127.0.0.1 and `--port` (which also serves the web studio and
-  MCP), then opens the window on it. A port taken by another program stops it with `port 7878 is taken, by another
-  ludwie or another program (--port picks another)`.
+  MCP, and answers only programs that send your key), then opens the window on it. A port taken by another program
+  stops it with `port 7878 is taken, by another ludwie or another program (--port picks another)`.
 
 `ludwie studio FILE` opens a song in the window once it is open, as **Open** would: a project (a `.ludwie` file,
 or the `.zip` an earlier demo saved), a `blueprint.json` or a `.rhai` script. A project double-clicked on Windows or
 on Linux starts the studio so; on a Mac the system hands the file to the app, starting it first if it is not running.
 
-A `ludwie` built without the `studio` feature prints the address to open in a browser and keeps serving.
+A `ludwie` built without the `studio` feature prints the address to open in a browser, with your key in it, and
+keeps serving.
 
 ### `ludwie serve`
 
@@ -592,17 +595,22 @@ Runs the session and the HTTP server without a window: the web studio at `/`, th
 
 ```text
 $ ludwie serve
-ludwie at http://127.0.0.1:7878: web UI at /, API at /api, MCP at /mcp
+ludwie at http://127.0.0.1:7878: web UI at /, API at /api, MCP at /mcp (your key required)
+open http://127.0.0.1:7878/?token=<your key> in a browser on this computer
 ```
 
 It prints the address once the port is bound; a taken port stops it with `port 7878 is taken, by another ludwie
-or another program (--port picks another)`.
+or another program (--port picks another)`. On 127.0.0.1 it answers only programs that send [your
+key](#ludwie-key): the studio, `ludwie mcp` and the assistants set up with `ludwie connect` send it by themselves,
+and the link it prints carries it to a browser, which keeps a cookie for that run of ludwie, never the key, until the
+browser is closed. On a terminal the link holds the key itself; when stderr goes to a file or another program, it
+holds `<your key>` instead, so that the key stays out of logs.
 
 | flag | default | what it does |
 |---|---|---|
 | `--host` | `127.0.0.1` | the address to listen on; `0.0.0.0` listens on every interface. Any address but loopback requires a token and limits file access, as `--public` does |
 | `--public` | off | answers requests addressed to any host name (a tunnel, your LAN), requires a token (one is made when `--token` is not given), and limits file access to ludwie's own folders |
-| `--token <secret>` | none (`LUDWIE_TOKEN`) | requires this token on every request; a blank one counts as none |
+| `--token <secret>` | none (`LUDWIE_TOKEN`) | requires this token on every request, in place of your key; a blank one counts as none |
 | `--files <dir>` | none | a folder commands and scripts may read and write, besides `~/Music/ludwie`, ludwie's caches and the sound libraries; repeatable |
 
 `--public` without `--token` makes a random token and prints how to use it:
@@ -634,8 +642,12 @@ Cursor). It first asks the address in `--url`, or `http://127.0.0.1:<port>`, whe
   does: it drives a ludwie as new as itself on one of the twenty ports after it (the studio, which stepped round the
   same one), or else starts a session of its own on the first free one of them. With `--url` it drives the older one,
   and says so;
-- if one answers but asks for a token that `--token` did not give (or gave wrong), it fails with
-  `Error: the ludwie at <url> asks for a token: pass --token or set LUDWIE_TOKEN (a wrong one is refused too)`;
+- it sends [your key](#ludwie-key) to a ludwie on this computer (`http://localhost` or a loopback address), and
+  `--token` in its place; it sends the key nowhere else;
+- if one answers but asks for a token that `--token` did not give (or gave wrong), or for a key other than yours,
+  it fails with `Error: the ludwie at <url> asks for a token, or for a key other than yours: pass --token or set
+  LUDWIE_TOKEN (a wrong one is refused too)`, and says to restart a ludwie of yours started before `ludwie key
+  --new`;
 - if none answers and `--url` was given, it fails with `Error: no ludwie answers at <url>`;
 - otherwise it starts a session of its own and serves the web studio on `--port`, so you can open it to listen.
 
@@ -708,7 +720,7 @@ that teach it ludwie. [MCP tools](mcp.md#setting-up-a-client) covers each client
 | `cursor` | edits `~/.cursor/mcp.json`, and installs the skills in `~/.cursor/skills/` |
 | `codex` | edits `[mcp_servers.ludwie]` in `~/.codex/config.toml`, and installs the skills in `~/.codex/skills/` |
 | `print` | prints each assistant's own command for setting it up by hand (`claude mcp add`, `codex mcp add`, Cursor's install link), and the configuration for any other client, with the full path of this ludwie |
-| `--http` | connects over HTTP to a running studio instead of starting `ludwie mcp` (not for Claude Desktop or Codex) |
+| `--http` | connects Claude Code over HTTP to a running studio instead of starting `ludwie mcp`, and sets it to ask `ludwie key --header` for your key at each connection (refused for Claude Desktop, Codex and Cursor) |
 | `--no-skills` | connects the MCP server only |
 | `--remove` | takes ludwie, and its skills, out again |
 | `--port` | the port the `--http` URL uses (`LUDWIE_PORT`) |
@@ -722,6 +734,32 @@ window, start a new Codex or Claude Code session.
 `~/.claude/local`, `~/.npm-global/bin`, `/opt/homebrew/bin`, `/usr/local/bin`), and replaces a ludwie Claude Code
 already has. The studio's **Connect an assistant** does what `connect` does, and `ludwie doctor` lists the
 assistants that are connected.
+
+### `ludwie key`
+
+Says where your key is kept. A ludwie on this computer answers only the programs that send it, so a web page, or a
+program of another account on the same computer, cannot drive it. The key is made the first time ludwie needs it,
+as a file in ludwie's settings folder that only your account can read; `ludwie key` names the file on your
+computer:
+
+| system | the file |
+|---|---|
+| macOS | `~/Library/Application Support/ludwie/local-key` |
+| Linux | `~/.config/ludwie/local-key` (`$XDG_CONFIG_HOME/ludwie/local-key`) |
+| Windows | `%APPDATA%\ludwie\local-key` |
+
+With `LUDWIE_HOME` set, it is `$LUDWIE_HOME/local-key`. The studio, `ludwie mcp` and the assistants that start it
+send the key by themselves, and the address `ludwie serve` prints carries it to a browser. A program of your own
+sends it as `Authorization: Bearer <key>`.
+
+| flag | what it does |
+|---|---|
+| `--header` | prints it as the header an assistant sends, `{"Authorization":"Bearer <key>"}`: `ludwie connect claude-code --http` sets Claude Code to run this at each connection. When Claude Code names the address it connects to (`CLAUDE_CODE_MCP_SERVER_URL`), it prints the header only if a ludwie there shows that it holds the key, and `{}` otherwise |
+| `--new` | makes a new key, when the one kept may have been seen. A ludwie running then asks for the key it started with: quit the studio and start it again, restart the assistants that start ludwie, and run `ludwie connect claude-code --http` again for one connected over HTTP |
+
+A shared ludwie (`ludwie serve --public`, or `--host` with an address other than loopback) asks for its token
+instead, and `--token` replaces the key on 127.0.0.1 too. [The security
+model](../engineering/security.md#your-key) says what the key protects and what it does not.
 
 ### `ludwie update`
 

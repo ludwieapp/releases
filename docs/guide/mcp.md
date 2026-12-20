@@ -42,8 +42,11 @@ Claude Desktop starts its local servers itself, so `--http` is refused for it.
 
 ```sh
 ludwie connect claude-code          # runs: claude mcp add --scope user ludwie -- /path/to/ludwie mcp
-ludwie connect claude-code --http   # runs: claude mcp add --scope user --transport http ludwie http://127.0.0.1:7878/mcp
+ludwie connect claude-code --http   # runs: claude mcp add-json --scope user ludwie '{"type":"http", ...}'
 ```
+
+With `--http`, Claude Code connects to `http://127.0.0.1:7878/mcp` and asks `ludwie key --header` for your key each
+time it connects (its `headersHelper`), so its settings keep that command and never the key itself.
 
 The plugin brings the skills along: `claude plugin marketplace add ludwieapp/releases`, then
 `claude plugin install ludwie@ludwie`. When the `claude` command is not on your `PATH`, `connect` prints the
@@ -55,10 +58,11 @@ run that in only.
 
 ```sh
 ludwie connect cursor               # "ludwie": { "command": "/path/to/ludwie", "args": ["mcp"] }
-ludwie connect cursor --http        # "ludwie": { "url": "http://127.0.0.1:7878/mcp" }
 ```
 
-Both edit `mcpServers` in `~/.cursor/mcp.json` and keep a `.bak` copy. A project's `.cursor/mcp.json` takes the same
+This edits `mcpServers` in `~/.cursor/mcp.json` and keeps a `.bak` copy. `--http` is refused for Cursor: Cursor has
+no way to ask for your key when it connects, and the `ludwie` it starts sends the key and drives the ludwie already
+running, as an HTTP connection would. A project's `.cursor/mcp.json` takes the same
 entry. Cursor's install link adds it as well, after asking:
 [Add ludwie to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=ludwie&config=eyJjb21tYW5kIjoibHVkd2llIiwiYXJncyI6WyJtY3AiXX0=)
 starts the `ludwie` on your `PATH`; `ludwie connect print` prints a link with its full path.
@@ -84,7 +88,9 @@ leaves them out.
 
 `ludwie connect print` prints each assistant's own command (`claude mcp add`, `codex mcp add`, Cursor's install
 link) with the full path of this ludwie, the stdio configuration as JSON for Claude Desktop and any other client, and
-the HTTP address. `--port` (or `LUDWIE_PORT`) changes the port in the HTTP address.
+the HTTP address. `--port` (or `LUDWIE_PORT`) changes the port in the HTTP address. A client that connects over HTTP
+sends your key as `Authorization: Bearer <key>` (see [Your key](#your-key)); a client that starts `ludwie mcp` needs
+nothing more.
 
 ### ChatGPT and other assistants in the cloud
 
@@ -123,11 +129,12 @@ model](../engineering/security.md) explains what the token, `--public` and those
   open, you hear each render in the studio, and you can change things yourself between its calls. Undo in the studio
   takes back the assistant's changes too.
 - **A ludwie that asks for a token is running** (`serve --token`, or `--public`), and `ludwie mcp` was not given
-  that token: it stops with `the ludwie at http://127.0.0.1:7878 asks for a token: pass --token or set
-  LUDWIE_TOKEN (a wrong one is refused too)` rather than quietly working on a song of its own.
-- **Nothing is running**: `ludwie mcp` starts a session of its own and serves the web studio on `--port`. Open
-  `http://127.0.0.1:7878` to see and hear what the assistant does. If the port is taken by another program, the
-  session still works but has no web studio.
+  that token: it stops with `the ludwie at http://127.0.0.1:7878 asks for a token, or for a key other than yours`
+  rather than quietly working on a song of its own. A ludwie of yours started before `ludwie key --new` stops it the
+  same way, until it starts again with the new key.
+- **Nothing is running**: `ludwie mcp` starts a session of its own and serves the web studio on `--port`. Open the
+  studio (`ludwie studio`) to see and hear what the assistant does: it opens on that session. If the port is taken by
+  another program, the session still works but has no web studio.
 
 So open the studio before you start the assistant's chat. With `--url http://host:port` and `--token`, `ludwie mcp`
 drives a ludwie elsewhere, and fails if none answers there.
@@ -305,16 +312,36 @@ The assistant does better with what you want to hear than with what to type. Som
 Two habits help: ask the assistant to `get_song` before it edits a song you made in the studio, so it starts from
 what is there, and ask it to say what it changed in musical words, since you hear the result and it reads numbers.
 
+## Your key
+
+A ludwie on your computer answers only the programs that send your key: a file in ludwie's settings folder that only
+your account can read (`~/Library/Application Support/ludwie/local-key` on a Mac, `%APPDATA%\ludwie\local-key` on
+Windows, `~/.config/ludwie/local-key` on Linux). The studio, `ludwie mcp`, and the assistants that start it read it
+there and send it by themselves. So a web page you visit, or a program of another account on the same computer,
+cannot drive your ludwie, or open and save your files through it.
+
+```sh
+ludwie key            # says where the key is kept
+ludwie key --header   # the header a client sends: {"Authorization":"Bearer <key>"}
+ludwie key --new      # a new key, when the one kept may have been seen
+```
+
+After `ludwie key --new`, quit the studio and open it again, restart the assistants that start ludwie, and connect
+again the ones set up with `--http`: a ludwie that runs keeps asking for the key it started with. `ludwie serve`
+prints the link that opens the studio in a browser on this computer, with the key in it; the browser keeps a cookie
+for that run of ludwie until it is closed, never the key itself. Open the link again after ludwie starts again.
+
 ## MCP over HTTP
 
 The endpoint at `/mcp` is MCP's Streamable HTTP transport. Every request is a POST with
 `Content-Type: application/json` and `Accept: application/json, text/event-stream`; replies come as server-sent
 events. The first request is `initialize`, whose reply carries an `mcp-session-id` header that later requests send
 back. The endpoint sits behind the same guards as the rest of the server: loopback host names only unless `--public`,
-and the token when one is set.
+and your key, or the token when one is set.
 
 ```sh
 curl -si http://127.0.0.1:7878/mcp -H 'Content-Type: application/json' \
+  -H "$(ludwie key --header | jq -r '"Authorization: " + .Authorization')" \
   -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"1"}}}'
 ```

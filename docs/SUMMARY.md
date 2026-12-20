@@ -130,6 +130,7 @@
 - [0030 The visualizer](design/0030-the-visualizer.md)
 - [0031 What earlier versions made keeps working](design/0031-ludwie.md)
 - [0032 Stems as FLAC](design/0032-stems-as-flac.md)
+- [0033 A key for every ludwie on this computer](design/0033-a-key-for-every-local-ludwie.md)
 
 # Contributing
 

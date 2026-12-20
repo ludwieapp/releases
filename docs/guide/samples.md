@@ -355,6 +355,7 @@ like. You can also send the file to the [HTTP API](http-api.md#routes), or give 
 
 ```sh
 curl -X POST 'http://127.0.0.1:7878/api/takes?from=drop&name=vox&role=vocal' \
+  -H "$(ludwie key --header | jq -r '"Authorization: " + .Authorization')" \
   -H 'Content-Type: audio/wav' --data-binary @vocal.wav
 ```
 

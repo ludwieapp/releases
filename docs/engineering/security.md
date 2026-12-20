@@ -21,16 +21,19 @@ defences end.
 |---|---|---|
 | you, at your computer | yes | the studio, the CLI, `curl` |
 | assistants you connect | acting for you; their scripts are untrusted code | MCP over stdio or HTTP |
-| programs and users on the same computer | not defended against | 127.0.0.1, like you |
-| web pages in your browser | no | requests your browser sends to 127.0.0.1 |
+| programs of your own account | not defended against | 127.0.0.1 and your key, like you |
+| other accounts on the same computer | no | nothing: 127.0.0.1 asks for your key, which they cannot read |
+| web pages in your browser | no | requests your browser sends to 127.0.0.1, which carry no key |
 | machines on your network | no | nothing, unless you listen beyond loopback |
 | whoever holds your token | treated as you | a tunnel or the network, with `--public` |
 | hosts ludwie downloads from | partly: content is checked where it can be | |
 | files and blueprints you open | no | their contents |
 
-Two of these deserve a sentence each. A local process is outside the model: it can already read your files, and
-ludwie listening on loopback gives it nothing it lacks. A token holder is inside the model on purpose: the token is
-how you reach your own ludwie from a phone or a cloud assistant, so whoever has it is you.
+Three of these deserve a sentence each. A process of your own account is outside the model: it can already read
+your files and your key, and ludwie gives it nothing it lacks. Another account on the same computer is inside it:
+it reaches 127.0.0.1 as you do, so without [your key](#your-key) it could drive your ludwie and read and write your
+files through it. A token holder is inside the model on purpose: the token is how you reach your own ludwie from a
+phone or a cloud assistant, so whoever has it is you.
 
 ## The network
 
@@ -63,6 +66,59 @@ if it cannot read the answer. ludwie makes every state-changing request impossib
 CORS then allows reading answers only from pages served by `http://localhost`, `http://127.0.0.1` or `http://[::1]` on
 any port, so a local web app can use the API and a remote site cannot. The allowlist includes every local port, which
 means any local web server's pages, consistent with not defending against local processes.
+
+### Your key
+
+A ludwie that only this computer reaches (`studio`, `mcp`, and `serve` on loopback without `--public` or `--token`)
+answers only requests that carry your key, as `Authorization: Bearer` or as `?token=`, compared in constant time,
+or the cookie that `?token=` leaves a browser (below). Without it the answer is `401` with `this ludwie needs its
+token: the key ludwie's own programs send, which other accounts on this computer cannot read`, and what to do; an
+older `ludwie mcp`, `studio` or `doctor` reads that as a ludwie that wants a token.
+
+- **Where it is.** `local-key` in ludwie's settings folder (`ludwie key` names it): 32 hexadecimal digits, 128 random
+  bits from the operating system. It is made the first time ludwie needs it, under a hidden name with mode `0600`
+  on Linux and macOS, and then linked to its name, so the file is never readable by another account, not even for
+  a moment, and two ludwies that start at once agree on one key. On Windows the file takes the access list of the
+  account's own `AppData` folder, which other accounts cannot open. A file that holds no key, or on Linux and
+  macOS one another account could read, is never used: ludwie makes a new key in its place.
+- **Who sends it.** The studio window, `ludwie mcp` (to the ludwie it drives, and to the one it starts) and the
+  assistants that start `ludwie mcp`. They send it only to an address on this computer (`http://localhost` or a
+  loopback address), never to a `--url` elsewhere, and only to a ludwie there that shows it holds the key (next).
+  Claude Code connected over HTTP asks `ludwie key --header` for it at each connection, so it is written in no
+  configuration file; Cursor's configuration could only hold it as plain text, in a file that is often readable by
+  other accounts or kept in a dotfiles repository, so `ludwie connect cursor --http` is refused.
+- **How a program knows the ludwie is yours.** A program of another account can listen on a port of this computer
+  before ludwie starts there, or after it stops, and wait for the key. So a program of yours first asks the ludwie
+  there a random question: `X-Ludwie-Challenge`, 32 hexadecimal digits, with no key. A ludwie that asks for the key
+  answers `401` with `X-Ludwie-Proof`, the HMAC-SHA256, under the key, of the question and the port it listens on.
+  A program without the key cannot make that answer, and an answer passed on from a ludwie on another port names that
+  other port. The studio, `ludwie mcp` and `ludwie key --header` (for the address Claude Code names in
+  `CLAUDE_CODE_MCP_SERVER_URL`) send the key only after a right answer. A program that answers as a ludwie of this
+  version or later without the key is sent nothing and driven by no one. A ludwie older than this one asks for no key
+  and is sent none.
+- **The browser's cookie.** `?token=` with the key leaves the browser a cookie named for the port
+  (`ludwie_key_7878`), `HttpOnly; SameSite=Strict; Path=/`. It holds a random value of that run of ludwie, never the
+  key: a browser sends a cookie to every port of the computer's name, and a value of a run that has ended opens
+  nothing. A ludwie started again asks for the link again.
+- **What it does not change.** A ludwie with only your key counts as one nobody else reaches: the chat's agents
+  start, and commands read and write wherever you can. A token replaces the key: a ludwie with `--token` or
+  `--public` asks for its token alone.
+
+What the key does not do:
+
+- It does not keep out programs of your own account, or an administrator: they can read the file.
+- It does not rotate by itself. `ludwie key --new` makes a new one; a ludwie that runs keeps asking for the key it
+  started with until it starts again.
+- It goes as a bearer once the ludwie has answered. A program that stays connected (the studio window, `ludwie mcp`,
+  an assistant over HTTP) asks its question when it connects. When that ludwie stops while the program goes on, and
+  a program of another account takes the port before the next request, that request takes the key there. A question
+  with each request, or a proof that never sends the key, would close this; until then it is a known gap (below).
+- The browser's cookie opens that run of the ludwie to whoever holds it. A browser sends a cookie to every port of
+  the computer's name, so a page that another program serves on another port of that name gets the cookie once this
+  browser opens it, and can use it until the ludwie stops. Storage that the browser keeps apart for each port, with
+  the key sent as a header, would close this; until then it is a known gap (below).
+- The address `ludwie serve` prints carries the key, and lands in the browser's history once opened. On a terminal
+  it shows the key; when its output goes to a file or another program, it shows `<your key>` in its place.
 
 ### Tokens
 
@@ -102,7 +158,7 @@ quitting does.
 
 Starting an agent from the [chat](../getting-started/studio.md#talking-to-your-assistant-from-the-studio)
 (`POST /api/chat/agent`) runs a program on the computer ludwie runs on, so a ludwie others reach (`--public`, a
-token, or `--files`) refuses it, and a page on another site cannot send it (the API's guard and CORS). The programs
+token, or `--files`; not the key of one on this computer alone) refuses it, and a page on another site cannot send it (the API's guard and CORS). The programs
 are ludwie's own, fixed: `npx -y @agentclientprotocol/claude-agent-acp`, `npx -y @google/gemini-cli --acp` and
 `npx -y @agentclientprotocol/codex-acp`, as the [ACP registry](https://github.com/agentclientprotocol/registry) runs
 them, never one a request names. The agent works in the songs folder with ludwie's MCP
@@ -277,10 +333,16 @@ These are open, and listed so that nobody has to rediscover them:
 
 1. Sample pack archives (`tr909`, the FreePats organ) and user maps are not pinned by hash; a compromised host could
    serve different audio. GitHub-hosted packs are pinned by commit.
-2. The token never expires, and a `?token=` URL stays in browser history and in proxy and tunnel logs.
+2. The token and your key never expire, and a `?token=` URL stays in browser history and in proxy and tunnel logs.
 3. Caches do not shrink by themselves: decoded audio and Apple Loops cuts on disk, a session's last ten renders (other
    sessions' are deleted after 12 hours), and the one-shot and warp caches in memory. A token holder who keeps
    rendering and saving can fill the disk.
 4. `cancel` stops a mutation or an evolution after the current step but never a render, which runs to its end.
+5. A program that stays connected to a ludwie on this computer checks that the ludwie holds your key when it
+   connects, not before each request ([Your key](#your-key)). If the ludwie stops while the program goes on, a
+   program of another account that takes the port first gets the key with the next request.
+6. A browser sends the cookie of a ludwie on this computer to every port of the computer's name
+   ([Your key](#your-key)). A program of another account that serves a page on another port, and whose page the
+   person opens in the same browser, can use the cookie until the ludwie stops.
 
 Report anything else privately, as SECURITY.md describes.

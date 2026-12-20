@@ -127,7 +127,7 @@ Deleting the file is the same as never having answered.
 ## For maintainers
 
 - `node telemetry/test.mjs` checks that the Worker takes what ludwie sends and refuses everything else; a test in
-  `ludwie-cli` checks that it knows every command counted (all but `telemetry` and `thumbnail`).
+  `ludwie-cli` checks that it knows every command counted (all but `telemetry`, `thumbnail` and `key`).
 - `npx wrangler deploy` in `telemetry/` publishes it. Analytics Engine has to be enabled on the Cloudflare account once,
   in the dashboard.
 - `scripts/telemetry-report.sh [days]` sums the events of the last 30 days (or `days`) by event, command, version and

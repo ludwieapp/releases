@@ -62,8 +62,9 @@ Claude Desktop's extension is the release's `ludwie-<version>.mcpb`: opening it 
 neither has a client that cannot take them: the MCP tool `guide` reads them out (topic `songs` first).
 
 - Desktop clients start `ludwie mcp` themselves. Quit and reopen Claude Desktop after connecting.
-- With `--http`, Claude Code and Cursor connect to a studio that is already running (`http://127.0.0.1:7878/mcp`)
-  instead of starting their own.
+- With `--http`, Claude Code connects to a studio that is already running (`http://127.0.0.1:7878/mcp`) instead of
+  starting its own, and asks `ludwie key --header` for the person's key at each connection. Cursor has no way to send
+  the key over HTTP, so it always starts `ludwie mcp`, which sends it.
 - When a studio is running, `ludwie mcp` drives it, so the assistant edits the song the person has open and they
   hear each change. With no studio, it starts a session of its own and prints the address of its web studio.
 - Each assistant's own command adds the MCP server as well, without the skills:
@@ -94,7 +95,8 @@ has it controls ludwie.
   port 7878. `ludwie studio FILE` opens a song in it (a `.ludwie` project, a `blueprint.json` or a `.rhai`
   script); double-clicking a `.ludwie` file opens it in the installed app.
 - `ludwie serve`: the engine and the web studio at `http://127.0.0.1:7878`, for a browser or a machine without a
-  display.
+  display. A ludwie on the person's computer answers only programs that send their key, so open the address it
+  prints (`open http://127.0.0.1:7878/?token=... in a browser on this computer`), which carries it.
 
 ## When something goes wrong
 
@@ -109,7 +111,9 @@ Run `ludwie doctor` first; it names most problems. The common ones:
 | `macOS keeps ludwie out of your Downloads folder` (or Desktop, Documents) | macOS protects the folder until the person lets ludwie in: they turn it on in System Settings, Privacy & Security, Files and Folders, for the app the message names; or move the file into `~/Music/ludwie`. Do not guess at other paths |
 | `there is no file at ...: its folder holds ...` | the name was almost right (a straight quote for a curly one, a space): use the name the message gives |
 | the assistant shows no ludwie tools | the client was not restarted, or its configuration points at an old path: run `ludwie connect <client>` again |
-| `asks for a token` | the running ludwie was started with a token: pass `--token` (or set `LUDWIE_TOKEN`) to `ludwie mcp` |
+| `asks for a token, or for a key other than yours` | the running ludwie was started with a token: pass `--token` (or set `LUDWIE_TOKEN`) to `ludwie mcp`. One the person started before `ludwie key --new` asks for the key it started with: they quit it and start it again |
+| `this ludwie needs its token` | a ludwie on the person's computer answers only programs that send their key (`ludwie key` says where it is kept, never shows it): open the address `ludwie serve` prints; a program sends `Authorization: Bearer <key>` (`ludwie key --header` prints that header); an assistant set up with `--http` by an earlier ludwie: run `ludwie connect claude-code --http` again, or `ludwie connect cursor` for Cursor |
+| `answers as ludwie ... but does not show that it holds your key` | the program on that port is not one of the person's ludwies (each shows it holds their key before it is sent the key), and may be another account's program there to learn the key: nothing was sent to it. The person stops it if it is theirs, or starts ludwie on another port with `--port` |
 | the assistant and the studio show different songs, or the person says the studio does not show what you changed | call `version`: it says which ludwie you drive and whether a studio follows it. None follows when `ludwie mcp` started before the studio, with a session of its own (restart the assistant once the studio runs), or when an older ludwie holds the port (below). No `version` tool at all means the assistant was set up with a ludwie before 0.11: ask the person to connect it again from the studio and restart it |
 | the assistant knows fewer genres, tools or commands than this ludwie has, or the studio says an older ludwie holds the port | an older copy (often `~/.local/bin/ludwie` from the install script) is what the assistant starts, and what you change goes to its song, not the studio's: the studio's banner, **Stop it and take port 7878**, saves its song, stops it and serves the studio there; `ludwie doctor` names it; run `ludwie connect <assistant>` from the new one, remove or update the old copy, then restart the assistant |
 | `“ludwie” Not Opened` (macOS) | a release older than 0.8.0, or a build of one's own, which Apple has not notarized (the releases since are): download the latest, install with the `curl` command above, or System Settings, Privacy & Security, Open Anyway |

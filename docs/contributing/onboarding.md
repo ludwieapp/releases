@@ -135,7 +135,7 @@ Read with ludwie running. These make the code concrete:
 echo 'song("house", 9);' | ludwie script - --print          # a song's decisions, as a script
 ludwie make --genre house --seed 9 --short --no-ears          # the whole pipeline in ~10 s
 LUDWIE_DEBUG=1 ludwie make --genre house --short --no-ears  # with render timings
-ludwie serve --no-ears                                        # then: curl -s localhost:7878/api/state
+ludwie serve --no-ears                                        # then open the address it prints
 cargo test -p ludwie --test script                            # the language, end to end
 ```
 
