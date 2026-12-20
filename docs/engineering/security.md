@@ -236,6 +236,16 @@ available. The command line is not subject to the policy: you are running it.
   can, through `open`, `save` and `.s()`. That is the trust you give it by connecting it; `serve --files <dir>` fences
   it in.
 
+### Scratch folders
+
+A song on its way to the system's AAC or Apple Lossless encoder (`afconvert` on a Mac, `ffmpeg` elsewhere) is
+written into a scratch folder in the system's temporary folder, and the encoder writes its file there. The folder is
+new each time, has a name that no other program can guess, is for your account alone (mode `0700` on Linux and
+macOS), and is removed when the encoder is done (`ludwie_os::files::private_scratch_dir`). Where all accounts share
+the temporary folder (Linux's `/tmp`), another account could otherwise make the folder first, read the song, or put
+a link where the encoder writes. A Mac gives each account a temporary folder of its own, and Windows keeps it in the
+account's profile.
+
 ## Scripts
 
 Scripts come from you, from assistants, from files you open and from printed songs, so they run in a sandbox
