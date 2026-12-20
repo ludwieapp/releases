@@ -322,9 +322,11 @@ program of another account on the same computer, cannot drive it. The studio, `l
 up with `ludwie connect` send it by themselves. What gets the message instead:
 
 - **A browser tab opened on the bare address**, such as `http://127.0.0.1:7878/`, or left open while ludwie
-  started again. Open the address `ludwie serve` prints (`open http://127.0.0.1:7878/?token=... in a browser on this
-  computer`): the browser keeps a cookie for that run of ludwie until it is closed, never the key itself. After
-  ludwie starts again, or after `ludwie key --new`, open the address again.
+  started again. The studio says `ludwie at http://127.0.0.1:7878 did not let the studio in`. Open the address
+  `ludwie serve` prints (`open http://127.0.0.1:7878/#key=... in a browser on this computer`): the page takes the
+  key out of the address and keeps a value of that run of ludwie in its place, never the key itself, so that a
+  reload and other tabs of it open too. After ludwie starts again, or after `ludwie key --new`, open the address
+  that it prints then.
 - **A program of your own**, such as a script that calls the [HTTP API](http-api.md). Send the key as
   `Authorization: Bearer <key>`; `ludwie key --header` prints it as that header.
 - **An assistant connected over HTTP** by an earlier version: see [An MCP client shows no ludwie

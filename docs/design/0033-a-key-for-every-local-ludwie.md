@@ -54,6 +54,31 @@ start; a Unix socket or a Windows named pipe with the account's permissions, whi
 cannot open; asking the system which account holds the other end of each connection, which differs on each system
 and is racy; and the key itself in the browser's cookie, which a browser would send to a program on any other port.
 
+## Amended: the key in a page (20 December 2026)
+
+The cookie of one run left a gap. A browser sends a cookie to every port of the computer's name, whatever the cookie
+is called, so a page of another program on another port, opened in the same browser, could drive the person's ludwie
+with it until that ludwie stopped. This amendment replaces the cookie:
+
+- **A ludwie on this computer takes the key, or the value of its run, as `Authorization: Bearer` alone.** It sets no
+  cookie and reads none, and `?token=` opens nothing. A shared ludwie keeps its token as before: as the header, as
+  `?token=` and as its cookie.
+- **The page takes the key from its address.** `ludwie serve` prints `http://127.0.0.1:7878/#key=<key>`, and a
+  browser never sends what follows `#`. The page reads the key, takes it out of the address at once, and sends it as
+  the header to its own ludwie only, never to a server named with `?server=`.
+- **The page keeps a value of the run, never the key.** It asks `POST /api/session` for that value and keeps it in the
+  browser's `localStorage`, which the browser keeps apart for each port. A reload and the run's other tabs send it in
+  the key's place. It opens nothing once that ludwie stops.
+- **The page and its files load without the key**: a `GET` or `HEAD` outside `/api` and `/mcp`. They hold nothing of
+  the person's.
+- **Downloads go through a request of the page**, with the header, and then to the browser as a file: a link alone
+  would go without the key.
+- **A refused page says so.** It shows the ludwie's own words and does not change to the demo.
+
+Rejected: the key itself in `localStorage`, which opens every ludwie of the person on every port until
+`ludwie key --new`, where a value of one run opens one ludwie until it stops; and a cookie with each port in its name
+(`ludwie_key_<port>`), which is what the amendment replaces.
+
 ## Consequences
 
 - Another account on the same computer, and a web page, cannot drive the person's ludwie or reach their files through
@@ -66,10 +91,11 @@ and is racy; and the key itself in the browser's cookie, which a browser would s
   until it starts again.
 - Two ludwies that find a bad key file at the same moment can each put a key of their own in its place; the one whose
   key is not kept refuses every program until it starts again.
-- A browser tab asks for the link again after its ludwie starts again: the cookie it kept was of the run before.
-- The cookie still opens its run of the ludwie to a program on another port: a browser sends it to every port of the
-  computer's name, so a page of another program that the person opens in the same browser gets it. Storage that the
-  browser keeps apart for each port, with the key sent as a header, would close this; it is a known gap in the
+- A browser tab asks for the link again after its ludwie starts again: the value it kept was of the run before.
+- Since the amendment, a page of another program on another port has nothing to send: no cookie goes with its
+  requests, and it cannot read what the studio's page keeps.
+- The link with the key, opened while a program of another account holds its port, gives that program the key: the
+  page that reads it is that program's. The browser may also keep the link in its history. Both are known gaps in the
   security model.
 - A client checks the proof when it connects, not with each request. When its ludwie stops while the client goes on,
   a program of another account that takes the port before the client's next request gets the key with that request.

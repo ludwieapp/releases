@@ -190,9 +190,10 @@ request ─▶ CORS ─▶ security headers ─▶ guard ─▶ routes: /api/...
 - **The guard** refuses a `Host` that is not a loopback name unless the server is `--public`, then, with a token,
   accepts a matching `Authorization: Bearer`, `ludwie_token` cookie or `?token=` (which also sets the cookie, with
   `Secure` when `X-Forwarded-Proto` says https), comparing in constant time. With the person's key instead (a ludwie
-  only this computer reaches), it accepts the key as `Authorization: Bearer` or `?token=`, and the cookie
-  `ludwie_key_<port>`, which `?token=` sets to a random value of this run (`Guard::run`), never the key. To a request
-  that carries `X-Ludwie-Challenge` and no key it answers `401` with `X-Ludwie-Proof`
+  only this computer reaches), it accepts as `Authorization: Bearer` alone the key or a random value of this run
+  (`Guard::run`), which a page of the studio gets from `POST /api/session` (`http::session`) and keeps; it sets and
+  reads no cookie, and lets the studio's page and its files (`GET` or `HEAD` outside `/api` and `/mcp`) through
+  without either. To a request that carries `X-Ludwie-Challenge` and no key it answers `401` with `X-Ludwie-Proof`
   (`ludwie::config::key_proof`), which the person's programs check before they send the key
   (`mcp::probe_with`, `ludwie_ui::proven`).
 - **Commands** must be `application/json` and at most 1 MiB, and run on `spawn_blocking`, since an edit can take

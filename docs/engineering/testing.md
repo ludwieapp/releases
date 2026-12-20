@@ -140,6 +140,9 @@ pull request how the music changed.
   answers a missing file outside it exactly as an existing one, while a missing file inside is `does not exist`;
 - the HTTP guards: security headers, 403 for a foreign `Host`, 415 for a command that is not JSON, 400 for an unknown
   command, 401 without the token, 200 with `?token=` (and a cookie) or a bearer header;
+- a ludwie on this computer: 401 without your key, the studio's page and its files without it, 200 with the key or the
+  value of the run from `/api/session` as a bearer (a value another run refuses), and 401 with the key as `?token=` or
+  as a cookie, which sets none;
 - MCP over HTTP: initialize, list the tools, make a song, get a tool error for an unknown sound, read the song back as a
   script;
 - two saves asked for while the new song's render runs wait for it, then write the whole folder, each track's stem only

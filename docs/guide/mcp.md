@@ -328,8 +328,9 @@ ludwie key --new      # a new key, when the one kept may have been seen
 
 After `ludwie key --new`, quit the studio and open it again, restart the assistants that start ludwie, and connect
 again the ones set up with `--http`: a ludwie that runs keeps asking for the key it started with. `ludwie serve`
-prints the link that opens the studio in a browser on this computer, with the key in it; the browser keeps a cookie
-for that run of ludwie until it is closed, never the key itself. Open the link again after ludwie starts again.
+prints the link that opens the studio in a browser on this computer, with the key in it after `#key=`; the page
+takes the key out of the address and keeps a value of that run of ludwie in its place, never the key itself. Open the
+link again after ludwie starts again.
 
 ## MCP over HTTP
 

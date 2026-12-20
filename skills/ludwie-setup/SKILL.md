@@ -96,7 +96,7 @@ has it controls ludwie.
   script); double-clicking a `.ludwie` file opens it in the installed app.
 - `ludwie serve`: the engine and the web studio at `http://127.0.0.1:7878`, for a browser or a machine without a
   display. A ludwie on the person's computer answers only programs that send their key, so open the address it
-  prints (`open http://127.0.0.1:7878/?token=... in a browser on this computer`), which carries it.
+  prints (`open http://127.0.0.1:7878/#key=... in a browser on this computer`), which carries it.
 
 ## When something goes wrong
 

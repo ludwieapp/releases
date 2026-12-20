@@ -17,6 +17,7 @@ AUTH=$(ludwie key --header | jq -r '"Authorization: " + .Authorization')
 | route | answer |
 |---|---|
 | `GET /api/hello` | `{"name":"ludwie","was":"claudius","version":"0.1.0","state":1,"ears":false,"studio":{"version":"0.1.0","seconds":3}}`: is this ludwie (`was`: its name before, which versions 0.16 and earlier look for), which version, the state version, whether earshot's models are loaded, and the studio that follows it (the last to ask for the state with `?studio=`, in the last minute; `null` when none has) |
+| `POST /api/session` | `{"session": "<32 hexadecimal digits>"}`: a random value of this run of a ludwie that asks for your key, which a page of the studio keeps and sends in the key's place ([who may call it](#who-may-call-it)); 404 from a ludwie that asks for a token or for no key |
 | `GET /api/metrics` | how fast this ludwie has run since it started, in Prometheus' text format: for each of rendering, listening with the ears and decoding a recording, how many times (`ludwie_render_total`), the seconds of audio (`ludwie_render_audio_seconds_total`), the seconds they took (`ludwie_render_seconds_total`) and the last one's speed in seconds of audio a second (`ludwie_render_speed`); its version (`ludwie_build_info`), uptime and the song's changes. A Prometheus server can scrape it; nothing leaves the computer unless something asks |
 | `GET /api/state` | the [state](#the-state) at once |
 | `GET /api/state?since=N` | the state as soon as its version is past `N` ([long polling](#versions-and-long-polling)); a studio window adds `&studio=<its version>`, which `/api/hello` then reports |
@@ -435,10 +436,12 @@ DNS rebinding. It is not access control: any program on the machine can send `Ho
 
 **Your key.** A ludwie that only this computer reaches (`studio`, `mcp`, and `serve` on loopback without `--public`
 or `--token`) asks every request for your key, kept in a file that [`ludwie key`](cli.md#ludwie-key) names, as
-`Authorization: Bearer <key>` or as `?token=<key>` in the URL. `?token=` also answers with
-`Set-Cookie: ludwie_key_<port>=<value>; Path=/; HttpOnly; SameSite=Strict`, where the value is a random one of that
-run of ludwie and never the key, so a browser opened at `/?token=<key>` keeps working until that ludwie stops.
-Without the key the answer is 401. A program can ask the ludwie to show that it holds the key before it sends the
+`Authorization: Bearer <key>`. It takes the key in no other way: not as `?token=`, and not as a cookie. The studio's
+page and its files load without it (a `GET` or `HEAD` outside `/api` and `/mcp`). Without the key the answer is 401.
+The page takes the key from the address `ludwie serve` prints, after `#key=`, and asks
+`POST /api/session` (with the key) for `{"session": "<value>"}`: a random value of that run of ludwie, never the key,
+which it then sends as the bearer in the key's place. The value opens nothing once that ludwie stops; a ludwie that
+asks for a token or for no key answers 404 there. A program can ask the ludwie to show that it holds the key before it sends the
 key: a request with `X-Ludwie-Challenge: <16 to 128 hexadecimal digits>` and no key gets the 401 with
 `X-Ludwie-Proof`, the HMAC-SHA256, in hexadecimal, under the key, of `ludwie key proof`, the port the ludwie listens
 on and the question, joined by line feeds. A program that only answers on the port cannot make it. ludwie's own

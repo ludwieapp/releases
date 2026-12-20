@@ -575,8 +575,8 @@ Opens the studio window. It first asks `http://127.0.0.1:<port>` what answers th
   first free one of them, and shows a banner that says how to connect the assistant again;
 - a ludwie that asks for a token, or for a key other than [yours](#ludwie-key) (one that another account on this
   computer started, or one of yours started before `ludwie key --new`): it stops, since the window cannot send it,
-  and says to open `http://127.0.0.1:<port>/?token=<token>` in a browser, to start another studio with `--port`, or
-  to quit that ludwie and open the studio again;
+  and says to open `http://127.0.0.1:<port>/?token=<token>` in a browser (for a ludwie that asks for a token), to
+  start another studio with `--port`, or to quit that ludwie and open the studio again;
 - nothing: it starts a session and an HTTP server on 127.0.0.1 and `--port` (which also serves the web studio and
   MCP, and answers only programs that send your key), then opens the window on it. A port taken by another program
   stops it with `port 7878 is taken, by another ludwie or another program (--port picks another)`.
@@ -596,15 +596,16 @@ Runs the session and the HTTP server without a window: the web studio at `/`, th
 ```text
 $ ludwie serve
 ludwie at http://127.0.0.1:7878: web UI at /, API at /api, MCP at /mcp (your key required)
-open http://127.0.0.1:7878/?token=<your key> in a browser on this computer
+open http://127.0.0.1:7878/#key=<your key> in a browser on this computer
 ```
 
 It prints the address once the port is bound; a taken port stops it with `port 7878 is taken, by another ludwie
 or another program (--port picks another)`. On 127.0.0.1 it answers only programs that send [your
 key](#ludwie-key): the studio, `ludwie mcp` and the assistants set up with `ludwie connect` send it by themselves,
-and the link it prints carries it to a browser, which keeps a cookie for that run of ludwie, never the key, until the
-browser is closed. On a terminal the link holds the key itself; when stderr goes to a file or another program, it
-holds `<your key>` instead, so that the key stays out of logs.
+and the link it prints carries it to a browser after `#key=`, which a browser never sends. The studio's page takes
+the key out of the address and keeps a value of that run of ludwie in its place, never the key, so that a reload and
+other tabs open it too until that ludwie stops. On a terminal the link holds the key itself; when stderr goes to a
+file or another program, it holds `<your key>` instead, so that the key stays out of logs.
 
 | flag | default | what it does |
 |---|---|---|
