@@ -18,7 +18,9 @@ wrote out/deep_house-liquid-avenue-21/liquid-avenue.opus (Opus, 160 kbps, 4.3 MB
 ```
 
 The files are named after the song's title; when two share an extension, the later ones also carry their format
-(`liquid-avenue-mp3-192.mp3`). `--out` names the file for one format, or the folder for several.
+(`liquid-avenue-mp3-192.mp3`). A title that Windows keeps for a device (Con, Aux, Nul, Prn, Com1, Lpt1 and the like)
+gets a `_` after it on every system (`con_.mp3`), so that the files open on Windows too. `--out` names the file for
+one format, or the folder for several.
 
 In the studio, the **Export** menu in the toolbar downloads the latest render in any of the formats below, as a file
 named after the song (the app asks where to save it, a browser downloads it); formats this machine cannot write are
