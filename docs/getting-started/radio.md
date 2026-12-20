@@ -115,7 +115,9 @@ engine of its own writing the station's songs while your song stays as it is, an
 speaker that mutes it, the genres to keep to, **Save this song** (an MP3 in `~/Music/ludwie/radio`), and **Open in the studio**, which makes
 the song on air the studio's, the very song you heard (undo brings back the song you had). Your song and the radio take
 turns: playing one pauses the other. It plays on while its window is closed
-([design 0024](../design/0024-the-radio-in-the-app.md)).
+([design 0024](../design/0024-the-radio-in-the-app.md)). An assistant connected to ludwie can play it for you with
+its `radio` tool ([MCP](../guide/mcp.md)): say what plays and what played, tune in or pause, keep to genres, skip, save
+the song on air or open it in the studio.
 
 In the app the station samples as the studio's songs do: on the recordings gathered on this computer, and a few more
 the radio finds in the free libraries before it writes the song, for up to a minute while the song before plays (20

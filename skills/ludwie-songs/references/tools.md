@@ -17,6 +17,9 @@ to. On the command line, each command reads and writes song folders instead.
 | `listen` | `stems` | `ludwie render SONG/blueprint.json --stems` |
 | `play` | `section` ("drop 1") or `bar` (from 1), `stop` | the studio's play button, from the section or bar |
 | `phone` | `stop` | the studio's Play from a phone: opens the page with pads, keys and a turntable, and the studio shows its QR code to the person; refused when others can reach this ludwie |
+| `settings` | `look` (`dark`, `light` or `system`): without it, says the person's settings (the look, and in the app the statistics and the updates); with it, changes the look for the person (`change_settings`). The statistics and the updates are the person's to change | the studio's ? menu |
+| `radio` | `genres` (empty: every genre), `play` (true tunes in or plays, false pauses), `skip`, `save`, `open`: with none, what Infinite Radio plays and played in the app; with one, does it for the person (the `radio` command): keeps to the genres from the next song, tunes in or pauses, skips on the beat, saves the song on air as an MP3, or opens it as the song (undo brings back the song before) | the app's Infinite Radio window |
+| `visualizer` | `show` (true opens it, false closes it), `preset` (by its name), `full_screen` (true fills the screen, false back to its window), `keep` (true keeps the preset, false a new one every 30 seconds): with none, whether the app's visualizer shows, the preset showing and the presets there are; with one, does it for the person (the `visualizer` command) | the app's Visualizer window, or the whole screen |
 | `quick_fix` | `target` (an issue's, as the verdict's `quick fix (<target>)` lines name it; none: all of them): the fixes that need no search, a recording's tempo, a track's level, a band of the master, as one edit | |
 | `mutate` | `count` (1-32, default 4), `keep_best` | `ludwie mutate SONG/blueprint.json --n 4` |
 | `evolve` | `generations` (1-20, default 3), `children` (2-32, default 6) | `ludwie evolve --genre house --generations 4` |
@@ -102,6 +105,7 @@ Each control in the studio sends one command, and an assistant can send every on
 | Script: Run | `run_script` | `run_script` |
 | Sounds: Download the packs | `install_packs` | `install_packs` |
 | ? menu: Send feedback | `send_feedback` | |
+| ? menu: Look (statistics and updates read only) | `settings` | `change_settings` |
 | Record, and a take the person sends; Not now | `request_take`, `wait_for_take`; `command` | `request_take`; `cancel_take_request` |
 | Add a recording: whole, or its pieces sampled | `add_take`; `sample_pieces`, `redraw_pieces`, `keep_pieces` | `add_take`; `sample_pieces`, `redraw_pieces`, `keep_pieces` |
 | Check my pitch, and turning it down | `request_pitch_check`, `wait_for_pitch_check`; `command` | `request_pitch_check`; `cancel_pitch_check` |
