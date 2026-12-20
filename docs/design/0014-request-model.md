@@ -105,6 +105,33 @@ What it says:
   sets a level are the next thing to try, measured on the open rounds first.
 - The bar for the palette's first reader stays 90% of the sealed rounds, with next to no wrong changes. [DEPLOYMENT]
 
+## Version 19 (20 December 2026)
+
+v17f, the version before it, missed the same kinds of question again and again on the open rounds. People ask what a
+track does, what the song is called, which track is loudest or quietest, which tracks play, what is muted, and how much
+reverb the vocals have. The written ways said these in four to nine ways each, or not at all. v17f also read the talk
+around the window ("close the window") and greetings as changes to the song.
+
+- **The lessons**: DeepSeek V4.1 Flash wrote 7,215 messages of 18 such kinds, from a description of each kind and never
+  from an example. ludwie's lessons gave it the names of the tracks and the sections. DeepSeek then read each message
+  alone, without its kind. `ludwie-tune keep` kept a message only where the app reads that reading as the call of its
+  kind, and where no eval has the message: 5,702 of them. They cost US$1.18.
+- **The teaching** goes on from v17f's adapters: one time over the lessons made from templates and written ways, 12,030
+  lessons that DeepSeek had said in other words, and these 5,702, on a CPU machine (about 8 hours with the scoring,
+  US$13).
+- **The rule** was written before the lessons were: more of sealed round 13 right than v17f, with McNemar's exact test
+  under .05, no more wrong changes, and no set of the round worse. Then the same on sealed round 14, read once.
+
+| sealed round | v17f | v19 | better on | worse on | McNemar, one-sided | wrong changes |
+|---|---|---|---|---|---|---|
+| round 13, 1,029 items | 891 (86.6%) | 913 (88.7%) | 30 | 8 | p = .0002 | 41 to 36 |
+| round 14, 1,274 items | 1,074 (84.3%) | 1,092 (85.7%) | 38 | 20 | p = .012 | 60 to 51 |
+
+Both versions are read with the two fixes to ludwie's check of the model's calls (below). Most of the gain is in the
+questions: 29 better and 4 worse of the two rounds' 515. The requests of round 14 did not move (15 better, 15 worse).
+The model is still under the 90% bar for the palette's first reader, so the readings stay first. Its size and its speed
+stay the same, because the new adapters have the same shape as v17f's.
+
 ## Consequences
 
 - The model reads some of what the readings miss, one of the seven in round 5 ("bring the choir in again"), at a
