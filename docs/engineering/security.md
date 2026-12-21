@@ -329,11 +329,18 @@ decoder above. The packs on an unclear licence are opt-in and refuse to install 
   cargo, and the tokens are secrets of environments that only `main` may use. The site is built without secrets and
   deployed by a job that only uploads it.
 - Third-party GitHub Actions are pinned by commit SHA, checkouts do not keep credentials, and workflow permissions are
-  the minimum each job needs. Tools downloaded in CI (lychee, actionlint, zizmor, gitleaks, OSV-Scanner) are checked
-  against SHA-256 sums.
+  the minimum each job needs. Tools downloaded in CI (lychee, actionlint, zizmor, gitleaks, OSV-Scanner, Opengrep and
+  its rules) are checked against SHA-256 sums.
 - zizmor checks every workflow and action on each pull request for the known security mistakes of GitHub Actions:
   injections into scripts, tokens wider than the job needs, dangerous triggers, caches a pull request could poison. A
   finding it leaves out has its reason beside its line, or in `.github/zizmor.yml`.
+- Opengrep checks the code each change adds against Semgrep's community rules for Rust, JavaScript, Python and shell:
+  scratch files in the shared temporary folder, certificate checks turned off, weak hashes, commands built from input
+  and the like. A finding fails CI's *security patterns* job when the commit the change started from does not have it
+  too, so the findings of the code as it was, each read once, do not stop every change. A finding that is not a real
+  problem is marked on the line before it, `// nosemgrep: rust.lang.security.temp-dir` (the rule's name, without the
+  folder of the rules), with the reason beside it. The rules are licensed for internal use only (Semgrep Rules License
+  v1.0), so CI downloads them at one commit for each run, and they never go into the repository or a release.
 - No commit carries a secret or a person's details. gitleaks scans each commit for secrets and for personal data (a
   phone number, a private email address, a card number, a date of birth) before it is made, again before it is pushed,
   and once more in CI; `scripts/pii-check.sh` checks the same changes against a list of the maintainers' own details,

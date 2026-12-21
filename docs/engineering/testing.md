@@ -227,7 +227,8 @@ out; that code that differs by system is in `ludwie-os` (`cargo xtask os`); that
 MinGW; that the web studio builds with trunk; that the workspace builds on the minimum supported Rust version
 (`rust-version` in `Cargo.toml`); `cargo deny` (licences, advisories, sources); spelling with typos; that the book
 builds and its examples run; that the benchmarks build; the workflows and install scripts pass actionlint, zizmor,
-shellcheck and PSScriptAnalyzer; and the website builds, its internal links resolve (lychee, with the book at `/docs/`), and it
+shellcheck and PSScriptAnalyzer; that the code a change adds has none of the unsafe patterns of Opengrep's rules; and
+the website builds, its internal links resolve (lychee, with the book at `/docs/`), and it
 passes its smoke test. The only required check is `ci ok`, which passes only when each of them passed or was left
 out by a condition of its own: one that failed, was cancelled, or never ran because no runner took it fails it.
 [Development setup](../contributing/setup.md) covers installing the tools.

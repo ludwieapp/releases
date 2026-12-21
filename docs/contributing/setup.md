@@ -85,6 +85,7 @@ checks the builds without each of them, so a gated path cannot stop compiling un
 | [lychee](https://lychee.cli.rs) | checks the links between the pages of the built site |
 | [actionlint](https://github.com/rhysd/actionlint), [shellcheck](https://www.shellcheck.net) | check the workflows and the scripts in `scripts/` and `infra/` |
 | [zizmor](https://docs.zizmor.sh) | finds security mistakes in the workflows and actions (`.github/zizmor.yml`) |
+| [Opengrep](https://github.com/opengrep/opengrep) | finds known unsafe patterns in the code, with [Semgrep's community rules](https://github.com/semgrep/semgrep-rules) |
 | [gitleaks](https://github.com/gitleaks/gitleaks) | finds secrets and personal data in commits before they leave your computer (`.gitleaks.toml`) |
 | [osv-scanner](https://google.github.io/osv-scanner/) | checks the lockfiles against known vulnerabilities (`osv-scanner.toml`) |
 | Node.js 24 | runs the website's smoke test (Playwright) |
@@ -176,6 +177,7 @@ matching part, run it too:
 | dependencies | `cargo deny check` |
 | anything with words in it | `typos` |
 | workflows or scripts | `actionlint`, `zizmor --offline .` and `shellcheck scripts/*.sh scripts/ci/*.sh scripts/package/*.sh .githooks/* .claude/hooks/*.sh infra/aws/*/*.sh` |
+| code in Rust, JavaScript, Python or shell | with everything committed, `opengrep scan --baseline-commit "$(git merge-base HEAD origin/main)" --config RULES/rust --config RULES/javascript --config RULES/python --config RULES/bash .`, where `RULES` is Semgrep's rules at the commit `scripts/ci/install-scanners.sh` names: it shows only what your branch adds, as CI's *security patterns* job does |
 | a lockfile | `osv-scanner scan source --config osv-scanner.toml --lockfile Cargo.lock --lockfile site/package-lock.json` |
 | benchmarks | `cargo bench --no-run` |
 | the engine's main steps (composing, rendering, scripts, judging, encoding, decoding, scratches) | CI's `performance` job counts their instructions against the base's and fails one that takes more than 10 % more ([Performance tests](../engineering/testing.md#performance-tests)); `cargo xtask perf` on Linux with Valgrind counts them as it does. A change that slows one on purpose says so in the description: `perf: render +20% (why)` |
