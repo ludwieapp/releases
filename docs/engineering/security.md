@@ -329,8 +329,11 @@ decoder above. The packs on an unclear licence are opt-in and refuse to install 
   cargo, and the tokens are secrets of environments that only `main` may use. The site is built without secrets and
   deployed by a job that only uploads it.
 - Third-party GitHub Actions are pinned by commit SHA, checkouts do not keep credentials, and workflow permissions are
-  the minimum each job needs. Tools downloaded in CI (lychee, actionlint, gitleaks, OSV-Scanner) are checked against
-  SHA-256 sums.
+  the minimum each job needs. Tools downloaded in CI (lychee, actionlint, zizmor, gitleaks, OSV-Scanner) are checked
+  against SHA-256 sums.
+- zizmor checks every workflow and action on each pull request for the known security mistakes of GitHub Actions:
+  injections into scripts, tokens wider than the job needs, dangerous triggers, caches a pull request could poison. A
+  finding it leaves out has its reason beside its line, or in `.github/zizmor.yml`.
 - No commit carries a secret or a person's details. gitleaks scans each commit for secrets and for personal data (a
   phone number, a private email address, a card number, a date of birth) before it is made, again before it is pushed,
   and once more in CI; `scripts/pii-check.sh` checks the same changes against a list of the maintainers' own details,

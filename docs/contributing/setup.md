@@ -84,6 +84,7 @@ checks the builds without each of them, so a gated path cannot stop compiling un
 | [git-cliff](https://git-cliff.org) | turns commit messages into release notes (`cliff.toml`) |
 | [lychee](https://lychee.cli.rs) | checks the links between the pages of the built site |
 | [actionlint](https://github.com/rhysd/actionlint), [shellcheck](https://www.shellcheck.net) | check the workflows and the scripts in `scripts/` and `infra/` |
+| [zizmor](https://docs.zizmor.sh) | finds security mistakes in the workflows and actions (`.github/zizmor.yml`) |
 | [gitleaks](https://github.com/gitleaks/gitleaks) | finds secrets and personal data in commits before they leave your computer (`.gitleaks.toml`) |
 | [osv-scanner](https://google.github.io/osv-scanner/) | checks the lockfiles against known vulnerabilities (`osv-scanner.toml`) |
 | Node.js 24 | runs the website's smoke test (Playwright) |
@@ -99,7 +100,7 @@ cargo binstall trunk cargo-nextest mdbook cargo-deny typos-cli git-cliff lychee
 On macOS, Homebrew has all of them too:
 
 ```sh
-brew install trunk cargo-nextest mdbook cargo-deny typos-cli git-cliff lychee actionlint shellcheck node gitleaks osv-scanner
+brew install trunk cargo-nextest mdbook cargo-deny typos-cli git-cliff lychee actionlint zizmor shellcheck node gitleaks osv-scanner
 ```
 
 Then turn on the repository's git hooks, once per clone:
@@ -174,7 +175,7 @@ matching part, run it too:
 | the demo (`crates/ludwie-ui/src/mock/`, its engine's worker in `crates/ludwie-web`) | `cargo xtask site`, then `node site/tests/serve.mjs` and listen to `http://127.0.0.1:4321/studio/?mock`; `cargo clippy -p ludwie-web --target wasm32-unknown-unknown -- -D warnings` |
 | dependencies | `cargo deny check` |
 | anything with words in it | `typos` |
-| workflows or scripts | `actionlint` and `shellcheck scripts/*.sh scripts/ci/*.sh scripts/package/*.sh .githooks/* .claude/hooks/*.sh infra/aws/*/*.sh` |
+| workflows or scripts | `actionlint`, `zizmor --offline .` and `shellcheck scripts/*.sh scripts/ci/*.sh scripts/package/*.sh .githooks/* .claude/hooks/*.sh infra/aws/*/*.sh` |
 | a lockfile | `osv-scanner scan source --config osv-scanner.toml --lockfile Cargo.lock --lockfile site/package-lock.json` |
 | benchmarks | `cargo bench --no-run` |
 | the engine's main steps (composing, rendering, scripts, judging, encoding, decoding, scratches) | CI's `performance` job counts their instructions against the base's and fails one that takes more than 10 % more ([Performance tests](../engineering/testing.md#performance-tests)); `cargo xtask perf` on Linux with Valgrind counts them as it does. A change that slows one on purpose says so in the description: `perf: render +20% (why)` |
