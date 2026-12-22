@@ -427,9 +427,9 @@ A small **(?)** beside a setting whose name is not plain (Intensity, Transitions
 master's loudness) says in plain words what it does when you point at it, and opens the page of these docs that says
 more when you click it. Buttons and menu items say what they do when you point at them too.
 
-**?** in the bottom right corner opens the help menu: **Take the tour**, **Connect an assistant**, **Send feedback…**,
-**Look**, **Check for updates** and **Update automatically** and the switch for anonymous usage statistics (in the
-app), the documentation, and a form to report a problem.
+**?** in the bottom right corner opens the help menu: **Take the tour**, **Connect an assistant**, **Send feedback…**
+and **Report a problem…**, which open the same window, **Look**, **Check for updates** and **Update automatically**
+and the switch for anonymous usage statistics (in the app), and the documentation.
 
 **Send feedback…** (or "feedback" in the command palette) opens a window to tell the people who make ludwie what
 works, what doesn't and what you wish it did, in your words, with your email if you'd like an answer. ludwie's
