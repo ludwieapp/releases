@@ -137,7 +137,7 @@ Without one, `/` shows a page that says how to build it, and the API and MCP wor
 | `LUDWIE_HOME` | the cache folder above | where caches and session renders go, and where your voice, your themes and your key are kept |
 | `LUDWIE_PACKS` | the packs folder above | where packs are installed and read |
 | `LUDWIE_SAMPLES` | the samples folder above | where samples from online libraries are downloaded and read |
-| `LUDWIE_PACKS_CACHE_MB` | `3072` | memory for decoded sample-pack audio |
+| `LUDWIE_CACHE_MB` | an eighth of the computer's memory, from 512 to 4096 | memory, in MB, for the audio ludwie keeps to use again: decoded samples, stretched loops, one-shots and stems ([Memory](packs.md#memory)); `LUDWIE_PACKS_CACHE_MB`, its older name, is read when it is not set |
 | `LUDWIE_PORT` | `7878` | `--port` of `studio`, `serve`, `mcp`, `doctor` and `connect` |
 | `LUDWIE_TOKEN` | none | `--token` of `serve` and `mcp` |
 | `LUDWIE_WEB` | found as above | the web studio folder |

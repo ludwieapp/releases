@@ -143,8 +143,10 @@ into a 48 kHz stereo buffer:
 
 Decoded samples come from the cache in `decode.rs`: WAV through hound (keeping its loop points), everything else
 through `ludwie-decode`, at the file's own rate, with the silent tail trimmed and a short fade. The cache is shared
-by the whole process and bounded by `LUDWIE_PACKS_CACHE_MB` (3072): over budget, the least recently used samples
-that no voice holds are dropped until it is at 80 %. Concurrent requests for one file wait for a single decode.
+by the whole process and is a shelf of `ludwie-caches`, under the one budget of the audio kept to use again
+(`LUDWIE_CACHE_MB`): over budget, the least recently used audio that nothing holds goes until 80 % of the budget is
+kept. Concurrent requests for one file wait for a single decode. A file that a page hands over as its bytes
+(`provide_file`, in a browser) is kept outside the budget, since no disk holds it to decode it again.
 
 ## Credits
 

@@ -29,6 +29,7 @@ crates/
     data/genres/             the sixty-six genres, as data
     tests/ benches/          the engine's tests and benchmarks
   ludwie-packs/          sample packs: registry, installer, SFZ and Strudel maps, the player
+  ludwie-caches/         one memory budget for the audio kept to use again (decoded, stretched, one-shots, stems)
   ludwie-decode/         audio files to samples (symphonia and opus-pure, ffmpeg as fallback)
   earshot/                 the ears: earshot ported to Rust, CLAP and AudioSet on ONNX Runtime
   ludwie-api/            the HTTP API's types, shared with the web studio
