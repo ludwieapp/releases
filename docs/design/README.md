@@ -41,6 +41,7 @@ earth is it done this way?", and the answer is a trade-off rather than a mistake
 | [0031 What earlier versions made keeps working](0031-ludwie.md) | accepted: one rule names everything in the repository ludwie; what earlier versions made keeps working where it is (folders, variables, project files, the command, assistants), and installed apps update to ludwie by files published under both names |
 | [0032 Stems as FLAC](0032-stems-as-flac.md) | accepted: a song folder's stems are 24-bit FLAC files, a twentieth of the size of the float WAVs they replace; one gain for all of them when one would pass full scale, said in a README; WAV on request, for studios that do not open FLAC |
 | [0033 A key for every ludwie on this computer](0033-a-key-for-every-local-ludwie.md) | accepted: a ludwie on loopback answers only programs that send the person's key, a file only their account can read; the studio, `ludwie mcp` and Claude Code over HTTP send it by themselves; Cursor over HTTP is refused |
+| [0034 Audio kept by what it holds](0034-audio-kept-by-what-it-holds.md) | accepted: each recording, sample and take is an asset named by the hash of its bytes, kept once with a row of where it came from, its licence and who brought it in; stores behind one interface (memory, a folder for each computer, later the browser's storage and a server), every one passing the same tests; a render never waits on a store |
 
 ## The format
 

@@ -131,6 +131,7 @@
 - [0031 What earlier versions made keeps working](design/0031-ludwie.md)
 - [0032 Stems as FLAC](design/0032-stems-as-flac.md)
 - [0033 A key for every ludwie on this computer](design/0033-a-key-for-every-local-ludwie.md)
+- [0034 Audio kept by what it holds](design/0034-audio-kept-by-what-it-holds.md)
 
 # Contributing
 

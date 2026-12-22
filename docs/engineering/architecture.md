@@ -1,8 +1,8 @@
 # Architecture
 
-ludwie is a Cargo workspace of twelve crates. One of them, `ludwie`, is the engine and does all the music; the
-others decode and encode audio, manage sample packs, listen, find the studio's actions, edit, serve, draw and parse
-command lines around it.
+ludwie is a Cargo workspace. One of its crates, `ludwie`, is the engine and does all the music; the others decode and
+encode audio, manage sample packs, keep audio, listen, find the studio's actions, edit, serve, draw and parse command
+lines around it.
 
 ## The crates
 
@@ -28,6 +28,7 @@ command lines around it.
 | `ludwie` | the engine: theory, composition, patterns and scripts, synthesis, effects, rendering, the critic, evolution, analysis, the Apple Loops library | `ludwie-packs`, `earshot`, `ludwie-decode` |
 | `ludwie-decode` | audio files to samples: symphonia in pure Rust, and opus-pure for the Opus symphonia finds, so every format `ludwie-encode` writes reads back; ffmpeg as a fallback, limited to the one file and to 30 minutes; trims the encoder priming of AAC in CAF | symphonia, opus-pure |
 | `ludwie-encode` | samples to audio files: WAV, AIFF, FLAC, MP3 and Opus in Rust, Ogg Vorbis through libvorbis, AAC and Apple Lossless through the system's encoder | `ludwie-decode` |
+| `ludwie-assets` | the audio and artwork songs play, kept by what they hold ([0034](../design/0034-audio-kept-by-what-it-holds.md)): ids (the BLAKE3 hash of the bytes), each asset's row (where it came from, its licence and credit, who brought it in) and the stores that keep them behind one interface, in memory and in a folder of the computer; nothing uses it yet | serde, blake3; no crate of ludwie |
 | `ludwie-packs` | the sample packs: registry, installer, SFZ and Strudel-map readers, name resolution, the multi-sample player, credits; also the `ludwie-packs` binary | `ludwie-decode` |
 | `earshot` | a Rust port of the Python earshot: CLAP and the AudioSet tagger through ONNX Runtime, the calibrated vocabulary, realness, measurements | `ludwie-decode`, `ort` |
 | `ludwie-api` | the wire types of the HTTP API: plain serde structs, so they build for WebAssembly | serde |
