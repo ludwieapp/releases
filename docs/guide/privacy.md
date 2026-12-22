@@ -55,10 +55,13 @@ anything that tells you apart.
 
 It goes to `https://feedback.ludwie.com/v1/feedback`, a Cloudflare Worker whose source is `feedback/`
 in this repository. It checks the message and keeps those fields and the day it came, in a Cloudflare D1 database; it
-keeps no IP address. Cloudflare's rate limiting sees each address to let five messages a minute through at most, and
-keeps none of them. If the Worker fails, it writes what went wrong (the error and the path it was asked for) to
-Cloudflare's log, which keeps it for seven days; the log has no message, no request and no address. Only the people who make ludwie read what is kept. To have a message deleted, write to
-[privacy@ludwie.com](mailto:privacy@ludwie.com), saying what it said.
+keeps no IP address. It also sends a copy of the message, with the same fields, by email through Cloudflare to
+feedback@ludwie.com, the mailbox of the people who make ludwie, which Google's Gmail keeps. When you give an email
+address, an answer to that copy goes to it. Cloudflare's rate limiting sees each address to let five messages a minute
+through at most, and keeps none of them. If the Worker fails, it writes what went wrong (the error, the path it was
+asked for, or the number of a message whose copy did not go) to Cloudflare's log, which keeps it for seven days; the
+log has no message, no request and no address. Only the people who make ludwie read what is kept. To have a message
+deleted, here and in the mailbox, write to [privacy@ludwie.com](mailto:privacy@ludwie.com), saying what it said.
 
 ## Usage statistics
 
