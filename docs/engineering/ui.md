@@ -627,6 +627,11 @@ something new, and `await:<thing>~<words>` until what it says holds those words,
 `site/tests/memory.spec.mjs` remakes several recordings one after another in the browser's demo and records `memory`
 after each.
 
+In the same build the engine answers a self-test (`crates/ludwie-web/src/selftest.rs`). `site/tests/store.spec.mjs`
+starts the engine on a blank page and has it run, on the browser's own files, the tests that every store of audio
+passes (`BrowserStore` in `ludwie-assets`). It then checks that the next engine deletes the folder of an engine that
+has ended, and reports how long the engine takes to encode 210 seconds of the audio it makes.
+
 ## Building
 
 Natively, the studio is part of the `ludwie` binary (the `studio` feature, on by default) and of `ludwie-ui`. For

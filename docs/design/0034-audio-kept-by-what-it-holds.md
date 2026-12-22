@@ -41,10 +41,16 @@ and does not hold it.
 - **Stores keep the assets and their rows behind one interface.** The interface is asynchronous, because a browser's
   storage is asynchronous. One store keeps assets in memory. One store keeps them in a folder of the computer, one
   folder for each device, so that ten songs that play one sample keep one copy. One store reads several stores in
-  sequence, as one store. The browser's storage and a server come later. All stores pass the same tests.
+  sequence, as one store. One store keeps them in the browser's own files, which only ludwie's pages can see, with a
+  folder for the engine of each tab. A server comes later. All stores pass the same tests, the browser's store in a
+  browser.
 - **A store compares bytes with their id** when the bytes come in, and before it gives them out. If a file changed
   after the store kept it, the store gives an error and ludwie does not play the file. When ludwie puts the same bytes
   in again, the store repairs the file.
+- **The browser's store writes each file in place**, because the browsers have no standard way to rename a file. It
+  writes the bytes before their row, so a row never names bytes that are not there, and it compares the bytes with
+  their id when it reads them, as every store does. When the engine of a tab ends, its folder stays until the next
+  engine starts: a lock that the browser releases when the engine ends shows which folders are no longer in use.
 - **Many programs can share the folder store.** The store writes each file under a temporary name, then gives it its
   name. Thus a crash leaves no file that is only partly written. A program changes a row only while it holds a lock,
   and all programs on the computer use the same lock. Thus when two programs, or two versions of ludwie, add to one
