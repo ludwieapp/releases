@@ -281,11 +281,11 @@ made and licensed openly, each with its maker beside its name and its full credi
 licence) when the pointer rests on it ([credits](../credits.md#the-visualizers-presets)). The
 app draws them on the computer's graphics card. No picture flashes more than three times a second, in brightness or in
 deep red, over more than a small part of your view (a quarter of its central 10 degrees, as the Web Content
-Accessibility Guidelines measure it), whatever the song: where one would, it eases instead, for people whom flashing
-light can harm. The web demo draws them too, with WebGPU in a worker of its own, whose code loads the first time the
-visualizer opens: recent Chrome, Edge and Safari have WebGPU, and Firefox on Windows and on Macs with Apple silicon; in
-another browser the window says so. An assistant can open it for you too, choose a picture and fill the screen with it
-(its `visualizer` tool, [MCP](../guide/mcp.md)).
+Accessibility Guidelines measure it), whatever the song: where one would, that part of it turns darker and its light
+steadier instead, for people whom flashing light can harm. The web demo draws them too, with WebGPU in a worker of its
+own, whose code loads the first time the visualizer opens: recent Chrome, Edge and Safari have WebGPU, and Firefox on
+Windows and on Macs with Apple silicon; in another browser the window says so. An assistant can open it for you too,
+choose a picture and fill the screen with it (its `visualizer` tool, [MCP](../guide/mcp.md)).
 
 - **Setting it up.** Choose the input and its channel, the section the take starts with, a bar or two of count-in, and
   what it is (a vocal, a guitar playing chords ...). A MIDI keyboard's take is a part of the sound you choose, and a

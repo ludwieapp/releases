@@ -85,9 +85,9 @@ play and skip, and go when it stops; Esc brings the page back.
 
 The pictures move with the station's sound before the volume, so they move when the station is muted too. No picture
 flashes more than three times a second, in brightness or in deep red, over more than a small part of your view, as WCAG
-2.3.1 asks. The visualizer draws with WebGPU, which recent Chrome, Edge
-and Safari have, and Firefox on Windows and on Macs with Apple silicon; another browser says so in the picture's place.
-Its code loads the first time you turn it on.
+2.3.1 asks: where one would, that part of it turns darker and its light steadier instead. The visualizer draws with
+WebGPU, which recent Chrome, Edge and Safari have, and Firefox on Windows and on Macs with Apple silicon; another
+browser says so in the picture's place. Its code loads the first time you turn it on.
 
 ## Samples
 
