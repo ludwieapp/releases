@@ -77,9 +77,13 @@ Windows reads it, the other systems ignore it, and it needs no condition.
 ## What CI runs where
 
 The job `what macos and windows check` decides what runs on macOS and Windows, and says what it decided in the run's
-notices. Windows runs on GitHub's machines. macOS runs on ludwie's own Mac when the repository variable `MAC_RUNNER`
-holds its label, `ludwie-mac`, and on GitHub's macOS machines when the variable is empty. The packages
-(`packages.yml`) and the releases are always built on GitHub's machines.
+notices. macOS runs on ludwie's own Mac when the repository variable `MAC_RUNNER` holds its label, `ludwie-mac`.
+Windows runs on ludwie's own Windows machine when the variable `WIN_RUNNER` holds its label, `ludwie-win`: Windows 11
+on Arm, in a virtual machine on the same Mac. That machine checks the Arm64 build, and the x64 build, whose tests run
+through Windows' x64 emulation. When a variable is empty, its jobs run on GitHub's machines. GitHub's Windows machines
+are x64, so there the Arm64 job checks only that the code compiles, and says that its tests did not run. The packages
+(`packages.yml`), the updater check (`updates.yml`) and the releases are still built on GitHub's machines. They move
+to ludwie's own machines next.
 
 | run | Linux (ludwie's own runner) | macOS and Windows |
 |---|---|---|
@@ -100,18 +104,10 @@ after a change to the dependencies, the merge queue compiles the crates once. Ma
 queue's next runs download them. Only main and the merge queue may sign in to it. So the code of a pull request that
 has not passed review never reaches it. A job that cannot reach it compiles as before.
 
-ludwie's own Mac uses neither cache. It keeps its `target/` folder between jobs, as the Linux runner does. Before each
-job, a hook on the runner removes everything else that an earlier job left in the folder. It also removes `target/` when
-the disk has less than 30 GB free.
-
-Windows also runs on ludwie's own machine, as a trial beside GitHub's (`windows-ours.yml`): Windows 11 on Arm, in a
-virtual machine on the same Mac. On each run of the merge queue, it runs what the Windows job above runs, for the
-Arm64 build and for the x64 build, and it builds the whole app for both. The x64 tests run through Windows' x64
-emulation. It does not run on main, because main gets the code that the queue tested. At most one of its runs goes at
-a time, and one waits: a newer run of the queue takes the place of the run that waits. The trial gates nothing, and the
-merge queue does not wait for it. It runs while the repository variable `WIN_RUNNER` holds the machine's label,
-`ludwie-win`. When its results have agreed with GitHub's for a week, the Windows jobs move to it, as the macOS jobs
-did. Like the Mac, it keeps its `target/` folder between jobs.
+ludwie's own Mac and its Windows machine use neither cache. Each keeps its `target/` folder between jobs, as the Linux
+runner does. On the Mac, before each job, a hook on the runner removes everything else that an earlier job left in the
+folder. It also removes `target/` when the disk has less than 30 GB free. The Windows machine is one runner, so the
+Arm64 job and the x64 job of a run go one after the other.
 
 ## What this leaves out
 
