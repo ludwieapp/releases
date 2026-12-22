@@ -104,6 +104,15 @@ ludwie's own Mac uses neither cache. It keeps its `target/` folder between jobs,
 job, a hook on the runner removes everything else that an earlier job left in the folder. It also removes `target/` when
 the disk has less than 30 GB free.
 
+Windows also runs on ludwie's own machine, as a trial beside GitHub's (`windows-ours.yml`): Windows 11 on Arm, in a
+virtual machine on the same Mac. On each run of the merge queue, it runs what the Windows job above runs, for the
+Arm64 build and for the x64 build, and it builds the whole app for both. The x64 tests run through Windows' x64
+emulation. It does not run on main, because main gets the code that the queue tested. At most one of its runs goes at
+a time, and one waits: a newer run of the queue takes the place of the run that waits. The trial gates nothing, and the
+merge queue does not wait for it. It runs while the repository variable `WIN_RUNNER` holds the machine's label,
+`ludwie-win`. When its results have agreed with GitHub's for a week, the Windows jobs move to it, as the macOS jobs
+did. Like the Mac, it keeps its `target/` folder between jobs.
+
 ## What this leaves out
 
 - Libraries' own code for each system (winit, cpal, rfd, dirs): ludwie trusts what they offer to work the same on
