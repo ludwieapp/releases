@@ -58,7 +58,7 @@ makes it.
 A release can go out while such a pull request is open. Then git can merge its line into the section of that release,
 where the next release does not find it. CI stops the pull request before it merges and says how to move the line back
 under `## [Unreleased]` (`scripts/ci/released-notes.sh`). CI also stops every other change to the notes of a released
-version.
+version, and to its link at the end of the file.
 
 The release keeps what is under Unreleased at the top of its section and adds the generated lists under the headings
 of the same name. The GitHub release and the [What's new](../changelog.md) page show the paragraphs and headings
