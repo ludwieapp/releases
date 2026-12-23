@@ -73,6 +73,8 @@ the list before tuning in starts the engine, which says what it plays.
   engine writes again from what the station asked for: its genre, seed, tempo and key, and the recordings it sampled,
   which the studio fetches and cuts again before it writes the song. There every part of it can be changed, sampled,
   exported or carried on in ludwie.
+- **Played** lists the songs that have played, the newest first, twelve at most. Each one opens in the studio demo, as
+  **Open in the studio** opened it while it was on air.
 
 ## The visualizer
 
