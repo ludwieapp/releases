@@ -464,6 +464,15 @@ workers in the memory it gives the page, and when started as `ludwie-engine_load
 a four-minute deep-house song renders whole in about 19 s where the engine alone takes 29, synthwave in 20 where it
 takes 30, and trap in 12 where it takes 16, each the same to the sample.
 
+A file the page asks for (a download, `{"encode": {...}}`) is made by one more copy of the engine, started for it
+(`crates/ludwie-web/src/encoder.rs`). Encoding three and a half minutes of stereo as FLAC takes a browser 14 to 15 s,
+and an engine that encodes answers nothing meanwhile: no window of the song, no edit, no render. The engine hands the
+render's samples to the copy, which makes the file as the engine would (`export::encode`) and hands it back, so the
+engine's thread is held for about a tenth of a second. The samples and the file are handed over, not copied. Files asked
+for one after another wait their turn in the one copy, which stops when none waits and gives its memory back (half a
+gigabyte for three and a half minutes as FLAC); the engine's own memory never shrinks. On a phone, and once such a copy
+has stopped, the engine makes the files itself.
+
 What needs a computer of one's own the demo turns down, and says so: takes, folders, files written, installing packs
 (it plays [web editions](#the-demos-instruments) of them). Mutation
 and evolution run in its engine as the server's do, without the ears: a worker has no threads, so the engine judges
