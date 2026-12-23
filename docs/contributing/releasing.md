@@ -83,11 +83,14 @@ that within the minutes the month includes.
 | only docs, refactors, tests, builds, CI and chores | nothing: no release that day |
 
 When it is a version, the workflow starts `release-pr.yml` with it (step 1 below), turns on auto-merge for the release
-PR, waits until GitHub has merged it once *ci ok* passes (about half an hour), and starts `release.yml`, which
-publishes the release (step 4). It does all of that with its own `GITHUB_TOKEN`. GitHub starts no workflow for what that
-token does, except a dispatch, so the merge alone would not start `release.yml`, and the workflow starts it itself.
-The run the release PR does start, the check of its title, waits for someone to approve it, as an outside
-contributor's does (the bot is one to the repository's approval of workflows): the workflow approves it as it comes.
+PR, and waits until GitHub's merge queue has merged it once *ci ok* passes. The merge changes `Cargo.toml` on `main`,
+which starts `release.yml`, which publishes the release (step 4); the workflow starts `release.yml` itself only when no
+run of it started for the merge. Auto-merge is turned on by the release App
+([Secrets and settings](#secrets-and-settings) says what it is): the merge queue never took a release PR whose
+auto-merge the workflow's own `GITHUB_TOKEN` had turned on. When *ci ok* has passed and the queue has not taken the PR
+within 15 minutes, or the queue lets it go without merging it, the run stops and says why. A run of the release PR
+that waits for someone to approve it, such as the check of its title when the workflow's own token opened the PR, the
+workflow approves as it comes.
 
 - `gh workflow run daily-release.yml -f dry_run=true` says what it would release, and releases nothing.
 - A release PR an earlier run left open (its checks failed, or the merge queue did not merge it) is closed, and this
@@ -126,10 +129,10 @@ them again. Releasing by hand, below, works the same with or without them.
    checks the packages, once, on the code that merges, rather than once on the release branch and again in the queue.
    The PR shows the run as one check, *ci ok*, which links to the run and its jobs. If it is missing, run that command
    yourself.
-   The check of the PR's title waits for approval (*Approve and run* on its page, or
-   `gh api -X POST repos/ludwieapp/ludwie/actions/runs/<id>/approve`), which the scheduled release gives itself. With the
-   optional `RELEASE_TOKEN` secret (see below) the PR is opened with that token instead, and the title check needs no
-   approval.
+   The release App opens the PR, so GitHub starts the check of its title as it does for a person's PR. Without the App
+   the workflow opens the PR with its own token, and the title check then waits for approval (*Approve and run* on its
+   page, or `gh api -X POST repos/ludwieapp/ludwie/actions/runs/<id>/approve`), which the scheduled release gives
+   itself.
 
 3. **Read the notes, then merge.** To reword them, edit `CHANGELOG.md` on the release branch. Merge the PR once
    *ci ok* passes.
@@ -263,7 +266,7 @@ wherever the site is served.
 | `CLOUDFLARE_API_TOKEN` | `site` | `site.yml` | the site is built but not deployed (a notice says so) |
 | `CLOUDFLARE_ACCOUNT_ID` | `site` | `site.yml` | the same |
 | `HOMEBREW_TAP_TOKEN` | `release` | `release.yml` | the Homebrew formula is not updated |
-| `RELEASE_TOKEN` (optional) | `release-pr` | `release-pr.yml` | the workflow opens the release PR with its own token, which it may do only where workflows may open pull requests, and the check of its title waits for approval |
+| `RELEASE_APP_KEY`, and the variable `RELEASE_APP_CLIENT_ID` | `release-pr` | `release-pr.yml`, `daily-release.yml` | the scheduled release stops before it opens a release PR, which the merge queue would not take; `release-pr.yml` opens the PR with the workflow's own token, which it may do only where workflows may open pull requests, and the check of its title waits for approval |
 | `MACOS_CERTIFICATE`, `MACOS_CERTIFICATE_PASSWORD` | `release` | `release.yml` | the Mac app is signed ad hoc, and macOS asks before opening it |
 | `MACOS_NOTARY_KEY`, `MACOS_NOTARY_KEY_ID`, `MACOS_NOTARY_ISSUER` | `release` | `release.yml` | the Mac app is signed but not notarized, so macOS still asks |
 | `PUBLIC_COPY_APP_KEY`, and the variable `PUBLIC_COPY_APP_CLIENT_ID` | `release` | `public-copy.yml` | no release and no docs reach the public repositories, so nobody can download the release |
@@ -314,8 +317,17 @@ on ludwie's own runners, which run every pull request's code. They run in the en
 access token (GitHub, *Settings*, *Developer settings*, *Fine-grained tokens*) for that repository only, with
 *Contents: Read and write*.
 
-**Release PRs.** `RELEASE_TOKEN` is a fine-grained token for `ludwieapp/ludwie` with *Contents* and *Pull requests:
-Read and write*. A GitHub App token works as well.
+**Release PRs.** The release App, *ludwie releases*, is a GitHub App of the organisation, installed on
+`ludwieapp/ludwie` alone. In the organisation's settings, *Developer settings*, *GitHub Apps*, *New GitHub App*: no
+webhook, the permissions *Contents* and *Pull requests: Read and write*, *Checks* and *Commit statuses: Read-only*,
+installable only on this account; then install it with only this repository chosen. `RELEASE_APP_CLIENT_ID` is its
+client ID (`gh variable set RELEASE_APP_CLIENT_ID --repo ludwieapp/ludwie --env release-pr`), and `RELEASE_APP_KEY` a
+private key made on its page (`gh secret set RELEASE_APP_KEY --repo ludwieapp/ludwie --env release-pr < key.pem`). An
+app's key does not expire. `release-pr.yml` opens the release PR as the App, so that GitHub starts the PR's checks as
+it does for a person's. `daily-release.yml` turns on auto-merge as the App: GitHub's merge queue never took a release
+PR whose auto-merge the workflow's own token had turned on (v0.20.0 and v0.20.1, December 2026), and it took a pull
+request whose auto-merge the App turned on. Each workflow makes the App's token in the step that needs it, for this
+repository alone and only its contents and pull requests.
 
 Fine-grained tokens expire, after a year at most. When one has, the job that uses it fails with a 401; make a new
 token and set the secret again.
@@ -323,9 +335,9 @@ token and set the secret again.
 The repository settings that the release depends on (squash merges with the PR title, the ruleset that requires *ci
 ok* on `main` through the merge queue, the ones that keep `v*` tags from being moved or deleted and let only admins
 push `hotfix/*` branches, immutable releases, the three environments, and permission for workflows to open pull
-requests, which `release-pr.yml` needs without `RELEASE_TOKEN`) are made by `scripts/github-setup.sh`. The
+requests, which `release-pr.yml` needs without the release App) are made by `scripts/github-setup.sh`. The
 organisation or the enterprise can forbid workflows to open pull requests in all of its repositories (*Policies*,
-*Actions*, *Workflow permissions*): the script then says so, and `release-pr.yml` needs `RELEASE_TOKEN` until that
+*Actions*, *Workflow permissions*): the script then says so, and `release-pr.yml` needs the release App until that
 policy allows it. Run it once the repository exists, and again after it moves to another owner or plan. Running it
 again is harmless: it puts back any setting that moved away from what it says. Two of its variables change how
 releases work:
@@ -333,7 +345,7 @@ releases work:
 - `RELEASE_REVIEWERS=devlato` makes every release wait for that person's approval before *publish* runs. Without it,
   merging a release PR releases.
 - `REVIEWS=1` requires an approving review on every pull request. It also stops workflows from opening (and so from
-  approving) pull requests, so `release-pr.yml` then needs `RELEASE_TOKEN`.
+  approving) pull requests, so `release-pr.yml` then needs the release App.
 
 An approval only means a person looked if the person is the only one holding their token. An agent that works with
 the maintainer's own `gh` login can approve as the maintainer; give agents a token or an account of their own.

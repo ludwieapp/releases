@@ -44,8 +44,10 @@ the job and can be read.
 - Pull request titles carry weight: a vague title becomes a vague changelog line. The title check stops malformed ones,
   not uninformative ones.
 - Squash merging loses the commits inside a pull request from `main`'s history.
-- A pull request opened with the workflow's own token starts no workflows, so the release workflow starts CI on the
-  release branch itself, or opens the pull request with a `RELEASE_TOKEN` when one is configured.
+- Pushing to a pull request starts no CI, so the release workflow starts CI on the release branch itself. It opens the
+  pull request as the release App, a GitHub App installed on this repository alone, and the scheduled release turns on
+  auto-merge as the App: GitHub's merge queue never took a release pull request whose auto-merge the workflow's own
+  token had turned on.
 - Two targets are experimental: Intel macOS (no ONNX Runtime build exists for it) and Windows (not verified yet). Their
   failures leave them out of a release instead of stopping it.
 - Fixes go into the next release only; there are no maintenance branches for older versions.
