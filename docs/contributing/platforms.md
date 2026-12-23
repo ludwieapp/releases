@@ -81,9 +81,17 @@ notices. macOS runs on ludwie's own Mac when the repository variable `MAC_RUNNER
 Windows runs on ludwie's own Windows machine when the variable `WIN_RUNNER` holds its label, `ludwie-win`: Windows 11
 on Arm, in a virtual machine on the same Mac. That machine checks the Arm64 build, and the x64 build, whose tests run
 through Windows' x64 emulation. When a variable is empty, its jobs run on GitHub's machines. GitHub's Windows machines
-are x64, so there the Arm64 job checks only that the code compiles, and says that its tests did not run. The packages
-(`packages.yml`), the updater check (`updates.yml`) and the releases are still built on GitHub's machines. They move
-to ludwie's own machines next.
+are x64, so there the Arm64 job checks only that the code compiles, and says that its tests did not run. The Windows
+installer check (`packages.yml`) and the Windows updater check (`updates.yml`) run on the Windows machine too. The
+installer is for x64 Windows, and the machine runs it through the same emulation. The macOS package check and the
+releases are still built on GitHub's machines. They move to ludwie's own machines next.
+
+Started by hand, the package and updater checks can run the jobs of one system alone (their input `system`), so a
+check of a change to one system's jobs uses no other system's minutes:
+
+```sh
+gh workflow run packages.yml --ref <branch> -f system=windows
+```
 
 | run | Linux (ludwie's own runner) | macOS and Windows |
 |---|---|---|
@@ -105,9 +113,12 @@ queue's next runs download them. Only main and the merge queue may sign in to it
 has not passed review never reaches it. A job that cannot reach it compiles as before.
 
 ludwie's own Mac and its Windows machine use neither cache. Each keeps its `target/` folder between jobs, as the Linux
-runner does. On the Mac, before each job, a hook on the runner removes everything else that an earlier job left in the
-folder. It also removes `target/` when the disk has less than 30 GB free. The Windows machine is one runner, so the
-Arm64 job and the x64 job of a run go one after the other.
+runner does. On each of them, before each job, a hook on the runner removes everything else that an earlier job left in
+the folder. It also removes `target/` when the disk has less than 30 GB free. The Windows machine is one runner, so the
+Arm64 job and the x64 job of a run go one after the other. It also keeps its account between jobs, where GitHub's
+machines start clean. So the installer and updater checks start and end by uninstalling any ludwie that an earlier
+job left in that account (`scripts/ci/windows-leftovers.ps1`). Otherwise the updater check would leave the latest
+release installed, and the next check's installer would stop, because it does not put a version over a newer one.
 
 ## What this leaves out
 
