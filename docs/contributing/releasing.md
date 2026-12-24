@@ -368,7 +368,10 @@ The same computers run the macOS and Windows checks of pull requests, but each r
 its own, which runs nothing else, and the CI accounts cannot read or change its files. The release runners belong to
 the organization's runner group `release`, which only `release.yml` on `main` may use: a workflow of a pull request,
 or of another branch, cannot get them. A release job starts from a clean checkout, as on GitHub's machines, and the
-job that signs takes its certificate into a keychain of its own, which it deletes at its end.
+job that signs takes its certificate into a keychain of its own, which it deletes at its end. Apple's intermediate
+certificate that issued it (`packaging/macos/DeveloperIDG2CA.cer`, as Apple publishes it) goes into that keychain too:
+our release Mac's keychains do not have it, and without it the signing tools find no valid certificate there. GitHub's
+Macs do not need it, as the job signed there before it was added.
 
 To check a change to the release machines before a real release uses them, run the release without publishing:
 
