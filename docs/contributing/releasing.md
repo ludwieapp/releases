@@ -140,7 +140,9 @@ them again. Releasing by hand, below, works the same with or without them.
 4. **The release builds itself.** The merge changes `Cargo.toml` on `main`, which starts `release.yml`:
 
    - *plan* decides whether this commit is a release: it is on `main` and is the merge of the release PR,
-     `CHANGELOG.md` has a section for the version in `Cargo.toml`, and there is no published release for it yet;
+     `CHANGELOG.md` has a section for the version in `Cargo.toml`, and there is no published release for it yet. The
+     merge queue merges one pull request at a time (`scripts/github-setup.sh`), so the merge of the release PR is a
+     push of its own, and the newest commit of that push;
    - *web studio* builds the WebAssembly studio once, for every archive;
    - *build* runs `cargo xtask dist --target <target>` on one runner per target (below; the macOS and Windows ones
      on [ludwie's release machines](#the-release-machines)), on Linux
