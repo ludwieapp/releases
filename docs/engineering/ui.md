@@ -630,7 +630,9 @@ asks for it, so that the screenshots of other steps do not have its card in them
 A run also says what the studio shows, a line `<thing>: <what>` each time it changes (on stderr, and in the browser's
 console), which the browser tests read (`heard` in `site/tests/ludwie.mjs`): among them `busy`, `toast`, `analysis`,
 `log`, `chosen` (the name of the recording chosen in the New song window), `settled` (`yes` once no job runs and the
-player holds the song as it is) and `memory` (the bytes of memory the engine in a browser and each worker of its crew
+player holds the song as it is), `palette` (`open` in the frame that opens it, then the words typed and the first row
+they find, or what it hears; its field has the keyboard from the next frame on, so a test types only once it says
+`open`) and `memory` (the bytes of memory the engine in a browser and each worker of its crew
 hold, as `State::memory` says them, and the studio's own in a browser). `await:<thing>` waits until a thing says
 something new, and `await:<thing>~<words>` until what it says holds those words, each for two minutes at most.
 `site/tests/memory.spec.mjs` remakes several recordings one after another in the browser's demo and records `memory`
