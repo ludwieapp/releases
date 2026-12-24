@@ -83,8 +83,10 @@ on Arm, in a virtual machine on the same Mac. That machine checks the Arm64 buil
 through Windows' x64 emulation. When a variable is empty, its jobs run on GitHub's machines. GitHub's Windows machines
 are x64, so there the Arm64 job checks only that the code compiles, and says that its tests did not run. The Windows
 installer check (`packages.yml`) and the Windows updater check (`updates.yml`) run on the Windows machine too. The
-installer is for x64 Windows, and the machine runs it through the same emulation. The macOS package check and the
-releases are still built on GitHub's machines. They move to ludwie's own machines next.
+installer is for x64 Windows, and the machine runs it through the same emulation. The releases go to the same two
+computers when variables of their own name them, to runners in accounts of their own
+([The release machines](releasing.md#the-release-machines)). The macOS package check still runs on GitHub's Macs,
+and moves to ludwie's own Mac next.
 
 Started by hand, the package and updater checks can run the jobs of one system alone (their input `system`), so a
 check of a change to one system's jobs uses no other system's minutes:

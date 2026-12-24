@@ -142,7 +142,8 @@ them again. Releasing by hand, below, works the same with or without them.
    - *plan* decides whether this commit is a release: it is on `main` and is the merge of the release PR,
      `CHANGELOG.md` has a section for the version in `Cargo.toml`, and there is no published release for it yet;
    - *web studio* builds the WebAssembly studio once, for every archive;
-   - *build* runs `cargo xtask dist --target <target>` on one runner per target (below), on Linux
+   - *build* runs `cargo xtask dist --target <target>` on one runner per target (below; the macOS and Windows ones
+     on [ludwie's release machines](#the-release-machines)), on Linux
      `cargo xtask dist --target <target> --headless` and `scripts/package/linux.sh` too, which makes the `.deb`,
      `.rpm` and AppImage, and on Windows `scripts/package/windows.ps1`, which makes the installer with WiX;
    - *macOS app* puts each Mac build into ludwie.app and a disk image of its own, one for Apple silicon and one for
@@ -192,11 +193,11 @@ ludwie-0.5.0-aarch64-apple-darwin/
 
 | target | built on | archives |
 |---|---|---|
-| `aarch64-apple-darwin` | `macos-latest` | the studio and the ears |
-| `x86_64-apple-darwin` | `macos-latest`, cross-compiled | no ears: ort has no ONNX Runtime for Intel Macs |
+| `aarch64-apple-darwin` | the release Mac (`macos-latest` without it) | the studio and the ears |
+| `x86_64-apple-darwin` | the release Mac (`macos-latest` without it), cross-compiled | no ears: ort has no ONNX Runtime for Intel Macs |
 | `x86_64-unknown-linux-gnu` | `ubuntu-24.04` | the studio and the ears, and a `-headless` one; glibc 2.38 or newer |
 | `aarch64-unknown-linux-gnu` | `ubuntu-24.04-arm` | the same |
-| `x86_64-pc-windows-msvc` | `windows-latest` | experimental, no ears |
+| `x86_64-pc-windows-msvc` | the release Windows machine (`windows-latest` without it), cross-compiled from Arm64 | experimental, no ears |
 
 Without the ears, verdicts use meters and music theory. `xtask/src/dist.rs` says which targets leave them out
 (`NO_EARS`): ort has no ONNX Runtime for Intel Macs, and its Windows ONNX Runtime always links DirectML and
@@ -350,6 +351,34 @@ releases work:
 An approval only means a person looked if the person is the only one holding their token. An agent that works with
 the maintainer's own `gh` login can approve as the maintainer; give agents a token or an account of their own.
 
+## The release machines
+
+The macOS and Windows jobs of `release.yml` run on ludwie's own machines: a Mac, and a Windows machine (Windows 11
+on Arm, which builds the x64 release as GitHub's machines do). Two repository variables name them:
+
+| variable | label | what runs there |
+|---|---|---|
+| `MAC_RELEASE_RUNNER` | `ludwie-mac-release` | the two Mac builds, then *macOS app*, which signs and notarizes |
+| `WIN_RELEASE_RUNNER` | `ludwie-win-release` | the Windows build and its installer |
+
+When a variable is empty, its jobs run on GitHub's `macos-latest` or `windows-latest`, as before. So when a release
+machine is down, emptying its variable lets a release go out.
+
+The same computers run the macOS and Windows checks of pull requests, but each release runner runs in an account of
+its own, which runs nothing else, and the CI accounts cannot read or change its files. The release runners belong to
+the organization's runner group `release`, which only `release.yml` on `main` may use: a workflow of a pull request,
+or of another branch, cannot get them. A release job starts from a clean checkout, as on GitHub's machines, and the
+job that signs takes its certificate into a keychain of its own, which it deletes at its end.
+
+To check a change to the release machines before a real release uses them, run the release without publishing:
+
+```sh
+gh workflow run release.yml -f dry_run=true
+```
+
+It builds the version on `main`, released or not, signs and notarizes the Mac app, and writes the release notes.
+It publishes nothing and makes no tag. The run keeps its archives for three days (the run's page, *Artifacts*).
+
 ## Homebrew
 
 ```sh
@@ -414,3 +443,20 @@ Only admins can create and push `hotfix/*` branches (a ruleset), and `release.ym
 but `main`. The release is built and tagged on the hotfix branch; the site is only deployed from `main`. Then bring the
 version and the changelog back to `main`: open a pull request that cherry-picks the release commit, keeping
 0.5.1's section under Unreleased.
+
+[The release machines](#the-release-machines) take only `release.yml` on `main`. Before you start the release, give
+the runner group `release` the hotfix branch too, and take it away when the release is out. Only an organization
+owner can change the group:
+
+```sh
+group=$(gh api orgs/ludwieapp/actions/runner-groups --jq '.runner_groups[] | select(.name == "release") | .id')
+main=ludwieapp/ludwie/.github/workflows/release.yml@refs/heads/main
+hotfix=ludwieapp/ludwie/.github/workflows/release.yml@refs/heads/hotfix/v0.5.1
+gh api -X PATCH "orgs/ludwieapp/actions/runner-groups/$group" -F restricted_to_workflows=true \
+  -f "selected_workflows[]=$main" -f "selected_workflows[]=$hotfix"
+# when the release is out:
+gh api -X PATCH "orgs/ludwieapp/actions/runner-groups/$group" -F restricted_to_workflows=true \
+  -f "selected_workflows[]=$main"
+```
+
+If you do not, the macOS and Windows jobs wait for a runner that never takes them.
