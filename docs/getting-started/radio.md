@@ -115,11 +115,12 @@ it, and comes back up when the original ends or is stopped; the next song on air
 The studio app has Infinite Radio too: the radio button on the top bar, beside the phone's (a dot sending waves both ways), **Listen to Infinite Radio** before a song is open, **Infinite Radio…** in the **?** menu, or Cmd+K. It plays the same way, with an
 engine of its own writing the station's songs while your song stays as it is, and the same controls: Tune in, Skip, the
 speaker that mutes it, the genres to keep to, **Save this song** (an MP3 in `~/Music/ludwie/radio`), and **Open in the studio**, which makes
-the song on air the studio's, the very song you heard (undo brings back the song you had). Your song and the radio take
-turns: playing one pauses the other. It plays on while its window is closed
+the song on air the studio's, the very song you heard (undo brings back the song you had). **Played** lists the songs
+that played before it, the newest first, twelve at most, and a click on one opens it in the studio the same way. Your
+song and the radio take turns: playing one pauses the other. It plays on while its window is closed
 ([design 0024](../design/0024-the-radio-in-the-app.md)). An assistant connected to ludwie can play it for you with
 its `radio` tool ([MCP](../guide/mcp.md)): say what plays and what played, tune in or pause, keep to genres, skip, save
-the song on air or open it in the studio.
+the song on air, or open it or a song that played before it in the studio.
 
 In the app the station samples as the studio's songs do: on the recordings gathered on this computer, and a few more
 the radio finds in the free libraries before it writes the song, for up to a minute while the song before plays (20
