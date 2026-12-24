@@ -347,7 +347,7 @@ measurement that fails on such an input says the same.
   `AudioBufferSourceNode` starts it at a set time on the context's clock, a quarter of a second after the input
   listens.
 - **The input.** `getUserMedia` asks for the chosen input with the browser's echo cancelling, noise suppression and
-  gain control off. It goes to an AudioWorklet (`record-worklet.js`, which trunk copies beside the page). The worklet
+  gain control off. It goes to an AudioWorklet (`recorder-worklet.js`, which trunk copies beside the page). The worklet
   hands the page about 43 ms at a time, each chunk stamped with the context frame its first sample reached the
   worklet in. `Captured` puts the chunks together, with silence for frames that went missing, each a dropout.
   Told to stop, the worklet hands over what it still holds and says it is done; the window waits for that, three
