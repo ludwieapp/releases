@@ -36,9 +36,11 @@ A shared ludwie (`--public`, or an address others reach) asks for a token alread
   no key; the ludwie answers on its 401 with `X-Ludwie-Proof`, the HMAC-SHA256, under the key, of the question and the
   port it listens on. The port keeps a program on another port from passing a real answer on as its own, and a new
   question each time makes an answer seen before worth nothing. A program that answers as a ludwie of this version
-  or later without the proof is sent nothing and driven by no client; an older ludwie asks for no key and is sent none.
+  or later without the proof is sent nothing and driven by no client; a ludwie from before this design (0.21 and
+  earlier) asks for no key and is sent none.
 - **The clients send it by themselves.** The studio window and `ludwie mcp` read the file and send the key, only to an
-  address on this computer and only after the proof; the window sends it to the one ludwie it opened on.
+  address on this computer and only after the proof; the window sends it to the one ludwie it opened on, and to an
+  older ludwie whose port it takes (to save that one's song and wait for its job).
   `ludwie key --header` checks the address Claude Code names (`CLAUDE_CODE_MCP_SERVER_URL`) the same way and gives no
   header for a program that fails. `ludwie serve` prints a link with the key in it, on a terminal only.
 - **The key does not make a ludwie shared.** The chat's agents still start, and commands read and write wherever the

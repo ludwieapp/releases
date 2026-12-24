@@ -13,10 +13,13 @@ turns the daily look off and on.
 
 ## An older ludwie beside this one
 
-A ludwie installed before in another way keeps its own version, and an assistant set up with it starts it. When the
-studio finds an older ludwie on its port, it runs beside it, and a bar under the toolbar says so: **Connect an
-assistant** opens the window that sets the assistant up with this version, and **Later** puts the bar off until the
-studio opens next. [The assistant does not know what this ludwie can
+A ludwie installed before in another way keeps its own version, and an assistant set up with it starts it; an
+assistant that was running when ludwie updated still runs the version it started. When the studio finds an older
+ludwie on its port, it takes the port by itself as it opens: it saves that one's song, stops it, and answers there
+itself. A bar under the toolbar says what it did, with **Open it here** for the song; restart the assistant then, so
+that it reaches the studio. When the studio cannot take the port, it runs beside the older one, and the bar says why:
+**Try again** tries again, **Connect an assistant** opens the window that sets the assistant up with this version,
+and **Later** puts the bar off until the studio opens next. [The assistant does not know what this ludwie can
 do](troubleshooting.md#the-assistant-does-not-know-what-this-ludwie-can-do) has the rest.
 
 ## How each install updates

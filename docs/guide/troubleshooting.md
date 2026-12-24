@@ -89,13 +89,14 @@ usual cause is a copy installed before, with the install script (`~/.local/bin/l
 assistant set up with that copy, or with a bare `ludwie` that a terminal finds there, starts it, and it serves the
 port the studio uses.
 
-The studio and `ludwie mcp` run beside an older ludwie on the port instead of driving it, and the studio shows a
-banner that says so; `ludwie doctor` names it (`an older ludwie (0.2.0) is running here`). What the assistant
-changes then goes to the older one's song, not the studio's. The banner's **Stop it and take port 7878** sets that
-right at once: the studio asks the older ludwie to save its song (into `~/Music/ludwie/from ludwie 0.8.0`, which
-**Open it here** then opens), stops it, and serves its own engine on the port too, where the assistant's ludwie finds
-it once the assistant is restarted. It stops nothing that is not ludwie, and nothing whose song it could not save
-first. To set it right for good:
+The studio and `ludwie mcp` run beside an older ludwie on the port instead of driving it; `ludwie doctor` names it
+(`an older ludwie (0.2.0) is running here`). What the assistant changes then goes to the older one's song, not the
+studio's. The studio sets that right by itself as it opens: it asks the older ludwie to save its song (into
+`~/Music/ludwie/from ludwie 0.8.0`, which **Open it here** then opens), waits for it to finish rendering it, stops
+it, and serves its own engine on the port too, where the assistant's ludwie finds it once the assistant is restarted.
+A bar under the toolbar says what it did, and names each assistant connected to another ludwie, which reaches the
+studio only once it is connected again. It stops nothing that is not ludwie, and nothing whose song it could not save
+first: the bar then says why, with **Try again**. To set it right for good:
 
 1. Connect the assistant again from this version: the studio's **?** menu, **Connect an assistant**, or
    `ludwie connect <assistant>`. It writes the full path of this ludwie, and names any older copy a terminal

@@ -572,7 +572,8 @@ Opens the studio window. It first asks `http://127.0.0.1:<port>` what answers th
   beside it, since this version's studio would drive it wrong. It says `the ludwie on port 7878 is 0.2.0, older than
   this one (an assistant set up before this version may have started it): the studio runs beside it`, opens on a
   ludwie as new as itself on one of the twenty ports after it if there is one, or else starts a session on the
-  first free one of them, and shows a banner that says how to connect the assistant again;
+  first free one of them and then takes the port: it saves the older one's song into a folder of its own, stops it,
+  and serves its session on the port too. A bar in the window says what it did, or why it could not;
 - a ludwie that asks for a token, or for a key other than [yours](#ludwie-key) (one that another account on this
   computer started, or one of yours started before `ludwie key --new`): it stops, since the window cannot send it,
   and says to open `http://127.0.0.1:<port>/?token=<token>` in a browser (for a ludwie that asks for a token), to
