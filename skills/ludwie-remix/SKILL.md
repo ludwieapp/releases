@@ -249,8 +249,9 @@ A whole song or a long recording goes in the same way; `trim_take` then keeps pa
 in seconds into its recording), so that it starts later in itself or stops sooner, and undo brings it back whole.
 Effects go on it as on any track.
 
-ludwie keeps a copy with the song, in `takes/` in its folder once it is saved. Then listen and read the verdict: a
-take mostly needs its level and a little reverb (`set_mix`). It is the person's own recording, so it may be released
+ludwie keeps a copy in its store, and the song names the take by what it holds (`asset:<id>.flac`), so it plays as it
+was recorded wherever the file goes; a project file carries it to another computer. Then listen and read the verdict:
+a take mostly needs its level and a little reverb (`set_mix`). It is the person's own recording, so it may be released
 when they made it.
 
 ## Sample a song's vocals

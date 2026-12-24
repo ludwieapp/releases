@@ -79,7 +79,8 @@ Rejected:
    several stores, and the tests that all stores pass. Nothing uses it yet.
 2. ludwie reads a song's audio through a store. When a song plays a sample for the first time, ludwie copies the
    sample into the store with its row. ludwie makes the credits from the rows. When ludwie opens a song or a project
-   file of an earlier version, it puts their audio into the store and does not change their folders.
+   file of an earlier version, it puts their audio into the store and does not change their folders. The files of packs
+   and Apple loops go into the store last, when a project file can tell another computer where it finds them.
 3. The caches of decoded and stretched audio count their bytes and stay in one budget.
 4. The browser gets a store of its own. Then the engine's memory holds only the audio that it plays.
 

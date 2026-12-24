@@ -161,8 +161,8 @@ or **Sample its vocals into the song** in the studio's New song dialog, after ch
   that plays with it steps back 1.5 dB, once: a lead that already plays beside a phrase sampled before stays where
   it is.
 
-The phrases are kept with the song, in `takes/` in its folder, and go with it when it is saved elsewhere or its folder
-moves, as takes do. The reply says what came of it in its first line (which the studio's toast shows, and undo
+The phrases are kept with the song as takes are: in ludwie's [store](files.md#the-audio-a-song-plays), and in a
+project file that carries the song to another computer. The reply says what came of it in its first line (which the studio's toast shows, and undo
 names), then where each phrase came from and went:
 
 ```text
@@ -361,10 +361,12 @@ curl -X POST 'http://127.0.0.1:7878/api/takes?from=drop&name=vox&role=vocal' \
 
 - **The mix.** The take is mixed like any track, at the loudness of its role: `vocal` (-15 LUFS while it plays),
   `lead` (-18, the default), `chords`, `keys`, `bass`, `drums` or `texture`. The critic hears it with the rest.
-- **Where it is kept.** ludwie keeps each take as 24-bit FLAC, named after its sound, in `takes/` in the song's
-  folder, or in `~/Music/ludwie/takes` while the song has no folder yet. A save copies the song's takes into the
-  folder it writes, so a song folder carries its recordings, and a song folder that moved or came from another
-  computer finds them in its own `takes/`.
+- **Where it is kept.** ludwie writes each take as 24-bit FLAC, named after its sound, in `takes/` in the song's
+  folder, or in `~/Music/ludwie/takes` while the song has no folder yet. Then it keeps a copy in its
+  [store](files.md#the-audio-a-song-plays), and the song names the take by what it holds, so the take plays as it was
+  recorded wherever the file goes. A [project file](../getting-started/studio.md#carrying-on-in-ludwie) carries the
+  song's takes to another computer. A song folder that an earlier ludwie saved keeps its takes in its own `takes/`,
+  and opening it puts them in the store.
 - **Tempo and key.** When the song's tempo changes, the take is [warped](#warping) to it, between silences rather than
   wrapped around as a loop is. It does not follow a change of key.
 - **The arrangement.** The take is a track of kind `take`, on in the sections it reaches. `toggle_layer` turns it off
@@ -495,6 +497,10 @@ The checks:
   inside one of the folders. Opening a `blueprint.json` also checks every audio file the song plays, and undo and
   redo go back only as far as the earlier versions of the song pass the same check: a song's history is text that
   whoever sent it wrote. A copy of a song recovered after ludwie stopped is checked the same way.
+- **Keeping audio.** A song keeps in its store ([The audio a song plays](files.md#the-audio-a-song-plays)) only the
+  files that pass the check for reading. A file outside the folders is never read: the song still names it by its
+  path, and the check refuses it. The store is `assets/` in `~/Music/ludwie`, so whoever can reach a shared ludwie can
+  open your songs with the audio they keep there.
 - **Writing.** `save` may create a folder when its nearest existing parent lies inside one of the folders and the
   rest of the path is plain names, so `<allowed>/../escape` is refused.
 

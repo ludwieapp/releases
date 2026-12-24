@@ -51,7 +51,7 @@ MCP made it, so they hold the same files:
 | `stems/README.txt` | with the stems: their format, and by how many dB they are turned down, if they are |
 | `release.json` | what you gave `ludwie publish`: the artist, the songwriters, the artwork, how the song was made |
 | `release/` | the release kit `ludwie publish` writes ([Publishing](publish.md)) |
-| `takes/` | the song's [takes](samples.md#takes), 24-bit FLAC: recordings made for it, which a save copies in |
+| `takes/` | the song's [takes](samples.md#takes), 24-bit FLAC, in a folder that `make`, `remake` or `script` wrote, or that an earlier ludwie saved: the studio and the MCP tools keep a song's takes in the [store](#the-audio-a-song-plays) |
 | `history.jsonl` | every change made to the song since it began, one a line, from a `save` in the studio or over MCP: what it changed, when, and what undo calls it; opening the folder again brings undo and redo back as they were |
 
 Stems are floating point because a track can peak above full scale before the master's limiter brings the mix down.
@@ -61,9 +61,26 @@ folder gets the full verdict.
 `blueprint.json` is the song: `ludwie render`, `ludwie script --on`, `ludwie evolve --from`, `ludwie
 mutate`, and `open` in the studio and the MCP tools all start from it. [The song model](../engineering/song-model.md)
 describes its fields. Every later ludwie opens it; a newer ludwie's song, in a format this one does not read
-yet, says so and asks for an update. A blueprint that plays audio files (Apple Loops, chops, files from scripts) stores their paths,
-so it plays on another computer only where those files exist. Takes are the exception: they travel in the folder's
-`takes/`, and a song folder that moved finds them there.
+yet, says so and asks for an update.
+
+### The audio a song plays
+
+A song made or opened in the studio or over MCP names each audio file of yours that it plays (your own file, a
+recording from an online library, a take, a chop of one of them) by what the file holds: `asset:<id>.<ext>`, where the
+id is a hash of the file's bytes ([0034](../design/0034-audio-kept-by-what-it-holds.md)). ludwie keeps a copy of the
+file in its store, `assets/` in the songs folder (`~/Music/ludwie/assets` on a Mac), one copy for all the songs that
+play it, with a record of where it came from, its licence and who brought it in. The file itself stays where it was,
+and the song plays the copy: a file that moved, changed or went from a cache does not change the song. The files that
+each computer installs, those of sample packs and Apple's loops, and hits cut from Apple's loops, stay named by their
+paths, as does a file the store cannot keep.
+
+A song folder that the studio or the MCP tools saved holds no copy of that audio. A backup of your songs needs
+`assets/` too, and a song goes to another computer as a
+[project file](../getting-started/studio.md#carrying-on-in-ludwie), which carries its audio, except the files of packs
+and Apple's loops: each computer installs those. A blueprint that the CLI wrote (`make`, `render`, `script`), or that
+an earlier ludwie saved, names its files by their paths, so it plays on another computer only where those files
+exist; a folder's `takes/` goes with it. Opened in the studio or over MCP, its files go into the store, and its folder
+stays as it was until you save the song again.
 
 ## Caches
 
@@ -71,7 +88,7 @@ Everything in the cache folder can be deleted while ludwie is not running; it is
 
 | folder | what | grows by |
 |---|---|---|
-| `decoded/` | the sounds of 30 seconds or less ludwie has read (samples, loops, one-shots), decoded to raw 48 kHz stereo `.f32`, keyed by path, size and modification time | up to 2 GB |
+| `decoded/` | the sounds of 30 seconds or less ludwie has read (samples, loops, one-shots), decoded to raw 48 kHz stereo `.f32`, keyed by path, size and modification time, or for audio in the [store](#the-audio-a-song-plays) by what it holds | up to 2 GB |
 | `stretched/` | Apple Loops and samples warped to a tempo and key | up to 1 GB |
 | `samples/` | drum one-shots cut from Apple Loops | a few hundred KB each |
 | `user/library.json` | the user library: chops and found sounds from `ludwie chop` | |

@@ -348,8 +348,10 @@ ludwie on another port with `--port`. An assistant over HTTP gets no key there a
 
 ## A song opens but does not render
 
-Songs that play audio files (Apple Loops, chops, files from scripts) store their paths. On another computer, or after
-the files moved:
+Songs name some audio files by their paths: the files of sample packs and Apple Loops, and every file of a song that
+the CLI wrote (`make`, `render`, `script`) or that an earlier ludwie saved, until the studio or the MCP tools open it
+([The audio a song plays](files.md#the-audio-a-song-plays)). Such a song fails on another computer, or after the files
+moved:
 
 ```text
 render failed: no such file: /Users/me/Samples/vox.wav

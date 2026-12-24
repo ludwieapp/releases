@@ -190,7 +190,7 @@ came from:
 | packs that forbid commercial use or new works (NC, ND) | a problem |
 | a pack this machine does not have | a problem: its licence cannot be checked |
 | a sample map you added, with a licence of its own | a warning: read it |
-| Apple Loops | a note: Apple's licence allows releasing music made with them, though not the loops on their own |
+| Apple Loops | a note: Apple's licence allows releasing music made with Apple's own loops, though not the loops on their own; a loop another company made in Apple's format is under that company's licence |
 | your own recordings, and chops of them | a warning: release them only if you made them or have cleared their samples |
 
 ### Details
