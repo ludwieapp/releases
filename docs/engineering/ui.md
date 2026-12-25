@@ -21,7 +21,7 @@ The studio is still being finished; this page describes its structure, which is 
 | `music.rs` | the theory needed to label things: keys, numerals as chord names, note names |
 | `ludwie_api::words` | not a file of the studio's, but where its words come from: the names a script writes as a person reads them (`sub_bass` "sub bass", `tr909:bd` "kick (TR-909)"), pan ("30% left"), the verdict's measures with their units, effects and their settings, the drums' patterns. What each preset, drum voice and style is comes from the engine, in `SoundList`'s `about` and `styles`; the studio shows the words beside the values and in tooltips, and a name a script writes under them |
 | `theme.rs`, `widgets.rs` | the two looks, dark and light (`DARK`, `LIGHT`), and the person's choice of them or the system's (`Look`), which egui follows; each colour a `Swatch` named for what it is for (`TEXT`, `PANEL`, `ACCENT`, `STRONG`), the look's own wherever it is drawn (`theme::follow` takes the look egui draws with at the start of every frame); one colour per role and section kind, which the light look draws at a clean middle shade of its hue (`shade`), so that a clip filled with it on white is a tint and not a grey, and writes as text darker still, until it reads (`legible`); what the arrangement draws on (`CANVAS`, white paper on the light look), what sits sunk in a panel (`WELL`: a fader's track, a meter, the roll) and a field one types in (white on the light look) kept apart, as a light look needs them; tests that hold text to 4.5:1 or more on every panel of both looks, the light look's coloured text and the LCD's lines too, and keep each colour's hue on the light look; the fonts (Inter for text, Lucide's icons, in `assets/fonts`, cut down to what the studio shows), the icons, knobs, faders, meters, chips |
-| `mark.rs` | the logo's C, drawn at the size the header shows it, from the numbers `cargo xtask icons` draws the icons with |
+| `mark.rs` | the logo, a lowercase l shaped like a play button and cut out of colourful ripples. The file draws it at the size the header shows, from the numbers `cargo xtask icons` draws the icons with |
 | `pick.rs` | [choosing a file](#choosing-files) on the studio's computer and reading it into memory |
 | `devplan.rs` | scripted runs of the studio, for checking the UI without a person: natively, and in a browser in a build with the `plan` feature |
 | `native.rs` | `Native`, what the native window may do on its computer beyond the server (connect assistants) |
@@ -49,9 +49,13 @@ for (`TEXT`, `PANEL`, `WELL`, `ACCENT`); the parts are `widgets`':
 | icon and tool buttons | the transport and the toolbar | `icon_button`, `tool_button` |
 | a field | a label in the inspector's column of labels, then what sets it | `field` |
 
-Text is 13.5 points (13 on a button, 11.5 small, 16 a heading); a control is 24 points high and a primary button 30;
-corners are 6 points on a control, 7 to 9 on a segment or a card, and 12 on a window. The keyboard reaches every part,
-and the part it is on shows a ring (`focus_ring`).
+Text is 13.5 points, 11.5 when small and 16 in a heading. egui's own buttons, `primary`, `menu_item` and combo boxes
+write their labels at that size, in Inter's regular weight. The tool buttons and the segmented controls, which
+`widgets.rs` paints itself, use Inter Medium at 13 points (12.5 in a small segmented control). A control is 24 points
+high and a primary button 30. Corners are 6 points on egui's controls, 7 on icon and tool buttons, and 8 on the
+primary button and on option and item cards. A pill has 9, a chip 11 and a window 12. A segmented control has 9
+outside and 7 on its chosen segment, and a small one 7 and 5. The keyboard reaches every part, and the part it is on
+shows a ring (`focus_ring`).
 
 `DESIGN.md`, at the root of the repository, says what the look is, for people and for agents; `PRODUCT.md` says who
 the studio is for, what egui draws and what it does not, and each platform's ways. A change to the look changes
