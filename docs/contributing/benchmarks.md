@@ -121,7 +121,12 @@ results become the next baseline.
   writes a line for each, with the tempo, swing, key and chord length it was made with (and with `--beats` what the
   analysis hears of its tempo, key, swing, chords and drums, as of a real song), and `kad REAL BEFORE AFTER` tests the
   genres' KAD on two runs' lines, made with the same seeds, by the paired bootstrap over the seeds; `bench compare` on
-  the same lines keeps how typical each song is and whether it is heard as its genre as guards.
+  the same lines keeps how typical each song is and whether it is heard as its genre as guards. With `--sections
+  FILE`, `list` and `run` also write what each song plays bar by bar, the whole song heard with its stems apart: the
+  analysis's bars and sections, the pitch classes on each beat of its music without the drums, of its bass, of the
+  rest and of its voice, and how loud each stem is. For ludwie's songs they add what each plays in truth: its sections
+  as arranged and each track's notes bar by bar. How much the songs of a genre change from section to section is read
+  from these lines, the real songs' and ludwie's alike.
   `baselines/genres-lawful-*.jsonl` are the baseline a change to the generator is compared with: such a list's 2,945
   songs that opened (of 2,951), 20 genres with 15 real songs or more in the tuning half and 27 in the other. `embed
   DIR --shards 0..4,15..19,35 --top-up 40` hears MTG-Jamendo's songs instead, by their tags (2,590 songs in 23
