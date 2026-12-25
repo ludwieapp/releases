@@ -28,9 +28,12 @@ they were 373 MB after five songs. The engine in a browser has at most 4 GB of m
   it reads the limit of the control group of the process too, and uses the smaller value. `LUDWIE_PACKS_CACHE_MB`, the
   variable of the earlier budget, sets the budget if `LUDWIE_CACHE_MB` is not set.
 - **Audio that ludwie cannot make again is on no shelf.** A page gives some files as their bytes. No disk has those
-  files, so the engine cannot decode them again, and it keeps them. The tracks of the last render of a session are on
-  no shelf either: the next render uses them again, and the live mix plays from them. They are the tracks of one song,
-  and each render replaces them, so they do not grow with the session.
+  files, so the engine cannot decode them again, and it keeps them. In a browser, the engine then puts the recordings
+  and takes among them into the store of its tab ([0034](0034-audio-kept-by-what-it-holds.md), step 4). From then on,
+  their decoded audio is on a shelf like the rest, and the engine reads them from the store again when they went. The
+  files of packs that a page gives stay outside the budget. The tracks of the last render of a session are on no shelf
+  either: the next render uses them again, and the live mix plays from them. They are the tracks of one song, and each
+  render replaces them, so they do not grow with the session.
 
 ## Consequences
 
