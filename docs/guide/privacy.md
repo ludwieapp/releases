@@ -43,6 +43,30 @@ relay (`site/worker/room.js`, a Durable Object on Cloudflare): what the tab and 
 sounds, the time, the takes) passes through it and is kept nowhere. A room's name is 128 random bits that the demo's QR
 code alone carries, and only the site's own pages may join one.
 
+[Infinite Radio](../getting-started/radio.md) on the site counts how it is listened to, so that the people who make
+ludwie can see what keeps people listening and what makes them skip. It counts:
+
+- the page opening, with the genres its address asks for;
+- Tune in, and how long the first sound took to come;
+- each song as it leaves the air: its genre, how it came in, how long it is and how much of it played, whether it was
+  skipped and where, its place in the session, and the session so far (how long it has played, how many songs, how
+  many of them skipped and how many heard to the end);
+- a song kept as a file or opened in the studio;
+- the kind of thing that failed (starting, the next song, the visualizer, pausing or making the file), never what the
+  error said;
+- where the session stands when the page goes out of sight or is closed: how long it played and was paused, the song
+  on air and how far into it, and whether it was playing.
+
+Never a song's title. Each event carries a number that the page draws at random when it opens and keeps in its memory
+alone, the seconds since it opened, and the version of the site. The number tells one listening session from another,
+never one person from another: the radio sets no cookie and keeps nothing in your browser, so no two visits can be
+linked. The page sends each event to the site (`/radio/event`). The site's Worker (`site/worker/radio.js`) checks it
+and writes it to Cloudflare's Workers Analytics Engine, which keeps it for three months. With it go the country that
+Cloudflare sees the visit come from, whether it comes from a phone or a computer, and the browser's family (Chrome,
+Safari, Firefox, Edge or another). The Worker keeps no address and not what your browser says about itself, and it
+counts nothing from robots. Cloudflare's rate limiting sees each address to let 60 events a minute through, and keeps
+none of them. A session sends 400 events at most.
+
 ## Feedback
 
 **Feedback** at the right of the studio's bottom bar (also **Send feedback…** in its **?** menu, or Cmd+K), the same in
