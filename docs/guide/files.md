@@ -71,18 +71,19 @@ id is a hash of the file's bytes ([0034](../design/0034-audio-kept-by-what-it-ho
 file in its store, `assets/` in the songs folder (`~/Music/ludwie/assets` on a Mac), one copy for all the songs that
 play it, with a record of where it came from, its licence and who brought it in. The file itself stays where it was,
 and the song plays the copy: a file that moved, changed or went from a cache does not change the song. The sounds of
-sample packs and Apple's loops go into the store too, each with the pack and the file, or the loop, it came from. Hits
-cut from Apple's loops stay named by their paths, as does a file the store cannot keep.
+sample packs and Apple's loops go into the store too, each with the pack and the file, or the loop, it came from, and
+so do the drum hits ludwie cut from Apple's loops, each with its loop and how it was cut. A file the store cannot keep
+stays named by its path.
 
 A song folder that the studio or the MCP tools saved holds no copy of that audio. A backup of your songs needs `assets/`
 too, and a song goes to another computer as a [project file](../getting-started/studio.md#carrying-on-in-ludwie), which
 carries its audio, except the files of packs and Apple's loops: each computer installs those. The project file says
-where each of them came from, and the other computer finds it in its own packs and Apple loops. Where that computer has
-another version of a pack's file, the song plays that version, and ludwie says so; where it lacks one, ludwie says which
-sound and what to install. A blueprint that the CLI wrote (`make`, `render`, `script`), or that an earlier ludwie saved,
-names its files by their paths, so it plays on another computer only where those files exist; a folder's `takes/` goes
-with it. Opened in the studio or over MCP, its files go into the store, and its folder stays as it was until you save
-the song again.
+where each of them came from, and the other computer finds it in its own packs and Apple loops. A hit cut from an Apple
+loop is cut again there, from that computer's copy of the loop. Where that computer has another version of a pack's file
+or of a loop, the song plays that version, and ludwie says so; where it lacks one, ludwie says which sound and what to
+install. A blueprint that the CLI wrote (`make`, `render`, `script`), or that an earlier ludwie saved, names its files
+by their paths, so it plays on another computer only where those files exist; a folder's `takes/` goes with it. Opened
+in the studio or over MCP, its files go into the store, and its folder stays as it was until you save the song again.
 
 ## Caches
 

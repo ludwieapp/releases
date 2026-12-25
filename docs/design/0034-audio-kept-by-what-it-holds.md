@@ -68,6 +68,11 @@ and does not hold it.
   loops of that computer. ludwie keeps the file with the licence that it has on that computer, because a row in a
   project file tells only what another computer said. When ludwie cannot find a file, it tells the person which sound
   it is and why it is not there.
+- **A hit that ludwie cut from an Apple loop is audio that ludwie made.** Its row names the loop by its id, and tells
+  the method: the drum, the seed and the version of the code that cut it. The store keeps the loop with the hit, and a
+  project file carries the rows of both. Another computer cuts the hit again from its own copy of the loop. If the hit
+  that it cuts is not the same, the song plays the new hit. ludwie tells the person that the hit can sound a little
+  different. ludwie does not cut a hit by the method of a later version of its code.
 - **A search for files does not stop an edit for a long time.** Some packs get a file from the internet when it plays
   for the first time. A search gets each such file one time, for not more than 30 seconds in all, and stops after the
   first failure. ludwie tries a file that failed again after 10 minutes.
@@ -105,8 +110,8 @@ Rejected:
   their rows, and the other computer finds the files in its own packs and Apple loops. The other computer must have the
   same packs. If its pack has a different version of a file, the song plays that version, and ludwie tells the person
   that the song can sound different.
-- Until the last part of step 2, a hit that ludwie cut from an Apple loop stays a file that the song names by its path,
-  and a project file does not carry it.
+- Another computer cuts each hit that ludwie cut from an Apple loop again, from its own copy of the loop. Where the
+  loop or the computer is different, the hit can sound a little different, and ludwie tells the person.
 - The disk keeps more. The store keeps a copy of each sample that a song plays, also when a pack has the same file.
   It keeps each recording while a version that the person can go back to plays it. The space comes back only when the
   collector purges.
