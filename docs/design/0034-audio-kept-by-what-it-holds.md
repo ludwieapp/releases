@@ -61,6 +61,16 @@ and does not hold it.
   purges them. Thus a mistake of the collector does not lose a person's audio.
 - **A render never waits for a store.** The session fetches and decodes all the audio that a song plays before the
   render starts.
+- **A project file carries the rows of the files that it leaves out.** The store keeps a file of a pack and an Apple
+  loop as it keeps all audio. The row tells which pack, which version of the pack and which file, or which Apple loop.
+  A project file does not carry these files, but it carries their rows, as `assets/<id>.json`. When another computer
+  opens the project, ludwie finds each file by its row: in the installed pack that has the same name, or in the Apple
+  loops of that computer. ludwie keeps the file with the licence that it has on that computer, because a row in a
+  project file tells only what another computer said. When ludwie cannot find a file, it tells the person which sound
+  it is and why it is not there.
+- **A search for files does not stop an edit for a long time.** Some packs get a file from the internet when it plays
+  for the first time. A search gets each such file one time, for not more than 30 seconds in all, and stops after the
+  first failure. ludwie tries a file that failed again after 10 minutes.
 
 Rejected:
 
@@ -80,7 +90,9 @@ Rejected:
 2. ludwie reads a song's audio through a store. When a song plays a sample for the first time, ludwie copies the
    sample into the store with its row. ludwie makes the credits from the rows. When ludwie opens a song or a project
    file of an earlier version, it puts their audio into the store and does not change their folders. The files of packs
-   and Apple loops go into the store last, when a project file can tell another computer where it finds them.
+   and Apple loops go into the store last, when a project file can tell another computer where it finds them. A hit
+   that ludwie cuts from an Apple loop goes in after them, as audio that ludwie makes, with the method, so that another
+   computer can make it again.
 3. The caches of decoded and stretched audio count their bytes and stay in one budget.
 4. The browser gets a store of its own. Then the engine's memory holds only the audio that it plays.
 
@@ -89,8 +101,12 @@ Rejected:
 - A computer keeps one copy of each sample, for all the songs that play it.
 - A song plays the audio that it played when the person made it, also after changes to the pack or to the person's
   file.
-- The project file carries a song's audio to another computer, but not the files of packs or Apple loops. The other
-  computer must have the same packs.
+- The project file carries a song's audio to another computer, but not the files of packs or Apple loops. It carries
+  their rows, and the other computer finds the files in its own packs and Apple loops. The other computer must have the
+  same packs. If its pack has a different version of a file, the song plays that version, and ludwie tells the person
+  that the song can sound different.
+- Until the last part of step 2, a hit that ludwie cut from an Apple loop stays a file that the song names by its path,
+  and a project file does not carry it.
 - The disk keeps more. The store keeps a copy of each sample that a song plays, also when a pack has the same file.
   It keeps each recording while a version that the person can go back to plays it. The space comes back only when the
   collector purges.
