@@ -55,7 +55,9 @@ five-voice ensemble), and `aliases`.
    an archive it downloads the file into the cache, checks its size and SHA-256 against the registry, unpacks it
    with the system's `tar` (bsdtar reads zip, 7z and tar; GNU systems fall back to `unzip` and `7z`), deletes any
    symbolic links in it, and strips the prefix. A Strudel map's `_base` on a branch of the map's own repository is
-   moved to the map's commit (`strudel::pin_base`), and every file of a curated map must be at a commit.
+   moved to the map's commit (`strudel::pin_base`), and every file of a curated map must be at a commit. These small
+   files (SFZ files, maps, the tree API's answers) are asked for again as downloads are (step 4) when a request
+   fails: three more times, with waits of 1, 2 and 4 seconds, except after a 4xx answer other than 429.
 2. **Instruments.** SFZ files are read with `sfz.rs`: `#define` and `#include` (including mid-line includes, which the
    sfzinstruments mappings use), the `<control> <global> <master> <group> <region>` inheritance chain, and default
    controller values; `install/from_sfz.rs` turns each region into a `Zone`. File-name sources
