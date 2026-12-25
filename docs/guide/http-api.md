@@ -191,7 +191,7 @@ The MCP tools wait the same way after every edit.
 | `title`, `genre`, `seed`, `bpm`, `key`, `swing` | the song's settings; `key` reads like `"A minor"` |
 | `bars`, `seconds` | its length |
 | `progressions` | `[name, [numerals]]` pairs, `"A"` and `"B"` in generated songs |
-| `sections` | `SectionView` per section: `name`, `kind`, `start_bar`, `bars`, `energy`, `layers`, `prog`, `variant`, the flags `filter_in`, `build`, `gap`, `impact`, `fills`, and `takes`: where it starts in each take it plays, in bars from the take's start |
+| `sections` | `SectionView` per section: `name`, `kind`, `start_bar`, `bars`, `energy`, `layers`, `prog`, `music` (only when not 0: a [variation](../language/form.md#music) of the progression's parts), `variant`, the flags `filter_in`, `build`, `gap`, `impact`, `fills`, and `takes`: where it starts in each take it plays, in bars from the take's start |
 | `layers` | every name a section can switch on: drum lanes, parts, loops, pattern tracks |
 | `tracks` | `TrackView` per track: `name`, `kind` (`drum`, `part`, `loop`, `pattern`, `fx`), `role`, `sound` in words, the mix (`level_db`, `pan`, `reverb`, `delay`, `duck`, `muted`, `solo`), its `bus`, its chain of effects `fx` (each as the song keeps it, a map named by `fx`, as [`fx()`](../language/mixing.md#effect-chains) writes it), `loudness` in the master (LUFS while playing) once rendered, and for a take, `seconds`: how long its recording is |
 | `mix` | `MixView`: the `buses` as `[name, effects]`, the `master` chain, its `lufs` and `ceiling_db`, and the `reverb` and `delay` the sends feed |

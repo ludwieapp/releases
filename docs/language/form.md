@@ -81,6 +81,7 @@ Each method returns a new section, so they chain: `sec("drop", 16, "*").energy(1
 | `.name(s)` | the section's name, used by `section()`, `layer()` and the studio | string |
 | `.energy(x)` | the section's energy | number, clamped to 0..1 |
 | `.prog(name)` | which progression it plays | any progression name |
+| `.music(n)` | which [music](#music) it plays on its progression | 0, the progression's own; 1 or more, a variation |
 | `.variant(name)` | which drum-lane variant it plays | `main`, `sparse`, `alt`, `half` ... |
 | `.build()` | a build into the next section | also `.build(true)`, `.build(false)`; `.build(style)` and `.build(style, amount)` choose [how it builds](#build), and styles stack: `.build("roll+riser")` |
 | `.build_bars(n)` | the bars at the section's end the build-up takes | a whole number; 0 for each part's own length |
@@ -90,7 +91,43 @@ Each method returns a new section, so they chain: `sec("drop", 16, "*").energy(1
 | `.filter_in()` | a lowpass opening across the section | also takes `true` / `false` |
 
 `.energy()` raises `energy needs a number` for anything else. A variant that does not exist plays `main`. A
-progression that does not exist is an error when `form()` gets the section, unless it is `B` (see above).
+progression that does not exist is an error when `form()` gets the section, unless it is `B` (see above). `.music()`
+raises `music takes a whole number: 0 for the progression's own music, 1 or more for a variation of it` for anything
+else.
+
+### Music
+
+The parts the theory engine writes (bass, chords, pads, keys, leads and arpeggios) play one cycle on each progression,
+and every section on that progression plays it again. A section's music changes that: `.music(1)` plays a variation
+on the same chords, and sections with the same progression and the same music play the same notes.
+
+- In a variation, each part draws again what its style leaves to chance, so how much it changes depends on the style:
+  - A lead in the style `motif` writes a new phrase.
+  - A part in one of the genres' idioms ([bass](../engineering/theory.md#bass-idioms),
+    [comping](../engineering/theory.md#comping-idioms) or [lead](../engineering/theory.md#lead-idioms)) keeps its figure
+    and draws its details again: its ghost notes, octave leaps, slides, approach notes, pushes and dropped notes, each
+    as often as the idiom allows. An idiom that varies little plays much the same, and `tremolo` plays the same notes.
+  - A bass in another style changes much in `syncopated`, `acid`, `kick_follow`, `glide` and `drill`, a note in
+    `root8` and `offbeat`, and not at all in `sustain`, `reese`, `pulse`, `octave` and `rolling`.
+  - Chords in one of the rhythms (`sustain`, `stabs` ...) keep their rhythm, and voice a chord another way only where
+    two voicings fit about as well.
+  - An arpeggio plays the same notes, unless its style is `random`.
+  - A part that harmonizes another follows the variation of the part it harmonizes.
+- Notes written out with [`notes()`](song-functions.md#notes) play in every music, and so does a part that doubles
+  them. Drums, loops, patterns and recordings play the same in every music.
+- Music 0 is the progression's own, and the one every section played before sections had a music, so a song that
+  names none plays as it always did.
+- Changing the genre keeps each section's music, and carries the lead's melody into the new genre as notes written
+  out from each progression's own music. So after a change of genre, the lead plays that melody in every music.
+
+```js
+form([
+  sec("verse", 8, "*"),
+  sec("hook", 8, "*"),
+  sec("verse", 8, "*").music(1),   // the same chords, a variation of the parts
+  sec("hook", 8, "*"),             // the first hook again, note for note
+]);
+```
 
 ## What the flags do
 
@@ -204,6 +241,7 @@ Edits one section. A name picks the first section with that name.
 | `bars` | number | length, clamped to 1..256 |
 | `energy` | number | clamped to 0..1 |
 | `prog`, `variant`, `name` | string | as the methods above |
+| `music` | number | as `.music()`: 0, the progression's own, or 1 or more, a variation |
 | `layers` | string, array or `"*"` | replaces the layers |
 | `build`, `gap`, `impact`, `fills`, `filter_in` | bool | the flags; `gap` also takes a number of beats, which turns it on |
 | `build_style`, `build_amount`, `build_bars` | string, number, number | [how the build-up builds](#build) (styles stack with `+`), how hard, 0 to 1, and the bars at the end it takes (0: each part its own length); a style or bars named turn the build-up on, unless `build: false` |
@@ -216,8 +254,8 @@ Errors: `no section 'nope'`; `no section 12`; `section() takes a name or an inde
 which is not a track (tracks: ...)`; `section 'break' plays progression 'Z', which the song does not have
 (progressions: A B; prog() adds one)`; `no build-up 'swirl' (build-ups: classic, roll, sweep, riser, drop_out, or
 several with +, as roll+riser)`; `a gap lasts some beats, more than none (0)`; `section() has no option 'bar'
-(options: bars energy prog variant name layers build build_style build_amount build_bars gap gap_beats impact fills
-filter_in)`.
+(options: bars energy prog music variant name layers build build_style build_amount build_bars gap gap_beats impact
+fills filter_in)`.
 
 ```js
 section("drop", #{ energy: 1.0, layers: "kick clap hat bass chords lead" });

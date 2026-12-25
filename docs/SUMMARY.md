@@ -133,6 +133,7 @@
 - [0033 A key for every ludwie on this computer](design/0033-a-key-for-every-local-ludwie.md)
 - [0034 Audio kept by what it holds](design/0034-audio-kept-by-what-it-holds.md)
 - [0035 One memory budget for the audio kept to use again](design/0035-one-memory-budget.md)
+- [0036 A section names its music](design/0036-a-section-names-its-music.md)
 
 # Contributing
 
