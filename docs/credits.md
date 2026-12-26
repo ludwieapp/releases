@@ -223,11 +223,14 @@ uses it.
   [arXiv:1612.01840](https://arxiv.org/abs/1612.01840). Its songs under licences that allow commercial use, with the
   tempo the Echo Nest heard in each (from its metadata), measure how ludwie hears a song's tempo with its drums apart,
   how near ludwie's songs of a genre come to real ones, and how the critic judges real music, as it is and with a flaw
-  put into it ([Benchmarks](contributing/benchmarks.md)).
+  put into it. How often the music of a genre's songs returns from section to section, over all of them and never one
+  song's own numbers, gives that genre's aims for songs that develop from section to section
+  ([Benchmarks](contributing/benchmarks.md)).
 - The Internet Archive's [netlabels](https://archive.org/details/netlabels) collection: releases of independent labels
   under Creative Commons licences. Those without the NonCommercial condition, or in the public domain, measure how near
   ludwie's songs of a genre come to real ones, and how the critic judges real music, as it is and with a flaw put into
-  it ([Benchmarks](contributing/benchmarks.md)).
+  it. How often the music of a genre's songs returns from section to section, over all of them, gives that genre's
+  aims for songs that develop from section to section ([Benchmarks](contributing/benchmarks.md)).
 - McFee et al. (2015), "librosa: Audio and Music Signal Analysis in Python", SciPy 2015:
   [doi:10.25080/Majora-7b98e3ed-003](https://doi.org/10.25080/Majora-7b98e3ed-003). Its beat tracker heard the songs of
   MTG-Jamendo apart from ludwie, as the reference the beat benchmark measured ludwie's bars against.

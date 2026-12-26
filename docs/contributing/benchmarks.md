@@ -133,6 +133,14 @@ results become the next baseline.
   genres). They measure no change, and no baseline of them is kept, while Jamendo's terms forbid mining its songs for
   a commercial purpose without its permission. The real songs' embeddings are not kept here: the songs' licences are
   the artists' own.
+- **How songs develop from section to section**: the sections experiment measured how the phrases of each real song
+  of the list's tuning half repeat (how many musics they play, how often two play the same, how exactly, and how many
+  are new), from the song's audio with its stems apart. `cargo run -p ludwie --example section_aims` writes each
+  genre's aims from those numbers into `crates/ludwie/data/section-aims.json`, only aggregates, from the songs sung in
+  less than a tenth of their bars; its own documentation lists what it reads. Write the file again when the list or
+  the measure changes. `section_notes` writes what each of ludwie's songs of the benchmark's seeds plays bar by bar and
+  how its phrases repeat by its notes (`form::phrases`), on which the file's calibration is fitted, and
+  `eval_variations` measures how much a section's variation changes each part, by genre and style.
 - **The stems**: `cargo run --release -p earshot --example eval_stems -- prepare SOURCES.tsv DIR` mixes each sung
   excerpt of VocalSet (CC BY 4.0, twenty singers) over an instrumental clip of the Free Music Archive under CC0, CC BY
   or CC BY-SA (licences that allow commercial use), at a level drawn from -5 to +1 dB against it, so that the voice
