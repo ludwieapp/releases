@@ -220,6 +220,23 @@ When the page says `The studio could not start:`, what follows says why:
 If the page never gets past `Starting the studio`, or says something else, the message is worth an issue (see
 [Something else](#something-else)).
 
+## The studio in a browser has no room left
+
+The studio in a browser keeps the audio of each tab's songs (your takes, the cuts of recordings, a project's files) in
+the browser's own files for the site, while the tab is open. A browser lets each site use a share of the disk
+([how much, browser by browser](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)).
+When that share is used up, or the disk is full, the studio says `Your browser has no room left for this tab's audio`:
+
+- **Your songs still play.** New audio waits in the studio's memory instead, so a long session can slow the page down.
+- **Close other ludwie tabs.** While it has no room, the studio deletes the audio that closed tabs left, so closing a
+  tab makes room within a few seconds.
+- **Free up disk space**, when the disk itself is full.
+- **Download the project** keeps the song in a file of your own, with the recordings it plays: open it in ludwie
+  anywhere to carry on with it.
+
+Once there is room again, the audio that waited goes into the browser's files, and the message goes. **Close** hides
+the message in that tab.
+
 ## The studio window has no sound
 
 The status bar at the bottom of the window shows audio problems after `audio:`:
