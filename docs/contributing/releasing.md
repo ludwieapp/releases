@@ -258,6 +258,14 @@ it builds and checks the site and deploys nothing. It deploys `main`:
 Pull requests build the site and deploy nothing: a preview would run the Cloudflare token next to a branch nobody
 has reviewed yet.
 
+A deploy also serves the builds of the studio that earlier deploys replaced in the last 72 hours. A page left open
+keeps finding the files of its own build, which it starts the engine and the visualizer from long after it loaded.
+`cargo xtask site` lists the build it made in `/studio/builds.json`. Before the deploy, `cargo xtask keep-builds`
+reads the list that the live site serves, downloads the files of each build it keeps from the site, checks each
+against its size and SHA-256, and adds the files and their builds to the new site and its list. A file that is gone or
+does not match stops the deploy. `gh workflow run site.yml -f fresh=true` deploys the new build alone, for a list on
+the site that is broken.
+
 `cargo xtask site` fills in `{{version}}` (from `Cargo.toml`), `{{site_url}}` and `{{repo_url}}` in the files of
 `site/`. The install commands on the site point at the release's own `install.sh` and `install.ps1`, so they work
 wherever the site is served.
