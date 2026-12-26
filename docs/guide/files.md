@@ -26,9 +26,10 @@ on its own. The paths below are for macOS and Linux; where an environment variab
 
 On Linux, `$XDG_MUSIC_DIR` comes from `~/.config/user-dirs.dirs`; without it, the studio saves under `out` in the
 folder it was started from. The web studio keeps its preferences in the browser's local storage, and the audio of
-each tab's songs (your takes, the cuts of recordings, a project's files) in the browser's own files for the site,
-which no other site can see, while the tab is open. When the browser has no room left there, the audio waits in
-memory and the studio says so ([The studio in a browser has no room
+each tab's songs (your takes, the cuts of recordings, a project's files) in the browser's own files for the site
+while the tab is open. A browser that gives the site no files, as Firefox does in a private window, keeps the audio in
+its database for the site instead. No other site can see either. When the browser has no room left there, the audio
+waits in memory and the studio says so ([The studio in a browser has no room
 left](troubleshooting.md#the-studio-in-a-browser-has-no-room-left)).
 
 Every settings file says which version of it ludwie wrote, and any later ludwie reads it, a setting at a time:

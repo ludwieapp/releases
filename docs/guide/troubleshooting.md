@@ -223,8 +223,9 @@ If the page never gets past `Starting the studio`, or says something else, the m
 ## The studio in a browser has no room left
 
 The studio in a browser keeps the audio of each tab's songs (your takes, the cuts of recordings, a project's files) in
-the browser's own files for the site, while the tab is open. A browser lets each site use a share of the disk
-([how much, browser by browser](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)).
+the browser's own files for the site, while the tab is open. A browser that gives the site no files, as Firefox does
+in a private window, keeps the audio in its database for the site instead. A browser lets each site use a share of
+the disk ([how much, browser by browser](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)).
 When that share is used up, or the disk is full, the studio says `Your browser has no room left for this tab's audio`:
 
 - **Your songs still play.** New audio waits in the studio's memory instead, so a long session can slow the page down.
@@ -234,7 +235,7 @@ When that share is used up, or the disk is full, the studio says `Your browser h
 - **Download the project** keeps the song in a file of your own, with the recordings it plays: open it in ludwie
   anywhere to carry on with it.
 
-Once there is room again, the audio that waited goes into the browser's files, and the message goes. **Close** hides
+Once there is room again, the browser keeps the audio that waited too, and the message goes. **Close** hides
 the message in that tab.
 
 ## The studio window has no sound

@@ -649,10 +649,14 @@ engine's memory stays the same from one song to the next.
 In the same build the engine answers a self-test (`crates/ludwie-web/src/selftest.rs`). `site/tests/store.spec.mjs`
 starts the engine on a blank page and has it run, on the browser's own files, the tests that every store of audio
 passes (`BrowserStore` in `ludwie-assets`). It then checks that the next engine deletes the folder of an engine that
-has ended, and reports how long the engine takes to encode 210 seconds of the audio it makes. It also hands the engine
-a recording, as the New song window does, and checks that the engine keeps it in the store of its tab with a row that
-names where it came from, lets it go from its memory when the budget is 0 (the self-test `budget`), and reads it back
-when a song plays it (the self-test `keeps` says what the engine keeps, wants and holds).
+has ended. The self-test `database` runs the same tests on the browser's database (`IdbStore`, the store of Firefox's
+private windows), and checks that the next engine deletes the database of an engine that has ended. The test then
+reports how long the engine takes to encode 210 seconds of the audio it makes. It also hands the engine a recording,
+as the New song window does, and checks that the engine keeps it in the store of its tab with a row that names where
+it came from, lets it go from its memory when the budget is 0 (the self-test `budget`), and reads it back when a song
+plays it (the self-test `keeps` says what the engine keeps, wants and holds). With `?database` on the address of its
+script, the engine keeps the audio in the browser's database even where the browser gives it files, so these tests
+and the tests of a browser with no room left run on each store.
 
 ## Building
 
