@@ -591,8 +591,10 @@ keeps its loop), as Ogg Vorbis. Its index is a pack's like any other.
 The engine fetches `packs/index.json` and each pack's index before it first speaks, so the first song already draws
 their instruments, and hands each to `ludwie_packs::provide`: from then on they resolve as installed ones do. Before
 it renders, it asks which files the song's instruments play that it has not got (`Host::instruments`,
-`ludwie_packs::wanted`), fetches them all at once, decodes each into the packs' cache, where it stays
-(`ludwie_packs::provide_file`), and renders once they are in; the browser keeps them for the next visit. A song of
+`ludwie_packs::wanted`), fetches them all at once, decodes each onto the shelf of decoded samples under the one memory
+budget (`ludwie_packs::provide_file`), and renders once they are in; the browser keeps them for the next visit. The
+engine holds the files of the song it renders (`ludwie_packs::held`), and the budget may let go of the files of the
+songs before, which are fetched again when a song plays them. A song of
 a few instruments fetches 1 to 4 MB. A page served without them (`cargo xtask site` without `--sounds`, or
 `trunk serve`) plays the synthesized sounds, as the demo did before.
 

@@ -31,7 +31,8 @@ they were 373 MB after five songs. The engine in a browser has at most 4 GB of m
   files, so the engine cannot decode them again, and it keeps them. In a browser, the engine then puts the recordings
   and takes among them into the store of its tab ([0034](0034-audio-kept-by-what-it-holds.md), step 4). From then on,
   their decoded audio is on a shelf like the rest, and the engine reads them from the store again when they went. The
-  files of packs that a page gives stay outside the budget. The tracks of the last render of a session are on no shelf
+  files of packs that a page gives stayed outside the budget at first (the amendment below changes this). The tracks
+  of the last render of a session are on no shelf
   either: the next render uses them again, and the live mix plays from them. They are the tracks of one song, and each
   render replaces them, so they do not grow with the session.
 
@@ -49,3 +50,17 @@ they were 373 MB after five songs. The engine in a browser has at most 4 GB of m
     (0.41% to 0.69%). The bar, set before the measurement, was 1%.
 - The tracks of a long song are not under the budget, and the memory of a render grows with the length of the song.
   A later change makes the tracks in pieces.
+
+## Amended: the files of packs in a browser (22 December 2026)
+
+The engine in a browser fetches the files of the packs that a song plays from the site, which can give them again.
+Each file that it fetched stayed in memory until the tab closed, so the memory grew with each song that played other
+instruments. This amendment puts those files under the budget:
+
+- **They are on the shelf of the decoded samples**, as the files that ludwie decodes from a disk are.
+- **The engine holds the files of the song that it renders.** At the start of each render, it holds the files of the
+  song that are in memory, in place of the files of the song before, and it holds each file that it fetches for the
+  song as it comes. Thus the files that come do not push out the files of the same song.
+- **A file that went is fetched again** before a song plays it. The site lets the browser keep the files of the packs
+  for a day (`/studio/packs/*` and `/studio/packs-more/*` in `site/_headers`), so the browser's cache usually gives
+  it.

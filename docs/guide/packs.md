@@ -244,4 +244,5 @@ Decoded samples stay in memory once played, to be played again. They share one b
 that ludwie keeps to use again: the loops it stretched to a song's tempo, its one-shots and a recording's stems. The
 budget is an eighth of the computer's memory, from 512 MB to 4 GB, and 512 MB in a browser; `LUDWIE_CACHE_MB`
 changes it. When what is kept goes over the budget, the audio used longest ago that nothing is playing goes until 80 %
-of the budget is kept; a sample that went is decoded again the next time it plays.
+of the budget is kept; a sample that went is decoded again the next time it plays (in a browser, fetched from the
+site again first).

@@ -147,8 +147,10 @@ Decoded samples come from the cache in `decode.rs`: WAV through hound (keeping i
 through `ludwie-decode`, at the file's own rate, with the silent tail trimmed and a short fade. The cache is shared
 by the whole process and is a shelf of `ludwie-caches`, under the one budget of the audio kept to use again
 (`LUDWIE_CACHE_MB`): over budget, the least recently used audio that nothing holds goes until 80 % of the budget is
-kept. Concurrent requests for one file wait for a single decode. A file that a page hands over as its bytes
-(`provide_file`, in a browser) is kept outside the budget, since no disk holds it to decode it again.
+kept. Concurrent requests for one file wait for a single decode. A file that a browser's engine hands over as its
+bytes (`provide_file`) is on the same shelf, and the engine holds the files that the song plays (`held`, the `Held`
+that `provide_file` gives back): a file that the budget let go of is fetched from the site again before a song plays
+it ([0035, amended](../design/0035-one-memory-budget.md#amended-the-files-of-packs-in-a-browser-22-december-2026)).
 
 ## Credits
 

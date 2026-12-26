@@ -55,8 +55,8 @@ if ludwie_os::desktop::TOP_BAR_IS_TITLE_BAR {
 - Name the item for what it does, and say in its doc comment what it does on each system, and what it does where the
   system has no such thing: a no-op, `None`, `false`.
 - Keep its signature the same on every system, and put the `cfg` on its body or on private helpers. One system's own
-  interfaces go in a private module (`mac` holds the calls into AppKit, the only `unsafe` code in ludwie outside its
-  tests).
+  interfaces go in a private module (`mac` holds the calls into AppKit, which with the call that asks Windows for the
+  computer's memory are the only `unsafe` code in a build of ludwie that ships).
 - Test it in `ludwie-os`, with one test that says what each system gives, a `cfg` on each assertion. The merge queue
   runs it on macOS and Windows, and every pull request on Linux.
 - A dependency only one system needs goes in `crates/ludwie-os/Cargo.toml`, under that system's target table.
