@@ -260,6 +260,12 @@ has reviewed yet.
 
 A deploy also serves the builds of the studio that earlier deploys replaced in the last 72 hours. A page left open
 keeps finding the files of its own build, which it starts the engine and the visualizer from long after it loaded.
+The studio's page and the radio's name the scripts those helpers start from by names with a hash of what they hold
+(`ludwie-engine_loader-<hash>.js`), which `cargo xtask web` and `cargo xtask site` write into the pages' meta tags, and
+the engine starts its copies from the script it was started from. So a page asks only for the scripts of its own
+build. The same scripts are also served under their plain names (`ludwie-engine_loader.js`), which start the newest
+build, for pages from before the scripts had names with a hash. `cargo xtask site` stops a site whose pages name
+another build, or a script that their build does not list, or whose newest build names a script by its plain name.
 `cargo xtask site` lists the build it made in `/studio/builds.json`. Before the deploy, `cargo xtask keep-builds`
 reads the list that the live site serves, downloads the files of each build it keeps from the site, checks each
 against its size and SHA-256, and adds the files and their builds to the new site and its list. A file that is gone or

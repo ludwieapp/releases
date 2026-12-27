@@ -448,7 +448,7 @@ first speaks.
 
 Where the browser has cores to spare, the engine makes a render's tracks side by side, as the app does on threads
 (`crates/ludwie-web/src/crew.rs`):
-- It starts up to three copies of itself (`ludwie-engine_loader.js?crew`), as many as there are cores beyond the
+- It starts up to three copies of itself (its own script, with `?crew`), as many as there are cores beyond the
   page's and its own.
 - It shares out the tracks the render would make anew (`Host::to_make`), the costliest first to the copy with the
   least to make, with the audio they play. Each copy speaks first, as the engine does, before it is handed its share.
@@ -465,7 +465,7 @@ Where the browser has cores to spare, the engine makes a render's tracks side by
   only mixes, and comes out as it would have alone. A copy that has made its share stops, which gives back its memory.
 
 A crew that fails leaves the engine to make the tracks itself, as it does on a phone, whose browser holds a page's
-workers in the memory it gives the page, and when started as `ludwie-engine_loader.js?alone`. With a crew of three,
+workers in the memory it gives the page, and when started from its script with `?alone`. With a crew of three,
 a four-minute deep-house song renders whole in about 19 s where the engine alone takes 29, synthwave in 20 where it
 takes 30, and trap in 12 where it takes 16, each the same to the sample.
 
