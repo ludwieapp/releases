@@ -639,7 +639,10 @@ console), which the browser tests read (`heard` in `site/tests/ludwie.mjs`): amo
 `log`, `chosen` (the name of the recording chosen in the New song window), `settled` (`yes` once no job runs and the
 player holds the song as it is), `palette` (`open` in the frame that opens it, then the words typed and the first row
 they find, or what it hears; its field has the keyboard from the next frame on, so a test types only once it says
-`open`), `link` (`demo`, or `demo stopped: ...` and why, once the demo's engine did not start), `visualizer` (`closed`,
+`open`), `link` (`demo`, or `demo stopped: ...` and why, once the demo's engine did not start), `welcome` (what the
+welcome screen of a demo that did not start says, its head and its line), `update` (`asking`, then `served`, `gone`
+or `unknown`, once a helper of the page did not start and the page asked `/studio/builds.json` whether its build is
+still on the site), `new version` (what the bar for a page whose build is gone says), `visualizer` (`closed`,
 `open`, or what the Visualizer window says in place of its picture) and `memory` (the bytes of memory the engine in a
 browser and each worker of its crew hold, as `State::memory` says them, and the studio's own in a browser). `await:<thing>` waits until a thing says
 something new, and `await:<thing>~<words>` until what it says holds those words, each for two minutes at most.

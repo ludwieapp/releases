@@ -235,6 +235,22 @@ the page stops waiting and says so:
 A connection that dropped is the usual cause, and an extension that blocks scripts can do it too (see above). If a
 reload does not help, the message is worth an issue (see [Something else](#something-else)).
 
+## ludwie has a new version
+
+A page of the demo or of Infinite Radio that stays open while the site is updated goes on with the version it opened
+with for three days after the update. After that, the parts it has not downloaded yet can be gone. When one of them
+does not start, the page asks the site, and if its version is gone, it says that ludwie has a new version:
+
+- The demo says **ludwie has a new version**, with **Reload the page**, when it could not start. A reload loses
+  nothing: the demo has no song yet.
+- With a song open, a bar at the top of the studio says it, with **Download the project**, **Reload the page** and
+  **Later**. A browser does not keep the song between visits, so a reload loses it: download the project first to
+  keep it ([Carrying on in ludwie](../getting-started/studio.md#carrying-on-in-ludwie)).
+- Infinite Radio reloads itself to get the new version while nothing plays, and keeps the genres you chose. A browser
+  lets a page start sound only after you press something on it, so while a song plays, the radio plays on and says
+  that the page reloads when you pause.
+- The visualizer says `The visualizer did not start: ludwie has a new version`.
+
 ## The studio in a browser has no room left
 
 The studio in a browser keeps the audio of each tab's songs (your takes, the cuts of recordings, a project's files) in
