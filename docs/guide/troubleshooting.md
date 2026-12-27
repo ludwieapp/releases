@@ -220,6 +220,21 @@ When the page says `The studio could not start:`, what follows says why:
 If the page never gets past `Starting the studio`, or says something else, the message is worth an issue (see
 [Something else](#something-else)).
 
+## Part of the page did not load
+
+The studio's demo in a browser, Infinite Radio and the visualizer each download a part of their own once the page has
+opened. A slow connection only makes that take longer. When the part does not arrive, or stops arriving for 30 seconds,
+the page stops waiting and says so:
+
+- The demo says **The demo did not start**, with **Reload the page**. A reload loses nothing: the demo has no song yet.
+- Infinite Radio says `The radio could not start: part of the page did not load`, or `The list of genres could not be
+  had: ...` once the list of genres was opened. Reload the page.
+- The visualizer says `The visualizer did not start`. Close its window and open it again, or in the radio turn it off
+  and on: the song stays as it is.
+
+A connection that dropped is the usual cause, and an extension that blocks scripts can do it too (see above). If a
+reload does not help, the message is worth an issue (see [Something else](#something-else)).
+
 ## The studio in a browser has no room left
 
 The studio in a browser keeps the audio of each tab's songs (your takes, the cuts of recordings, a project's files) in
