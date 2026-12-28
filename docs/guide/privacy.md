@@ -67,6 +67,10 @@ Safari, Firefox, Edge or another). The Worker keeps no address and not what your
 counts nothing from robots. Cloudflare's rate limiting sees each address to let 60 events a minute through, and keeps
 none of them. A session sends 400 events at most.
 
+The people who make ludwie read the visits and the radio's counts on a dashboard at Grafana Cloud. When it is opened,
+it asks Cloudflare for figures worked out from the events (counts, sums, averages and medians, by day, page, country,
+genre and the like), never for the events themselves.
+
 ## Feedback
 
 **Feedback** at the right of the studio's bottom bar (also **Send feedback…** in its **?** menu, or Cmd+K), the same in
