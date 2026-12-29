@@ -48,7 +48,7 @@ private notes (`docs(private): ...`).
 A release's notes start with a few short paragraphs for the people who use ludwie. They say what is new and what it
 lets people do, the biggest change first. Put them under `## [Unreleased]` in `CHANGELOG.md`, before any `###`
 heading. One `docs:` pull request adds them, and it merges before the next release starts
-([Twice a week](#twice-a-week)). Write them from the changes since the last release (`git log` from its tag) and the
+([Every day](#every-day)). Write them from the changes since the last release (`git log` from its tag) and the
 descriptions of their pull requests. Write for someone who makes music, not for an engineer: what they can do now and
 how it sounds, not how it works. Check them with `scripts/ste-lint.py` of the plain-English skill
 (`.claude/skills/asd-ste100`) before the pull request goes out. Some changes need people to act, such as a setting
@@ -67,13 +67,14 @@ lists as they are, so missing paragraphs never stop a release. `cargo xtask docs
 `CHANGELOG.md` each time it builds the book. The page starts at version 0.18.0 and leaves out the lists of changes to
 the docs, which the GitHub release keeps.
 
-## Twice a week
+## Every day
 
-ludwie releases itself twice a week when `main` has something to release. At 16:17 UTC on Tuesdays and Fridays (03:17
-on Wednesdays and Saturdays in Sydney in summer), `daily-release.yml` asks `cargo xtask release next` what the commits
-since the last release tag call for, from their titles, by the rules of [Versions](#versions). Twice a week rather than
-every day: each release builds ludwie and checks it on macOS and Windows, on GitHub's machines, and twice a week keeps
-that within the minutes the month includes.
+ludwie releases itself every day when `main` has something to release. At 16:17 UTC (03:17 the next morning in Sydney
+in summer), `daily-release.yml` asks `cargo xtask release next` what the commits since the last release tag call for,
+from their titles, by the rules of [Versions](#versions). A release builds ludwie and checks it on macOS and Windows on
+ludwie's own Mac and Windows machines. One check still runs on GitHub's Mac: the one that opens the Mac app (the
+`macOS app` job of `packages.yml`), because it needs a desktop session. Of the minutes the month includes, a release
+spends that check's and those of its Linux jobs.
 
 | since the last release | releases |
 |---|---|
@@ -413,7 +414,7 @@ window on macOS (Apple silicon and Intel) and Linux; on Intel Macs its caveats s
 **A build failed.** Nothing was published and no tag exists. Fix the cause in a normal pull request, then start
 the release again by hand: `gh workflow run release.yml`. It builds `main` as it is then, so the release includes
 the fix. (The workflow starts by itself only for changes to `Cargo.toml` or `CHANGELOG.md`, and the
-[scheduled release](#twice-a-week) starts it again on its next run.)
+[scheduled release](#every-day) starts it again on its next run.)
 
 **Publishing failed halfway.** A draft release may be left over; the next run of `release.yml` deletes it and
 publishes again.
