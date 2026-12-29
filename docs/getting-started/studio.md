@@ -464,7 +464,10 @@ too, so neither of you misses one or reads them out of order ([the MCP tools](..
 Or have ludwie start one: **chat** in the status bar, or **Chat with an assistant** in the command palette, opens
 the window, which offers **Claude Code**, **Gemini CLI** and **Codex** while no assistant listens. ludwie runs the one you pick on this computer and talks to it over the
 [Agent Client Protocol](https://agentclientprotocol.com). It comes through `npx`, which needs Node.js, and has to be
-signed in, as it is once you have used it on its own. What you write is its prompt, and its answer comes in
+signed in, as it is once you have used it on its own. ludwie looks for `npx` in the folders your terminal looks in,
+also when you opened the app from the Dock or your desktop's menu. When it cannot find Node.js, or the agent does not
+start, the chat says why in one line, and the next try takes that line's place. Installed Node.js after that? Try
+again: ludwie looks again. What you write is its prompt, and its answer comes in
 as it writes it, with a line for each tool it uses. It works in your songs folder with ludwie's tools and may use
 nothing else: a permission it asks for anything else is refused, and the chat says so. **Stop** at the top of the
 window stops it. Started again, after ludwie restarts too, it picks up the conversation where it left off when the

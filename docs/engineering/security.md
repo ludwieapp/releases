@@ -164,7 +164,12 @@ Starting an agent from the [chat](../getting-started/studio.md#talking-to-your-a
 token, or `--files`; not the key of one on this computer alone) refuses it, and a page on another site cannot send it (the API's guard and CORS). The programs
 are ludwie's own, fixed: `npx -y @agentclientprotocol/claude-agent-acp`, `npx -y @google/gemini-cli --acp` and
 `npx -y @agentclientprotocol/codex-acp`, as the [ACP registry](https://github.com/agentclientprotocol/registry) runs
-them, never one a request names. The agent works in the songs folder with ludwie's MCP
+them, never one a request names. `npx` is the one the person's own terminal would run: an app opened from a Mac's
+Dock or a Linux desktop's menu does not have the folders that the person's shell adds as it starts, so on a Mac and
+on Linux ludwie reads the folders that the person's login shell searches when it first starts an agent, and again
+when `npx` is not in them, and gives the agent those folders. Reading them runs the shell's start-up files, as
+opening a terminal does. The
+agent works in the songs folder with ludwie's MCP
 tools (`ludwie mcp --url` of this ludwie), and a permission it asks for anything else is refused, and the chat
 says so: for a tool not named for ludwie, or one that edits, deletes or moves a file, runs a command, fetches from
 the web or names a file it works on, whatever it is called. When it stops, or ludwie quits, its whole process group goes with it.
