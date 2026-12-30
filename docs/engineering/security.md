@@ -162,9 +162,13 @@ quitting does.
 Starting an agent from the [chat](../getting-started/studio.md#talking-to-your-assistant-from-the-studio)
 (`POST /api/chat/agent`) runs a program on the computer ludwie runs on, so a ludwie others reach (`--public`, a
 token, or `--files`; not the key of one on this computer alone) refuses it, and a page on another site cannot send it (the API's guard and CORS). The programs
-are ludwie's own, fixed: `npx -y @agentclientprotocol/claude-agent-acp`, `npx -y @google/gemini-cli --acp` and
-`npx -y @agentclientprotocol/codex-acp`, as the [ACP registry](https://github.com/agentclientprotocol/registry) runs
-them, never one a request names. `npx` is the one the person's own terminal would run: an app opened from a Mac's
+are ludwie's own, fixed: `npx -y @agentclientprotocol/claude-agent-acp@0.120.1`,
+`npx -y @google/gemini-cli@0.74.1 --acp` and `npx -y @agentclientprotocol/codex-acp@2.18.0`, the packages that the
+[ACP registry](https://github.com/agentclientprotocol/registry) runs, each at the exact version whose options
+ludwie's limits were checked against, never one a request names. An exact version keeps an older copy installed on
+the computer from answering (`npx` runs one installed for a package named without a version), and a newer release,
+whose options can differ, from reaching every ludwie at once: a newer version comes with a ludwie release, once its
+limits are checked on it. `npx` is the one the person's own terminal would run: an app opened from a Mac's
 Dock or a Linux desktop's menu does not have the folders that the person's shell adds as it starts, so on a Mac and
 on Linux ludwie reads the folders that the person's login shell searches when it first starts an agent, and again
 when `npx` is not in them, and gives the agent those folders. Reading them runs the shell's start-up files, as
