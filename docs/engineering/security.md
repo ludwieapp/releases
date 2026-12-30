@@ -182,21 +182,48 @@ That answer only works when the agent asks, so ludwie also limits what it can do
 adapter lets a client say so (`limits` in `crates/ludwie-server/src/app/acp.rs`):
 
 - Each session starts with instructions that say where it works and that it may use ludwie's tools alone (ACP's
-  `systemPrompt`, sent to an agent that advertises it: Claude Code and Codex do, Gemini CLI does not).
+  `systemPrompt`, sent to an agent that advertises it: Claude Code and Codex do; Gemini CLI, which does not, gets
+  them in place of its own instructions, below).
 - Claude Code gets the Claude Agent SDK's options in the session's `_meta.claudeCode.options`: no setting sources
   (none of the person's settings, hooks, `CLAUDE.md` or plugins), a strict MCP configuration (ludwie's server alone),
   no built-in tool but `ToolSearch` (which loads the descriptions of ludwie's tools when there are many), and
   `allowDangerouslySkipPermissions: false`, on `session/new` and again on `session/load`. Its environment has
   `ENABLE_CLAUDEAI_MCP_SERVERS=false`, so the person's claude.ai connectors do not load.
+- Codex gets ludwie's options over the person's own config as it starts (codex-acp's `CODEX_CONFIG`): no shell, no
+  image viewing or making, no web search, sub-agents or memories, none of the person's plugins, ChatGPT apps, hooks,
+  skills or notifications, and no instructions of its own (`developer_instructions`) or from an `AGENTS.md` in the
+  songs folder or above it (`project_doc_max_bytes: 0`). Codex has no switch for all of the person's MCP servers, so
+  ludwie first asks Codex for them (`codex mcp list --json`, through the same package, with plugins off, in the songs
+  folder) and turns each off by its name (`mcp_servers.<name>.enabled: false`). A server of the person's named
+  `ludwie` stays on: codex-acp leaves ludwie's own out when the person has one of that name, and theirs is what
+  reaches ludwie. When the list cannot be read, Codex does not start, and the chat says why. Its patch tool, which no
+  option turns off, asks first in its read-only mode, and ludwie refuses it.
+- Gemini CLI starts with `--approval-mode default --extensions none --allowed-mcp-server-names ludwie --policy
+  <settings folder>/agents/gemini-policy.toml`, each option an argument of its own. The policy takes the place of the
+  person's own rules: it allows ludwie's tools and `update_topic` (the line in which Gemini says what it is doing),
+  and refuses every other tool, which also takes those tools out of what Gemini is offered; its rules rank above
+  every rule the person's settings make, and below an administrator's. Allowing ludwie's server alone also lets
+  ludwie's tools run without Gemini asking, as ludwie would allow them anyway. `GEMINI_SYSTEM_MD` names
+  `agents/gemini.md` in the settings folder, ludwie's instructions in place of Gemini's own. `GEMINI_CLI_TRUST_WORKSPACE`
+  trusts the songs folder, without which Gemini starts no MCP server there, ludwie's included; it also lets Gemini
+  read a `.gemini` folder in the songs folder, which is ludwie's own. ludwie writes both files before Gemini starts,
+  and Gemini does not start when they cannot be written.
 - Each session is put in the mode in which the agent asks before it acts, with `session/set_mode` once the session is
   there and before the first prompt: Claude Code's `default` (the adapter otherwise takes the mode from the person's
   settings or from the session picked up again, and that can be `auto`), Codex's `read-only` (also as its
   `INITIAL_AGENT_MODE`), Gemini CLI's `default`. An agent that does not offer that mode does not start, and the chat
-  says why.
+  says why. An agent that then switches itself to another mode is switched back, and one that cannot be switched back
+  stops, with the reason in the chat.
 
-What is not limited yet: in their modes that ask first, Codex and Gemini CLI may still read files without asking,
-and they still read the person's own configuration (their MCP servers, `AGENTS.md`, `GEMINI.md`). Codex is told not
-to read files; Gemini CLI, which takes no instructions for its session, is not.
+What is not limited yet, all of it read in the agents' source and not yet confirmed on a run of them: Codex still
+reads the person's own instructions in its home folder (`~/.codex/AGENTS.md`, which no option turns off), and a
+`.codex/config.toml` in the songs folder may be missing from the list ludwie reads first. Gemini CLI still reads the
+person's settings file (`~/.gemini/settings.json`: its hooks run, and so does its tool discovery command, though the
+tools it finds are refused), their `GEMINI.md` and saved memories, and `.env` files; and a server the person turned
+off under the name `ludwie` keeps ludwie's own from starting. Only a home of ludwie's own for each agent
+(`CODEX_HOME`, `GEMINI_CLI_HOME`) would leave out all of the person's setup, and the person would sign in to each
+again in ludwie. Codex itself comes as the adapter's dependency (`@openai/codex` `^0.180.0`), so a 0.180 patch
+release of it reaches ludwie without a ludwie release.
 
 The demo pairs with a phone through a room of the site's relay instead (`site/worker/room.js`, a Durable Object). A
 room is named with 128 random bits that only the demo's QR code carries, takes one tab as its host (the same tab again

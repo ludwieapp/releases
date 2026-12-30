@@ -470,9 +470,13 @@ start, the chat says why in one line, and the next try takes that line's place. 
 again: ludwie looks again. What you write is its prompt, and its answer comes in
 as it writes it, with a line for each tool it uses. It works in your songs folder with ludwie's tools and may use
 nothing else: a permission it asks for anything else is refused, and the chat says so. ludwie tells it so as it
-starts, starts Claude Code without your own settings, hooks, `CLAUDE.md`, plugins, MCP servers and claude.ai
-connectors, and puts each assistant in the mode in which it asks before it acts (Claude Code's Manual, Codex's
-Read-only, Gemini CLI's Default). An assistant that has no such mode does not start. **Stop** at the top of the
+starts. It starts Claude Code without your own settings, hooks, `CLAUDE.md`, plugins, MCP servers and claude.ai
+connectors; Codex without its shell and its other tools, and without your plugins, hooks, skills, MCP servers and the
+`AGENTS.md` of your songs folder; and Gemini CLI without its tools, your extensions, your rules for it and your MCP
+servers. Codex still reads the instructions you keep for it in your home folder, and Gemini CLI still uses your
+settings for it (its hooks run) and reads your `GEMINI.md`. Each assistant works in the mode in which it asks before
+it acts (Claude Code's Manual, Codex's Read-only, Gemini CLI's Default), and stays in it: an assistant that has no
+such mode does not start, and one that leaves it and cannot be put back stops. **Stop** at the top of the
 window stops it. Started again, after ludwie restarts too, it picks up the conversation where it left off when the
 agent can (ACP's `session/load`; ludwie keeps each agent's session beside the chat, in `chat-sessions.json`), and
 **Clear the chat** starts the conversation afresh with the agents too. A ludwie others reach, with `--public` or a
