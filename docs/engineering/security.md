@@ -174,6 +174,26 @@ tools (`ludwie mcp --url` of this ludwie), and a permission it asks for anything
 says so: for a tool not named for ludwie, or one that edits, deletes or moves a file, runs a command, fetches from
 the web or names a file it works on, whatever it is called. When it stops, or ludwie quits, its whole process group goes with it.
 
+That answer only works when the agent asks, so ludwie also limits what it can do without asking, as far as each
+adapter lets a client say so (`limits` in `crates/ludwie-server/src/app/acp.rs`):
+
+- Each session starts with instructions that say where it works and that it may use ludwie's tools alone (ACP's
+  `systemPrompt`, sent to an agent that advertises it: Claude Code and Codex do, Gemini CLI does not).
+- Claude Code gets the Claude Agent SDK's options in the session's `_meta.claudeCode.options`: no setting sources
+  (none of the person's settings, hooks, `CLAUDE.md` or plugins), a strict MCP configuration (ludwie's server alone),
+  no built-in tool but `ToolSearch` (which loads the descriptions of ludwie's tools when there are many), and
+  `allowDangerouslySkipPermissions: false`, on `session/new` and again on `session/load`. Its environment has
+  `ENABLE_CLAUDEAI_MCP_SERVERS=false`, so the person's claude.ai connectors do not load.
+- Each session is put in the mode in which the agent asks before it acts, with `session/set_mode` once the session is
+  there and before the first prompt: Claude Code's `default` (the adapter otherwise takes the mode from the person's
+  settings or from the session picked up again, and that can be `auto`), Codex's `read-only` (also as its
+  `INITIAL_AGENT_MODE`), Gemini CLI's `default`. An agent that does not offer that mode does not start, and the chat
+  says why.
+
+What is not limited yet: in their modes that ask first, Codex and Gemini CLI may still read files without asking,
+and they still read the person's own configuration (their MCP servers, `AGENTS.md`, `GEMINI.md`). Codex is told not
+to read files; Gemini CLI, which takes no instructions for its session, is not.
+
 The demo pairs with a phone through a room of the site's relay instead (`site/worker/room.js`, a Durable Object). A
 room is named with 128 random bits that only the demo's QR code carries, takes one tab as its host (the same tab again
 after a reload, which keeps the name) and four phones, and only pages of the site's own origin may join it. It passes a
