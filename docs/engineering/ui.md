@@ -631,7 +631,10 @@ Radio window), `visualizer[:full]` (the Visualizer window, or the visualizer ove
 `size:<w>,<h>`, `look:<dark|light|system>` (the look, as the Look menu chooses it), `theme:<name>` (a theme added,
 worn), `script:<code>`
 (into the editor, `\n` for a newline and `%3B` for `;`), `run`, `reference`, `audiopath:<file>`, `shot:<file.png>`
-(the window as rendered), `exit`, and synthetic pointer input in points: `move:x,y`, `click:x,y`, `rclick:x,y`,
+(the window as rendered), `menus:<file.txt>` (the Mac's menu bar as text, as AppKit shows it: each menu, its items and
+their keys, which are off, which are ticked, and which are alternates that show only while a modifier key is held),
+`menu:<titles>` (an item of the menu bar chosen as a click chooses it, by the titles of its menu and its own:
+`View/Look/Light look`), `exit`, and synthetic pointer input in points: `move:x,y`, `click:x,y`, `rclick:x,y`,
 `drag:x1,y1,x2,y2`, `sdrag:x1,y1,x2,y2` (with shift). A scripted run starts the first-run tour only when a `tour` step
 asks for it, so that the screenshots of other steps do not have its card in them.
 

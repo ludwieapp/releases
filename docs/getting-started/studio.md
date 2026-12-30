@@ -486,6 +486,12 @@ Undo. Pick one with the arrows and press Enter, or click it. Escape closes the p
 your song's tracks have, and the palette says so under the field: **Read as “generate”**. An English word is never
 taken for a slip: "centre the hats" stays as you typed it.
 
+In the app on a Mac, the menu bar has the studio's actions too, with the key that does each: **File** (a new song,
+open, save, the stems, publish), **Edit** (undo, redo, cut, copy, paste), **Song** (play, record, add a track, render,
+improve), **View** (the tabs, the chat, the visualizer, the radio, the look, full screen), **Window** and **Help** (the
+tour, the docs, the keys, send feedback). An action that cannot be done yet is greyed out, and the tab or the look
+that shows has a tick. **Help** also searches the menus: type a few letters of an action's name.
+
 The palette also finds what you did to the song. "Go back to before we added the whistles" offers **Go back to
 before** the change that added them, under the actions, with what that change did. Picking it takes the song back to
 how it was before it, which undoes it and everything since. Redo brings them back one at a time. It finds the changes
