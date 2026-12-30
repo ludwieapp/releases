@@ -39,9 +39,13 @@ use, 785 MB, from the Hugging Face Hub. The usual causes:
 - **No network on the first run.** Run `ludwie setup --no-packs` once while online.
 - **`EARSHOT_OFFLINE=1` is set.** Then a model that is not cached fails with
   `onnx/audio_model.onnx is not in the cache (...) and offline mode is on (EARSHOT_OFFLINE=1 / EarsOptions::offline): run once online to download it`.
-- **A download was altered or cut short.** Every model file is checked against a pinned SHA-256 hash, and a file
-  that does not match is thrown away: `... does not match its pinned SHA-256 (got ..., expected ...); not using it`.
-  Run it again; if it keeps failing, something between you and the Hub changes the files.
+- **The connection keeps dropping.** A download that stops part way, or a Hub that is busy, is tried again by itself
+  after a wait, and the download goes on from where it stopped. After 8 tries in a row that get no further (3 when
+  no try gets an answer at all), it gives up: `download failed: ...; it stopped 8 times in a row without getting
+  further, and ... MB of it are kept for the next try (...)`. Run it again later: it goes on from there.
+- **A download was altered.** Every model file is checked against a pinned SHA-256 hash, and a file that does not
+  match is thrown away: `... does not match its pinned SHA-256 (got ..., expected ...); not using it`. Run it again;
+  if it keeps failing, something between you and the Hub changes the files.
 - **`EARSHOT_HOME` points somewhere unwritable**: `cannot create <folder>`.
 
 The first load after the download spends about 30 s embedding earshot's vocabulary; later loads take 4 to 8 s. In the
