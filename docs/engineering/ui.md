@@ -48,6 +48,7 @@ for (`TEXT`, `PANEL`, `WELL`, `ACCENT`); the parts are `widgets`':
 | a pill | a short fact, not to click (a song's genre, a tempo) | `pill` |
 | icon and tool buttons | the transport and the toolbar | `icon_button`, `tool_button` |
 | a field | a label in the inspector's column of labels, then what sets it | `field` |
+| text people copy | the words of an error, a file's path or an address, a command to paste, the version, what is said in the chat, a script's result: the only text that can be selected, because no other label can be, as in a native app | `copyable` |
 
 Text is 13.5 points, 11.5 when small and 16 in a heading. egui's own buttons, `primary`, `menu_item` and combo boxes
 write their labels at that size, in Inter's regular weight. The tool buttons and the segmented controls, which
