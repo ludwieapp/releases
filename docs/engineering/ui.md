@@ -49,6 +49,7 @@ for (`TEXT`, `PANEL`, `WELL`, `ACCENT`); the parts are `widgets`':
 | icon and tool buttons | the transport and the toolbar | `icon_button`, `tool_button` |
 | a field | a label in the inspector's column of labels, then what sets it | `field` |
 | text people copy | the words of an error, a file's path or an address, a command to paste, the version, what is said in the chat, a script's result: the only text that can be selected, because no other label can be, as in a native app | `copyable` |
+| text the studio did not write | what the engine says it did, an error, a genre or a sound from the catalogue, a word of the song's own offered as a choice (a role, a kind of section), in sentence case as a label shows it: a capital first, but for the name ludwie (DESIGN.md's Sentence Case Rule); the names of tracks, sections, parts and drum patterns in words with a capital (`ohat` as "Open hat", `drop2` as "Drop 2"), on screen only | `sentence`, and `genre_label` and `name_label` in `panels` |
 
 Text is 13.5 points, 11.5 when small and 16 in a heading. egui's own buttons, `primary`, `menu_item` and combo boxes
 write their labels at that size, in Inter's regular weight. The tool buttons and the segmented controls, which
