@@ -465,25 +465,32 @@ calls it again), and answers with `send_message`; each message has a higher id t
 too, so neither of you misses one or reads them out of order ([the MCP tools](../guide/mcp.md#the-tools)).
 
 Or have ludwie start one: the chat offers **Claude Code**, **Gemini CLI** and **Codex** while no assistant listens
-(**chat** in the status bar, C, or **Chat with an assistant** in the command palette shows it). ludwie runs the one you pick on this computer and talks to it over the
-[Agent Client Protocol](https://agentclientprotocol.com). It comes through `npx`, which needs Node.js, and has to be
-signed in, as it is once you have used it on its own. ludwie looks for `npx` in the folders your terminal looks in,
-also when you opened the app from the Dock or your desktop's menu. When it cannot find Node.js, or the agent does not
-start, the chat says why in one line, and the next try takes that line's place. Installed Node.js after that? Try
-again: ludwie looks again. What you write is its prompt, and its answer comes in
-as it writes it, with a line for each tool it uses. It works in your songs folder with ludwie's tools and may use
-nothing else: a permission it asks for anything else is refused, and the chat says so. ludwie tells it so as it
-starts. It starts Claude Code without your own settings, hooks, `CLAUDE.md`, plugins, MCP servers and claude.ai
+(**chat** in the status bar, C, or **Chat with an assistant** in the command palette shows it). ludwie runs the one you
+pick on this computer and talks to it over the [Agent Client Protocol](https://agentclientprotocol.com). It comes
+through `npx`, which needs Node.js, and has to be signed in, as it is once you have used it on its own. ludwie looks for
+`npx` in the folders your terminal looks in, also when you opened the app from the Dock or your desktop's menu. When it
+cannot find Node.js, or the agent does not start, the chat says why in one line, and the next try takes that line's
+place. Installed Node.js after that? Try again: ludwie looks again. What you write is its prompt, and its answer comes
+in as it writes it, with a line for each tool it uses. The status bar says when it starts and when it answers ("Claude
+Code is answering"). While it answers, a line under the messages says what it does and for how long ("Claude Code is
+thinking · 0:12"); **Stop** there ends the answer, and the agent keeps the conversation. What you write meanwhile, or
+while it starts, waits above the field and goes to it once it is free, one message at a time, so that each answer comes
+under the message it answers: **Edit** takes a waiting message back into the field to change it, **Remove** takes it
+back, and **Stop** brings everything that waits back into the field. It works in your songs folder with ludwie's tools
+and may use nothing else: a permission it asks for anything else is refused, and the chat says so. ludwie tells it so as
+it starts. It starts Claude Code without your own settings, hooks, `CLAUDE.md`, plugins, MCP servers and claude.ai
 connectors; Codex without its shell and its other tools, and without your plugins, hooks, skills, MCP servers and the
 `AGENTS.md` of your songs folder; and Gemini CLI without its tools, your extensions, your rules for it and your MCP
-servers. Codex still reads the instructions you keep for it in your home folder, and Gemini CLI still uses your
-settings for it (its hooks run) and reads your `GEMINI.md`. Each assistant works in the mode in which it asks before
-it acts (Claude Code's Manual, Codex's Read-only, Gemini CLI's Default), and stays in it: an assistant that has no
-such mode does not start, and one that leaves it and cannot be put back stops. **Stop** at the top of the
-chat stops it. Started again, after ludwie restarts too, it picks up the conversation where it left off when the
-agent can (ACP's `session/load`; ludwie keeps each agent's session beside the chat, in `chat-sessions.json`), and
-**Clear the chat** starts the conversation afresh with the agents too. A ludwie others reach, with `--public` or a
-token, starts none ([security](../engineering/security.md#the-chats-agents)).
+servers. Codex still reads the instructions you keep for it in your home folder, and Gemini CLI still uses your settings
+for it (its hooks run) and reads your `GEMINI.md`. Each assistant works in the mode in which it asks before it acts
+(Claude Code's Manual, Codex's Read-only, Gemini CLI's Default), and stays in it: an assistant that has no such mode
+does not start, and one that leaves it and cannot be put back stops. **Quit Claude Code** (or the name of the one
+running) at the top of the chat closes it; what still waits for it then waits for the next one you start, and goes into
+the chat when you write again. Started again, after ludwie restarts too, it picks up the conversation where it left off
+when the agent can (ACP's `session/load`; ludwie keeps each agent's session beside the chat, in `chat-sessions.json`),
+and **Clear the chat** stops an answer under way, takes back what waits, and starts the conversation afresh with the
+agents too. A ludwie others reach, with `--public` or a token, starts none
+([security](../engineering/security.md#the-chats-agents)).
 
 ## Finding an action
 
