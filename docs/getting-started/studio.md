@@ -451,18 +451,21 @@ assistant then makes and edits the song open here, and you hear every change.
 ### Talking to your assistant from the studio
 
 An assistant connected to ludwie can listen for what you write in the studio: ask it to ("wait for my messages in
-the ludwie chat"). While it listens, the status bar says so ("● Claude Code is listening"), and a click there
-opens the **Chat** window: write, Enter sends (Shift+Enter starts a new line), and its answers come in below, each
-saying which of your messages it answers. The window opens by itself when the assistant writes, and the app notifies
-you when its window is not in front. With no assistant listening, the field says how to have one listen. The chat is
+the ludwie chat"). While it listens, the status bar says so ("● Claude Code is listening"). The chat is a panel at
+the right edge of the window, beside the song, so it covers nothing: C, the status bar's word on the chat or the ×
+at its top shows and hides it, and its left edge drags it wider or narrower. Write, Enter sends (Shift+Enter starts
+a new line), and the answers come in below; an answer to a message before your last one says which it answers. The
+chat shows by itself when the assistant writes, unless you hid it: then it stays hidden, and the status bar counts
+the new messages ("2 new messages in the chat"). The app notifies you when its window is not in front. With no
+assistant listening, the chat says how to have one listen, and **Connect an assistant…** connects one. The chat is
 kept between runs in ludwie's settings folder (`chat.jsonl`, beside your voice) until **Clear the chat** clears it.
 
 The assistant listens with the `wait_for_message` tool, which waits until you write (or a minute passes, when it
 calls it again), and answers with `send_message`; each message has a higher id than the one before, a cleared chat's
 too, so neither of you misses one or reads them out of order ([the MCP tools](../guide/mcp.md#the-tools)).
 
-Or have ludwie start one: **chat** in the status bar, or **Chat with an assistant** in the command palette, opens
-the window, which offers **Claude Code**, **Gemini CLI** and **Codex** while no assistant listens. ludwie runs the one you pick on this computer and talks to it over the
+Or have ludwie start one: the chat offers **Claude Code**, **Gemini CLI** and **Codex** while no assistant listens
+(**chat** in the status bar, C, or **Chat with an assistant** in the command palette shows it). ludwie runs the one you pick on this computer and talks to it over the
 [Agent Client Protocol](https://agentclientprotocol.com). It comes through `npx`, which needs Node.js, and has to be
 signed in, as it is once you have used it on its own. ludwie looks for `npx` in the folders your terminal looks in,
 also when you opened the app from the Dock or your desktop's menu. When it cannot find Node.js, or the agent does not
@@ -477,7 +480,7 @@ servers. Codex still reads the instructions you keep for it in your home folder,
 settings for it (its hooks run) and reads your `GEMINI.md`. Each assistant works in the mode in which it asks before
 it acts (Claude Code's Manual, Codex's Read-only, Gemini CLI's Default), and stays in it: an assistant that has no
 such mode does not start, and one that leaves it and cannot be put back stops. **Stop** at the top of the
-window stops it. Started again, after ludwie restarts too, it picks up the conversation where it left off when the
+chat stops it. Started again, after ludwie restarts too, it picks up the conversation where it left off when the
 agent can (ACP's `session/load`; ludwie keeps each agent's session beside the chat, in `chat-sessions.json`), and
 **Clear the chat** starts the conversation afresh with the agents too. A ludwie others reach, with `--public` or a
 token, starts none ([security](../engineering/security.md#the-chats-agents)).
@@ -592,7 +595,7 @@ shortcuts**), and every action is in the command palette, with its key. Cmd is C
 | Shift+R | Infinite Radio |
 | P | play from a phone |
 | V | the visualizer |
-| C | the chat with an assistant |
+| C | show or hide the chat |
 | Shift+N | open an example song |
 | Shift+Space | stop |
 | Cmd+Enter | render the song (in the script editor: run the script) |

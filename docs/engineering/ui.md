@@ -68,21 +68,22 @@ and after.
 ## Layout
 
 ```text
-┌───────────────────────────────────────────────────────────────────────────────┐
-│ transport: play, stop, loop, volume, position, tempo / key / swing, score      │
-│ toolbar: new song, open, save · variations ▾ · improve ▾ · sounds ▾ · export ▾ │
-│          undo / redo · status: the job, its progress and cancel, or up to date │
-├───────────────────────────────────────────────────────┬───────────────────────┤
-│ views: arrangement | signal flow | script (`Main`)     │ inspector: the        │
-│ arrangement: section blocks, one row per layer with    │ selected section      │
-│ a cell per section, the waveform and playhead          │                       │
-├───────────────────────────────────────────────────────┤                       │
-│ dock (with the arrangement): drums · instruments ·    │ verdict: scores,       │
-│       notes · chords · mixer · sounds · and at the     │ issues, ears, bands    │
-│       right: log                                      │                        │
-├───────────────────────────────────────────────────────┴───────────────────────┤
-│ status: connection, server, audio errors, shortcuts                            │
-└───────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│ transport: play, stop, loop, volume, position, tempo / key / swing, score                 │
+│ toolbar: new song, open, save · variations ▾ · improve ▾ · sounds ▾ · export ▾            │
+│          undo / redo · status: the job, its progress and cancel, or up to date            │
+├──────────────────────────────────────────────┬─────────────────────┬─────────────────────┤
+│ views: arrangement | signal flow | script     │ inspector: the      │ chat, while it      │
+│ (`Main`); arrangement: section blocks, one    │ selected section    │ shows (C): who      │
+│ row per layer with a cell per section, the    │                     │ listens, the        │
+│ waveform and playhead                         │                     │ messages, and the   │
+├──────────────────────────────────────────────┤                     │ field to write in   │
+│ dock (with the arrangement): drums ·          │ verdict: scores,    │                     │
+│ instruments · notes · chords · mixer ·        │ issues, ears, bands │                     │
+│ sounds · and at the right: log                │                     │                     │
+├──────────────────────────────────────────────┴─────────────────────┴─────────────────────┤
+│ status: connection, server, audio errors, who listens in the chat, shortcuts              │
+└──────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 | panel | what it edits | commands it sends |
@@ -628,7 +629,9 @@ LUDWIE_UI_PLAN='wait:4;shot:/tmp/a.png;tab:mixer;play;wait:2;shot:/tmp/b.png;exi
 
 The steps: `wait:<s>`, `tab:<name>`, `section:<i>`, `play`, `pause`, `seek:<s>`, `newsong`, `close`,
 `tour[:<step>]`, `assistants` (the Connect an assistant dialog), `publish` (the Publish dialog), `radio` (the Infinite
-Radio window), `visualizer[:full]` (the Visualizer window, or the visualizer over the whole screen), `cmd:<command JSON>`,
+Radio window), `visualizer[:full]` (the Visualizer window, or the visualizer over the whole screen), `chat:<show|hide>`
+(the chat beside the song, as C shows and hides it), `cmd:<command JSON>` (`{"cmd":"chat_answer","from":"Claude
+Code","text":"…"}` writes in the chat as an assistant does, with the studio's own ludwie behind it),
 `size:<w>,<h>`, `look:<dark|light|system>` (the look, as the Look menu chooses it), `theme:<name>` (a theme added,
 worn), `script:<code>`
 (into the editor, `\n` for a newline and `%3B` for `;`), `run`, `reference`, `audiopath:<file>`, `shot:<file.png>`
