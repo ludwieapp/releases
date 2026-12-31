@@ -454,11 +454,14 @@ An assistant connected to ludwie can listen for what you write in the studio: as
 the ludwie chat"). While it listens, the status bar says so ("● Claude Code is listening"). The chat is a panel at
 the right edge of the window, beside the song, so it covers nothing: C, the status bar's word on the chat or the ×
 at its top shows and hides it, and its left edge drags it wider or narrower. Write, Enter sends (Shift+Enter starts
-a new line), and the answers come in below; an answer to a message before your last one says which it answers. The
-chat shows by itself when the assistant writes, unless you hid it: then it stays hidden, and the status bar counts
-the new messages ("2 new messages in the chat"). The app notifies you when its window is not in front. With no
-assistant listening, the chat says how to have one listen, and **Connect an assistant…** connects one. The chat is
-kept between runs in ludwie's settings folder (`chat.jsonl`, beside your voice) until **Clear the chat** clears it.
+a new line), and the answers come in below; an answer to a message before your last one says which it answers. An
+answer shows its formatting: headings, lists, quotes, tables, code in a box with **Copy** above it, and links, which
+open in your browser (links to web pages and mail addresses; an image shows its description, as a link to it). What
+you write shows as you wrote it. The chat shows by itself when the assistant writes, unless you hid it: then it
+stays hidden, and the status bar counts the new messages ("2 new messages in the chat"). The app notifies you when
+its window is not in front. With no assistant listening, the chat says how to have one listen, and **Connect an
+assistant…** connects one. The chat is kept between runs in ludwie's settings folder (`chat.jsonl`, beside your
+voice) until **Clear the chat** clears it.
 
 The assistant listens with the `wait_for_message` tool, which waits until you write (or a minute passes, when it
 calls it again), and answers with `send_message`; each message has a higher id than the one before, a cleared chat's
