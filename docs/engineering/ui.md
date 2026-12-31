@@ -20,7 +20,7 @@ The studio is still being finished; this page describes its structure, which is 
 | `mock/` | the built-in demo: the ludwie engine in a Web Worker (in the app, on a thread of its own) ([below](#the-demo)) |
 | `music.rs` | the theory needed to label things: keys, numerals as chord names, note names |
 | `ludwie_api::words` | not a file of the studio's, but where its words come from: the names a script writes as a person reads them (`sub_bass` "sub bass", `tr909:bd` "kick (TR-909)"), pan ("30% left"), the verdict's measures with their units, effects and their settings, the drums' patterns. What each preset, drum voice and style is comes from the engine, in `SoundList`'s `about` and `styles`; the studio shows the words beside the values and in tooltips, and a name a script writes under them |
-| `theme.rs`, `widgets.rs` | the two looks, dark and light (`DARK`, `LIGHT`), and the person's choice of them or the system's (`Look`), which egui follows; each colour a `Swatch` named for what it is for (`TEXT`, `PANEL`, `ACCENT`, `STRONG`), the look's own wherever it is drawn (`theme::follow` takes the look egui draws with at the start of every frame); one colour per role and section kind, which the light look draws at a clean middle shade of its hue (`shade`), so that a clip filled with it on white is a tint and not a grey, and writes as text darker still, until it reads (`legible`); what the arrangement draws on (`CANVAS`, white paper on the light look), what sits sunk in a panel (`WELL`: a fader's track, a meter, the roll) and a field one types in (white on the light look) kept apart, as a light look needs them; tests that hold text to 4.5:1 or more on every panel of both looks, the light look's coloured text and the LCD's lines too, and keep each colour's hue on the light look; the fonts (Inter for text, Lucide's icons, in `assets/fonts`, cut down to what the studio shows), the icons, knobs, faders, meters, chips |
+| `theme.rs`, `widgets.rs` | the two looks, dark and light (`DARK`, `LIGHT`), and the person's choice of them or the system's (`Look`), which egui follows; each colour a `Swatch` named for what it is for (`TEXT`, `PANEL`, `ACCENT`, `STRONG`), the look's own wherever it is drawn (`theme::follow` takes the look egui draws with at the start of every frame); one colour per role and section kind, which the light look draws at a clean middle shade of its hue (`shade`), so that a clip filled with it on white is a tint and not a grey, and writes as text darker still, until it reads (`legible`); what the arrangement draws on (`CANVAS`, white paper on the light look), what sits sunk in a panel (`WELL`: a fader's track, a meter, the roll) and a field one types in (white on the light look) kept apart, as a light look needs them; tests that hold text to 4.5:1 or more on every panel of both looks, the light look's coloured text and the LCD's lines too, and keep each colour's hue on the light look; the fonts (Instrument Sans for words and IBM Plex Mono for figures and code, Lucide's icons, in `assets/fonts`), the icons, knobs, faders, meters, chips |
 | `mark.rs` | the logo, a lowercase l shaped like a play button and cut out of colourful ripples. The file draws it at the size the header shows, from the numbers `cargo xtask icons` draws the icons with |
 | `pick.rs` | [choosing a file](#choosing-files) on the studio's computer and reading it into memory |
 | `devplan.rs` | scripted runs of the studio, for checking the UI without a person: natively, and in a browser in a build with the `plan` feature |
@@ -30,8 +30,8 @@ The studio is still being finished; this page describes its structure, which is 
 
 ## The design system
 
-The studio is built of a few parts, drawn as the agreed mockups draw them (the redesign began with Add a recording),
-so that each window looks and works like the others. The colours are `theme`'s swatches, each named for what it is
+The studio draws ludwie's design system, after wearenai.au (`DESIGN.md`), with a few parts, so that each window looks
+and works like the others. The colours are `theme`'s swatches, each named for what it is
 for (`TEXT`, `PANEL`, `WELL`, `ACCENT`); the parts are `widgets`':
 
 | Part | What it is for | `widgets::` |
@@ -39,7 +39,7 @@ for (`TEXT`, `PANEL`, `WELL`, `ACCENT`); the parts are `widgets`':
 | a dialog | a window shown over the studio, which nothing behind it takes a click while it is open (New song, Publish): framed as a window is | `dialog` |
 | a dialog's head | the top of a dialog as a window's title bar draws it: a band with the title in the middle and a close button at its right | `head` |
 | a dialog's body | the one part of a dialog, or of a window of the studio, that scrolls (its styles, sounds, search results or pieces): it takes the room left between what stays above it and all that comes under it, so that the head and the buttons stay in the window and the window shows one scroll bar, never one inside another; in a window too short for it, the whole window scrolls instead. A dialog or a window of the studio opens as tall as what it holds and grows with it, and it keeps its height while it is open, its buttons at its foot, so that nothing moves under the pointer when a search finds less; opened again, it takes the height of what it holds then. A part that changes while the window is open, as the samples of the song on air do, keeps its room the same way | `dialog_body`, `dialog_body_most`, `fit`, `steady` |
-| the primary button | what a window is for (Create song, Open it, Play it as ...): one a window, filled with the accent | `primary` |
+| the primary button | what a window is for (Create song, Open it, Play it as ...): one a window, a pill of the look's ink, pale on the night and black on the paper | `primary` |
 | a window's foot | under what a window holds: a rule, then its buttons from the right, the primary first, then Cancel, then a word on what it does | `foot` |
 | a segmented control | a choice of one of a few that changes what a window shows (New song's From a genre, From a recording, From the microphone, From an example) | `segmented` |
 | a small segmented control | the same at a control's height, for a choice of one of a few in a row of the inspector or a tab's bar (a section's length, its drum pattern, the drums' variant) | `segmented_small` |
@@ -51,13 +51,33 @@ for (`TEXT`, `PANEL`, `WELL`, `ACCENT`); the parts are `widgets`':
 | text people copy | the words of an error, a file's path or an address, a command to paste, the version, what is said in the chat, a script's result: the only text that can be selected, because no other label can be, as in a native app | `copyable` |
 | text the studio did not write | what the engine says it did, an error, a genre or a sound from the catalogue, a word of the song's own offered as a choice (a role, a kind of section), in sentence case as a label shows it: a capital first, but for the name ludwie (DESIGN.md's Sentence Case Rule); the names of tracks, sections, parts and drum patterns in words with a capital (`ohat` as "Open hat", `drop2` as "Drop 2"), on screen only | `sentence`, and `genre_label` and `name_label` in `panels` |
 
-Text is 13.5 points, 11.5 when small and 16 in a heading. egui's own buttons, `primary`, `menu_item` and combo boxes
-write their labels at that size, in Inter's regular weight. The tool buttons and the segmented controls, which
-`widgets.rs` paints itself, use Inter Medium at 13 points (12.5 in a small segmented control). A control is 24 points
-high and a primary button 30. Corners are 6 points on egui's controls, 7 on icon and tool buttons, and 8 on the
-primary button and on option and item cards. A pill has 9, a chip 11 and a window 12. A segmented control has 9
-outside and 7 on its chosen segment, and a small one 7 and 5. The keyboard reaches every part, and the part it is on
-shows a ring (`focus_ring`).
+Text is 13.5 points, 11.5 when small and 16 in a heading. egui's own buttons, `menu_item` and combo boxes write their
+labels at that size, in Instrument Sans at its regular weight. The primary button, the tool buttons and the segmented
+controls, which `widgets.rs` paints itself, use its medium weight at 13 points (12.5 in a small segmented control). A
+panel's heading is medium at 12.5 points in dim text, and the name of a group in a menu medium at 11 in faint text,
+both in sentence case. Figures and code are IBM Plex Mono. A control is 24 points high, a tool button 28 and a primary
+button 30. Corners are 6 points on egui's controls, 9 on a pill, 10 on option and item cards and on menus, 11 on a chip
+and 14 on a window. The primary button, the icon and tool buttons and the segmented controls are fully round. The
+keyboard reaches every part, and the part it is on shows a ring (`focus_ring`).
+
+The fonts are in `crates/ludwie-ui/assets/fonts`, each with its licence. Instrument Sans is one variable font, which
+`theme::fonts` draws at two weights (`REGULAR_WEIGHT` and `MEDIUM_WEIGHT`). Its file is cut down from its makers'
+release (`InstrumentSans[wdth,wght].ttf`) with fontTools, so that the browser downloads 65 KB rather than 194 KB:
+
+```sh
+fonttools varLib.instancer 'InstrumentSans[wdth,wght].ttf' wdth=100 wght=400:500 -o pinned.ttf
+pyftsubset pinned.ttf --unicodes='*' --layout-features=kern --no-hinting --drop-tables+=DSIG \
+  --name-IDs='*' --name-languages='*' --notdef-outline --output-file=InstrumentSans-Variable.ttf
+```
+
+Then its middle dot gets 80 units of room at each side, as the font's dashes, ellipsis and bullet have: the font builds
+it from the period with no room at all, for the l·l of Catalan, and the studio sets it between phrases ("Bar 1 ·
+0:00.0"). In fontTools, the dot's component moves 80 units to the right (`glyf`), and its advance grows by 160
+(`hmtx`); no other glyph is built from it, and the variations need no change. A weight outside 400 to 500 needs the
+file cut again: a test in `theme.rs` fails on a weight that the file does not keep. IBM Plex Mono ships as IBM ships
+it, because its licence reserves the name "Plex", and a cut-down copy could not keep it. Instrument Sans has the
+Latin alphabet only. egui's own fonts draw the rest (other alphabets, emoji, some arrows and shapes), with egui's Hack
+last, for a symbol that none of the others has.
 
 `DESIGN.md`, at the root of the repository, says what the look is, for people and for agents; `PRODUCT.md` says who
 the studio is for, what egui draws and what it does not, and each platform's ways. A change to the look changes
@@ -167,7 +187,7 @@ they are, each its own step (`commands_of`), as many as the state says there are
 palette was last drawn, and an action picked with the arrows stays picked as an answer by meaning ranks the list anew.
 
 The menus are built of `widgets::menu_title` (what the menu acts on, and what that is, faint), `menu_group` (the
-name of a group of items, in small faint capitals) and `menu_item` (an item with the key that does it too, faint on
+name of a group of items, small and faint at the medium weight) and `menu_item` (an item with the key that does it too, faint on
 the right), so that a long menu reads as a few short ones.
 
 ## State, commands and optimism

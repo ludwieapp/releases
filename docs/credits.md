@@ -54,12 +54,11 @@ symphonia cannot read, when it is installed: ludwie runs them as programs and sh
 
 | Font | Where | Licence |
 |---|---|---|
-| [Instrument Sans](https://github.com/Instrument/instrument-sans) | the words of the site, the docs and the phone page | SIL Open Font License 1.1 |
+| [Instrument Sans](https://github.com/Instrument/instrument-sans) | the words of the site, the docs, the phone page and the studio | SIL Open Font License 1.1 |
 | [Newsreader](https://github.com/productiontype/Newsreader) | the statements and quotations on the site | SIL Open Font License 1.1 |
-| [IBM Plex Mono](https://github.com/IBM/plex) | the figures and code on the site and in the docs | SIL Open Font License 1.1, with the Reserved Font Name "Plex" |
-| [Inter](https://rsms.me/inter/) | the studio's text | SIL Open Font License 1.1 |
+| [IBM Plex Mono](https://github.com/IBM/plex) | the figures and code on the site, in the docs and in the studio | SIL Open Font License 1.1, with the Reserved Font Name "Plex" |
 | [Lucide](https://lucide.dev) | the studio's icons, and the icons of the site's pages | ISC |
-| the fonts egui ships ([epaint_default_fonts](https://crates.io/crates/epaint_default_fonts): Hack, Noto Emoji, Ubuntu, and emoji-icon-font) | the studio, for what Inter does not cover | each its own, as that crate lists them |
+| the fonts egui ships ([epaint_default_fonts](https://crates.io/crates/epaint_default_fonts): Hack, Noto Emoji, Ubuntu, and emoji-icon-font) | the studio, for what Instrument Sans and IBM Plex Mono do not cover | each its own, as that crate lists them |
 
 ## Words
 

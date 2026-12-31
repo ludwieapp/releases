@@ -623,7 +623,7 @@ shortcuts**), and every action is in the command palette, with its key. Cmd is C
 | Escape | let go of the control that has the keyboard; then close the window on top; then back to the arrangement from another view; then let go of the selected track |
 | Alt+↑ Alt+↓ | in the script editor: the number at the cursor up or down by its last digit (Shift: ten times as much), and the script runs |
 
-A control that has the keyboard has an orange ring, and keeps Space, Enter and the arrows for itself: the keys of the
+A control that has the keyboard has a teal ring, and keeps Space, Enter and the arrows for itself: the keys of the
 studio's actions work again once Escape lets go of it. The keys work while no field is being typed in.
 
 The app's window speaks to your system's screen reader (VoiceOver, Narrator, Orca): each control says what it is,
