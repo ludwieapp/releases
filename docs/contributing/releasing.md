@@ -58,7 +58,8 @@ makes it.
 A release can go out while such a pull request is open. Then git can merge its line into the section of that release,
 where the next release does not find it. CI stops the pull request before it merges and says how to move the line back
 under `## [Unreleased]` (`scripts/ci/released-notes.sh`). CI also stops every other change to the notes of a released
-version, and to its link at the end of the file.
+version, and to its link at the end of the file. The one exception is the lines of
+[what merged while a release waited](#what-merges-while-a-release-waits), which the next release PR adds.
 
 The release keeps what is under Unreleased at the top of its section and adds the generated lists under the headings
 of the same name. The GitHub release and the [What's new](../changelog.md) page show the paragraphs and headings
@@ -66,6 +67,26 @@ people wrote first. They fold the lists away under **Every change in X.Y.Z**. A 
 lists as they are, so missing paragraphs never stop a release. `cargo xtask docs` writes the What's new page from
 `CHANGELOG.md` each time it builds the book. The page starts at version 0.18.0 and leaves out the lists of changes to
 the docs, which the GitHub release keeps.
+
+## What merges while a release waits
+
+A release PR gets its notes when the workflow makes its branch: git-cliff's lists of the changes since the last tag.
+Then the PR waits for its checks and the merge queue. The pull requests that merge into `main` in that time go out in
+the release too, because `release.yml` tags the commit that it builds. `scripts/ci/late-notes.sh` lists those changes.
+It asks GitHub where the branch of the release PR starts. Then it gives git-cliff's lines for the commits after that
+point, up to the commit of the release.
+
+- *release notes* in `release.yml` adds these lines to the notes of the GitHub release when it publishes the release
+  (`cargo xtask release notes --late`).
+- The next release PR adds them to the release's section of `CHANGELOG.md`, and with it to the
+  [What's new](../changelog.md) page (`cargo xtask release prepare --late`). It does this for the last five releases,
+  and it does not add a line that a section has already.
+- The check of the released notes (`scripts/ci/released-notes.sh`) lets lines into a released section only when
+  `late-notes.sh` lists each of them for that release.
+
+Do not add these lines by hand: the sections of released versions change only through a release PR. A step of its own
+makes the lists, because that step has GitHub's token. Only git, git-cliff and gh run in it. Cargo runs the build
+scripts of the dependencies, so it runs in the next step, without the token.
 
 ## Every day
 
@@ -116,9 +137,10 @@ them again. Releasing by hand, below, works the same with or without them.
    `cargo xtask release prepare minor`, which changes four things and adds a fifth: the version in `Cargo.toml` (and
    the `version = "..."` of path dependencies between workspace crates, which `cargo add --path` writes), the
    workspace entries in `Cargo.lock`, `CHANGELOG.md`, where Unreleased becomes `## [0.5.0] - <today>` with the notes
-   from git-cliff, the version of the Claude Code plugin in `skills/.claude-plugin/plugin.json`, and the songs 0.5.0
-   saves with a song's folder and its history, in `crates/ludwie/tests/compat/v0.5.0/`, which every later release
-   has to open
+   from git-cliff and the sections of the last five releases completed with
+   [what went out in them late](#what-merges-while-a-release-waits), the version of the Claude Code plugin in
+   `skills/.claude-plugin/plugin.json`, and the songs 0.5.0 saves with a song's folder and its history, in
+   `crates/ludwie/tests/compat/v0.5.0/`, which every later release has to open
    ([saved songs keep opening](../engineering/song-model.md#saved-songs-keep-opening)). It commits that to the branch
    `release/v0.5.0` through GitHub's API, so that GitHub signs the commit (`main` accepts only signed commits), and
    opens the PR **release: v0.5.0**, with the notes in its description.
@@ -151,7 +173,8 @@ them again. Releasing by hand, below, works the same with or without them.
      `.rpm` and AppImage, and on Windows `scripts/package/windows.ps1`, which makes the installer with WiX;
    - *macOS app* puts each Mac build into ludwie.app and a disk image of its own, one for Apple silicon and one for
      Intel, with `scripts/package/macos.sh`, signing and notarizing them when the Apple secrets below are set;
-   - *release notes* writes the notes: `cargo xtask release notes 0.5.0` and install instructions;
+   - *release notes* writes the notes: `cargo xtask release notes 0.5.0`, with the changes that merged while the PR
+     waited ([What merges while a release waits](#what-merges-while-a-release-waits)), and install instructions;
    - *publish* checks that each build uploaded only its own archives and that they match their `.sha256`, writes
      `SHA256SUMS` for the archives and the install scripts, signs a build provenance attestation for them, creates
      the release as a draft, uploads the files, and publishes it, which creates the tag `v0.5.0` on the merge commit;
