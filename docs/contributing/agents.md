@@ -21,6 +21,10 @@ rules above that a script can check:
 - `--no-verify` is refused, and so is pushing a `v*` tag.
 - `git push` and `gh pr create` wait until `cargo xtask ci` has passed on the commit, with nothing left uncommitted.
 
+That hook sees the checkout's own commit, and only git knows which commits a push sends. So git's pre-push hook
+(`.githooks/pre-push`, with `git config core.hooksPath .githooks` as in [the setup](setup.md)) refuses a push from
+Claude Code that sends a commit `cargo xtask ci` has not passed on, such as another branch named in the command.
+
 The checks run through `.claude/hooks/ci.sh`, which you can also start yourself. It runs `cargo xtask ci` the way
 GitHub's runners see a machine: with `LUDWIE_PACKS` pointing at nothing and a home of its own, so the packs and
 models on your computer do not change what the tests do, and with the settings CI builds with (no incremental
