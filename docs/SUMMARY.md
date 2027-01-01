@@ -134,6 +134,7 @@
 - [0034 Audio kept by what it holds](design/0034-audio-kept-by-what-it-holds.md)
 - [0035 One memory budget for the audio kept to use again](design/0035-one-memory-budget.md)
 - [0036 A section names its music](design/0036-a-section-names-its-music.md)
+- [0037 Conversations in the chat](design/0037-conversations-in-the-chat.md)
 
 # Contributing
 

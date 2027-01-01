@@ -460,12 +460,14 @@ open in your browser (links to web pages and mail addresses; an image shows its 
 you write shows as you wrote it. The chat shows by itself when the assistant writes, unless you hid it: then it
 stays hidden, and the status bar counts the new messages ("2 new messages in the chat"). The app notifies you when
 its window is not in front. With no assistant listening, the chat says how to have one listen, and **Connect an
-assistant…** connects one. The chat is kept between runs in ludwie's settings folder (`chat.jsonl`, beside your
-voice) until **Clear the chat** clears it.
+assistant…** connects one. Each conversation is kept between runs in ludwie's settings folder (in `chats`, beside
+your voice), and the chat opens at the one you had open. **New chat** at the top of the chat, or Shift+C, starts a
+new conversation, and ludwie keeps the one before; **Clear the chat** at its foot deletes the one open and starts a
+new one.
 
 The assistant listens with the `wait_for_message` tool, which waits until you write (or a minute passes, when it
-calls it again), and answers with `send_message`; each message has a higher id than the one before, a cleared chat's
-too, so neither of you misses one or reads them out of order ([the MCP tools](../guide/mcp.md#the-tools)).
+calls it again), and answers with `send_message`; each message has a higher id than the one before, in a new
+conversation too, so neither of you misses one or reads them out of order ([the MCP tools](../guide/mcp.md#the-tools)).
 
 Or have ludwie start one: the chat offers **Claude Code**, **Gemini CLI** and **Codex** while no assistant listens
 (**chat** in the status bar, C, or **Chat with an assistant** in the command palette shows it). ludwie runs the one you
@@ -496,11 +498,12 @@ for it (its hooks run) and reads your `GEMINI.md`. Each assistant works in the m
 (Claude Code's Manual, Codex's Read-only, Gemini CLI's Default), and stays in it: an assistant that has no such mode
 does not start, and one that leaves it and cannot be put back stops. **Quit Claude Code** (or the name of the one
 running) at the top of the chat closes it; what still waits for it then waits for the next one you start, and goes into
-the chat when you write again. Started again, after ludwie restarts too, it picks up the conversation where it left off
-when the agent can (ACP's `session/load`; ludwie keeps each agent's session beside the chat, in `chat-sessions.json`),
-and **Clear the chat** stops an answer under way, takes back what waits, and starts the conversation afresh with the
-agents too. A ludwie others reach, with `--public` or a token, starts none
-([security](../engineering/security.md#the-chats-agents)).
+the chat when you write again. Each conversation has a session of its own with the agent: **New chat** stops an answer
+under way, takes back what waits, and has the agent start a new session, so that nothing of the conversation before
+comes into the new one. Starting another assistant starts a new conversation for it, unless nothing is said yet in the
+one open. Started again, after ludwie restarts too, an agent picks up the conversation open where it left off when the
+agent can (ACP's `session/load`; ludwie keeps each conversation's sessions with it). A ludwie others reach, with
+`--public` or a token, starts none ([security](../engineering/security.md#the-chats-agents)).
 
 ## Finding an action
 
@@ -613,6 +616,7 @@ shortcuts**), and every action is in the command palette, with its key. Cmd is C
 | P | play from a phone |
 | V | the visualizer |
 | C | show or hide the chat |
+| Shift+C | a new chat; the one before is kept |
 | Shift+N | open an example song |
 | Shift+Space | stop |
 | Cmd+Enter | render the song (in the script editor: run the script) |

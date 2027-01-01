@@ -183,9 +183,12 @@ person, who allows or refuses each in the chat. Only the person answers: the MCP
 so an agent cannot allow its own asks. What the person allows for the rest of the run (its changes to the song, or its
 saving and exporting) ludwie keeps itself, in memory, and it answers the agent's ask with the agent's "allow once"
 option each time, so that no rule the agent keeps outlasts the run. An ask left unanswered when the person stops the
-answer, clears the chat or the agent goes is answered `cancelled`, as ACP asks of a client after `session/cancel`, and
-an ask the agent takes back (`$/cancel_request`) leaves the chat. When it stops, or ludwie quits, its whole process
-group goes with it.
+answer, opens a new chat or clears it, or the agent goes is answered `cancelled`, as ACP asks of a client after
+`session/cancel`, and an ask the agent takes back (`$/cancel_request`) leaves the chat. Each conversation of the chat
+has a session of its own: what a session says, and what it asks, reaches only the conversation it was opened for,
+and only while that conversation is open; an ask from a session ludwie did not open is answered `cancelled`. A new
+chat closes the session it leaves (`session/close`) where the agent offers that. When it stops, or ludwie quits, its
+whole process group goes with it.
 
 That answer only works when the agent asks, so ludwie also limits what it can do without asking, as far as each
 adapter lets a client say so (`limits` in `crates/ludwie-server/src/app/acp.rs`):
