@@ -480,8 +480,15 @@ thinking · 0:12"); **Stop** there ends the answer, and the agent keeps the conv
 while it starts, waits above the field and goes to it once it is free, one message at a time, so that each answer comes
 under the message it answers: **Edit** takes a waiting message back into the field to change it, **Remove** takes it
 back, and **Stop** brings everything that waits back into the field. It works in your songs folder with ludwie's tools
-and may use nothing else: a permission it asks for anything else is refused, and the chat says so. ludwie tells it so as
-it starts. It starts Claude Code without your own settings, hooks, `CLAUDE.md`, plugins, MCP servers and claude.ai
+and may use nothing else: a permission it asks for anything else is refused, and the chat says so. Before it changes the
+song, saves or exports it, changes your settings or reaches beyond your computer, it asks you: a card above the field
+says what it wants to do and with what (a script in full, in the code font), with **Allow** and **Refuse**. For its
+changes to the song, and for its saving and exporting, the card also offers to allow all of them until you quit it
+(**Allow all changes to the song**, **Allow all saving and exporting**); you can undo each change it makes. The agent
+waits until you answer, and the status bar says so ("Claude Code waits for you"); the app notifies you when its window
+is not in front. Refused, it does not try another way: it asks you what you want instead. **Stop** answers what it asked
+with a no. The tools that only look at the song, or play and show it, it uses without asking. ludwie tells it so as it
+starts. It starts Claude Code without your own settings, hooks, `CLAUDE.md`, plugins, MCP servers and claude.ai
 connectors; Codex without its shell and its other tools, and without your plugins, hooks, skills, MCP servers and the
 `AGENTS.md` of your songs folder; and Gemini CLI without its tools, your extensions, your rules for it and your MCP
 servers. Codex still reads the instructions you keep for it in your home folder, and Gemini CLI still uses your settings

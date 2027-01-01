@@ -176,7 +176,16 @@ opening a terminal does. The
 agent works in the songs folder with ludwie's MCP
 tools (`ludwie mcp --url` of this ludwie), and a permission it asks for anything else is refused, and the chat
 says so: for a tool not named for ludwie, or one that edits, deletes or moves a file, runs a command, fetches from
-the web or names a file it works on, whatever it is called. When it stops, or ludwie quits, its whole process group goes with it.
+the web or names a file it works on, whatever it is called. ludwie's own tools that only read, or only show and play
+what the person sees and hears, it may use without asking (`FREE` in `crates/ludwie-server/src/mcp.rs`); the others,
+which change the song, write files, change the person's settings or reach beyond the computer (`ASKS`), wait for the
+person, who allows or refuses each in the chat. Only the person answers: the MCP `command` tool refuses `chat_permit`,
+so an agent cannot allow its own asks. What the person allows for the rest of the run (its changes to the song, or its
+saving and exporting) ludwie keeps itself, in memory, and it answers the agent's ask with the agent's "allow once"
+option each time, so that no rule the agent keeps outlasts the run. An ask left unanswered when the person stops the
+answer, clears the chat or the agent goes is answered `cancelled`, as ACP asks of a client after `session/cancel`, and
+an ask the agent takes back (`$/cancel_request`) leaves the chat. When it stops, or ludwie quits, its whole process
+group goes with it.
 
 That answer only works when the agent asks, so ludwie also limits what it can do without asking, as far as each
 adapter lets a client say so (`limits` in `crates/ludwie-server/src/app/acp.rs`):
