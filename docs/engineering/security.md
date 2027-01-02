@@ -187,7 +187,13 @@ answer, opens a new chat or clears it, or the agent goes is answered `cancelled`
 `session/cancel`, and an ask the agent takes back (`$/cancel_request`) leaves the chat. Each conversation of the chat
 has a session of its own: what a session says, and what it asks, reaches only the conversation it was opened for,
 and only while that conversation is open; an ask from a session ludwie did not open is answered `cancelled`. A new
-chat closes the session it leaves (`session/close`) where the agent offers that. When it stops, or ludwie quits, its
+chat closes the session it leaves (`session/close`) where the agent offers that. An earlier conversation opened again
+gets back the session it had where the agent offers to load one (`session/load`), else a new one. Deleting a
+conversation deletes ludwie's copy of it (its messages and its sessions' ids, in `chats/` in ludwie's settings folder).
+ludwie does not yet ask the agent to delete its own copy of the session (`session/delete`, which Claude Code and Codex
+offer and Gemini CLI does not), so the agent keeps it where it keeps its sessions, and the chat says so before it
+deletes; Claude Code and Gemini CLI delete their sessions after 30 days by default. An agent ludwie started asks the
+person's leave before it opens or deletes a conversation, as for any `command`. When it stops, or ludwie quits, its
 whole process group goes with it.
 
 That answer only works when the agent asks, so ludwie also limits what it can do without asking, as far as each

@@ -1,6 +1,7 @@
 # 0037 Conversations in the chat
 
-Status: accepted. Phase 1 (a new chat, and a session for each conversation) is built; phases 2 to 4 follow.
+Status: accepted. Phases 1 (a new chat, and a session for each conversation) and 2 (the list of earlier
+conversations) are built; phases 3 and 4 follow.
 
 ## Context
 
@@ -50,9 +51,14 @@ a new process and its start each time.
    conversation, and another assistant opening a new conversation.
 2. The list of earlier conversations, with search: `GET /api/chats`, an MCP tool, opening and deleting a
    conversation, and the panel's list. Measured before it ships: the list of 1,000 conversations in under 50 ms, a
-   search in under 200 ms.
-3. Titles from the assistants, and renaming.
+   search in under 200 ms. As built, its test (1,000 conversations, 1.15 million words) lists them in 23 µs and
+   searches in 55 ms the first time, when it reads the conversations' words, and in 33 ms after. A search reads each
+   conversation's words, with no index: an index of every word took longer to build than a search without one takes.
+3. Titles from the assistants, renaming, and a delete that also deletes the assistant's own copy of the
+   conversation (ACP's `session/delete`, where the assistant offers it). Until then the delete says that the
+   assistant keeps its copy.
 4. An answer that goes on in its own conversation while the person reads another.
 
-**Clear the chat** keeps its meaning (the open conversation goes, and a new one opens) until the list's delete takes
-its place in phase 2.
+From phase 2 the list's delete, which asks first, takes the place of **Clear the chat**; the button stays only where
+ludwie keeps no conversations, and the `clear_chat` command keeps its meaning (the open conversation goes, and a new
+one opens).

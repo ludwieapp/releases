@@ -461,9 +461,16 @@ you write shows as you wrote it. The chat shows by itself when the assistant wri
 stays hidden, and the status bar counts the new messages ("2 new messages in the chat"). The app notifies you when
 its window is not in front. With no assistant listening, the chat says how to have one listen, and **Connect an
 assistant…** connects one. Each conversation is kept between runs in ludwie's settings folder (in `chats`, beside
-your voice), and the chat opens at the one you had open. **New chat** at the top of the chat, or Shift+C, starts a
-new conversation, and ludwie keeps the one before; **Clear the chat** at its foot deletes the one open and starts a
-new one.
+your voice), and the chat opens at the one you had open; its title, your first words in it, shows under the chat's
+head. **New chat** at the top of the chat, or Shift+C, starts a new conversation, and ludwie keeps the one before.
+**Earlier chats** beside it (also in the command palette) shows the conversations kept, the last one changed first,
+each with the assistant it was with and how long ago it changed, and a field to search them by your words in them (a
+slip is forgiven). Up and Down move, Enter or a click opens one, and Escape goes back. A conversation opened again
+shows what was said in it, and the assistant ludwie started for it picks up where it left off; one that cannot (the
+chat says so) starts over there and does not know what was said before. The Delete key (Cmd+Delete on a Mac), or the
+bin at a conversation's right, asks before it deletes the conversation from ludwie, which cannot be undone; the
+assistant keeps its own copy of it, where it keeps its sessions. While the search field has words, those keys delete
+words there first, as in any field.
 
 The assistant listens with the `wait_for_message` tool, which waits until you write (or a minute passes, when it
 calls it again), and answers with `send_message`; each message has a higher id than the one before, in a new
