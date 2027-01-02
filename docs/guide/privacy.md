@@ -52,8 +52,8 @@ ludwie can see what keeps people listening and what makes them skip. It counts:
   skipped and where, its place in the session, and the session so far (how long it has played, how many songs, how
   many of them skipped and how many heard to the end);
 - a song kept as a file or opened in the studio;
-- the kind of thing that failed (starting, the next song, the visualizer, pausing or making the file), never what the
-  error said;
+- the kind of thing that failed (starting, the next song, the engine stopping, the visualizer, pausing or making the
+  file), never what the error said;
 - where the session stands when the page goes out of sight or is closed: how long it played and was paused, the song
   on air and how far into it, and whether it was playing.
 

@@ -17,6 +17,10 @@ The first song draws on the 99 instruments the studio demo starts with. Once it 
 rest of those packs' instruments and the app's other default packs that the site may pass on, so the songs after it
 draw on 244. The genres' row says how many the station has.
 
+When the engine stops while the station plays (its memory ran out, or it failed), the song on air plays on. The radio
+says `The engine stopped. Starting it again for the next song…`, starts a new engine and writes the next song with it.
+If a new engine does not start either, the radio waits longer before each new try, a minute at most.
+
 ## How it mixes
 
 The next song is written as soon as one goes on air, and three times in four it is one that mixes into it beat for

@@ -490,9 +490,11 @@ Where the browser has cores to spare, the engine makes a render's tracks side by
   only mixes, and comes out as it would have alone. A copy that has made its share stops, which gives back its memory.
 
 A crew that fails leaves the engine to make the tracks itself, as it does on a phone, whose browser holds a page's
-workers in the memory it gives the page, and when started from its script with `?alone`. With a crew of three,
-a four-minute deep-house song renders whole in about 19 s where the engine alone takes 29, synthwave in 20 where it
-takes 30, and trap in 12 where it takes 16, each the same to the sample.
+workers in the memory it gives the page, and when started from its script with `?alone`. The error of a copy that
+fails, one of the crew or the one that makes files (below), stays with the engine (`crew::kept`): passed on up, the
+page would take it for an error of the engine's own, and the radio starts a new engine in place of one that stops.
+With a crew of three, a four-minute deep-house song renders whole in about 19 s where the engine alone takes 29,
+synthwave in 20 where it takes 30, and trap in 12 where it takes 16, each the same to the sample.
 
 A file the page asks for (a download, `{"encode": {...}}`) is made by one more copy of the engine, started for it
 (`crates/ludwie-web/src/encoder.rs`). Encoding three and a half minutes of stereo as FLAC takes a browser 14 to 15 s,
